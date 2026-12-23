@@ -43,6 +43,26 @@ h1 { margin: 8px 0; font-size: 34px; line-height: 1.25; }
   border-color: #f0b089;
 }
 
+.mini-nums {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.mini-nums span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #ebe1cc;
+  border: 2px solid #cfc4b2;
+  font-size: 28px;
+  font-weight: 800;
+}
+
 .mini-plate {
   display: flex;
   justify-content: center;
@@ -82,4 +102,5 @@ h1 { margin: 8px 0; font-size: 34px; line-height: 1.25; }
 @media (max-width: 520px) {
   h1 { font-size: 28px; }
   .mini-plate { font-size: 26px; }
+  .mini-nums span { width: 48px; height: 48px; font-size: 24px; }
 }

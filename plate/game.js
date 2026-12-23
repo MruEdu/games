@@ -16,7 +16,7 @@
     middle: {
       id: "middle",
       name: "중학생",
-      note: "중학생: 사칙연산에 괄호와 제곱을 더합니다. 제곱근은 중학교 3학년부터 배웁니다.",
+      note: "중학생: 사칙연산에 괄호와 제곱을 더합니다. 여기 있는 연산자는 어느 것을 이용해도 됩니다.",
       ops: ["+", "−", "×", "÷", "(", ")", "²"],
       examples: [
         "20 − 3 + 8 = 25",
@@ -27,7 +27,7 @@
     high: {
       id: "high",
       name: "고등학생",
-      note: "고등학생: 이과·문과로 나누지 않습니다. 제곱근, 팩토리얼, 순열, 조합, 평균을 씁니다.",
+      note: "고등학생: 이과·문과로 나누지 않습니다. 제곱근, 팩토리얼, 순열, 조합, 평균을 쓸 수 있습니다. 여기 있는 연산자는 어느 것을 이용해도 됩니다.",
       ops: ["+", "−", "×", "÷", "(", ")", ",", "²", "√", "!", "P", "C", "평균"],
       examples: [
         "20 − 3 + 8 = 25",
@@ -38,7 +38,7 @@
     adv: {
       id: "adv",
       name: "고급 수학",
-      note: "고급 수학: 고등 기호에 거듭제곱, 로그, 삼각함수, 절댓값, π를 더합니다. 삼각함수는 도 단위입니다.",
+      note: "고급 수학: 고등 기호에 거듭제곱, 로그, 삼각함수, 절댓값, π를 더합니다. 삼각함수는 도 단위입니다. 여기 있는 연산자는 어느 것을 이용해도 됩니다.",
       ops: ["+", "−", "×", "÷", "(", ")", ",", "²", "^", "√", "!", "P", "C", "평균", "abs", "log", "ln", "sin", "cos", "tan", "π"],
       examples: [
         "2^3 = 8처럼 거듭제곱을 씁니다.",
@@ -62,68 +62,68 @@
       { id: 7, title: "7단계", name: "번호판", rule: "뒤 숫자를 보이는 순서대로, 한 자리 또는 두 자리로 읽어 앞 숫자를 만드세요.", ops: ["+", "−", "×", "÷"], useAll: true, maxConcat: 2, kind: "plate", outdoorLike: true },
     ],
     middle: [
-      { id: 1, title: "1단계", name: "괄호", rule: "괄호로 계산 순서를 바꿔 목표 수를 만드세요.", ops: ["+", "−", "×", "÷", "(", ")"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { id: 1, title: "1단계", name: "괄호", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
         { nums: [4, 3, 6, 5], target: 8, hint: "6×(5−3)−4" },
         { nums: [9, 7, 6, 8], target: 10, hint: "(6×(7+8))÷9" },
         { nums: [2, 3, 4, 5], target: 14, hint: "5×4−3×2" },
       ] },
-      { id: 2, title: "2단계", name: "제곱", rule: "제곱 기호 ² 를 써서 목표 수를 만드세요.", ops: ["+", "−", "×", "÷", "²"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { id: 2, title: "2단계", name: "제곱", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "²"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
         { nums: [3, 2, 1], target: 12, hint: "3²+2+1" },
         { nums: [4, 2, 2], target: 20, hint: "4²+2+2" },
         { nums: [5, 1, 1], target: 27, hint: "5²+1+1" },
       ] },
-      { id: 3, title: "3단계", name: "괄호와 제곱", rule: "괄호와 제곱을 함께 써서 목표 수를 만드세요.", ops: ["+", "−", "×", "÷", "(", ")", "²"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { id: 3, title: "3단계", name: "괄호와 제곱", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "²"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
         { nums: [3, 2, 1], target: 24, hint: "(3+2)²−1" },
         { nums: [4, 1, 2], target: 23, hint: "(4+1)²−2" },
         { nums: [2, 3, 1], target: 24, hint: "(2+3)²−1" },
       ] },
-      { id: 4, title: "4단계", name: "번호판", rule: "번호판 숫자를 괄호와 제곱까지 써서 앞 숫자를 만드세요.", ops: ["+", "−", "×", "÷", "(", ")", "²"], useAll: true, maxConcat: 2, kind: "plate", outdoorLike: true },
+      { id: 4, title: "4단계", name: "번호판", rule: "번호판 숫자로 앞 숫자를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "²"], useAll: true, maxConcat: 2, kind: "plate", outdoorLike: true },
     ],
     high: [
-      { id: 1, title: "1단계", name: "제곱근", rule: "제곱근 기호 √ 를 써서 목표 수를 만드세요.", ops: ["+", "−", "×", "÷", "(", ")", "√"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { id: 1, title: "1단계", name: "제곱근", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "√"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
         { nums: [9, 4, 1, 2], target: 6, hint: "√9+√4+2−1" },
         { nums: [4, 4, 1, 1], target: 5, hint: "√4+√4+1×1" },
         { nums: [9, 1, 2, 2], target: 8, hint: "√9+2×2+1" },
       ] },
-      { id: 2, title: "2단계", name: "팩토리얼", rule: "팩토리얼 기호 ! 를 써서 목표 수를 만드세요.", ops: ["+", "−", "×", "÷", "!"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { id: 2, title: "2단계", name: "팩토리얼", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "√", "!"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
         { nums: [3, 2, 1], target: 9, hint: "3!+2+1" },
         { nums: [4, 2, 1], target: 12, hint: "4!÷2×1" },
         { nums: [3, 3, 1], target: 18, hint: "3!×3×1" },
       ] },
-      { id: 3, title: "3단계", name: "조합", rule: "조합 기호 C 를 써서 목표 수를 만드세요. 예: 5C2 = 10.", ops: ["+", "−", "×", "÷", "C"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { id: 3, title: "3단계", name: "조합", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "√", "!", "C"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
         { nums: [5, 2, 1], target: 11, hint: "5C2+1" },
         { nums: [6, 2, 3], target: 18, hint: "6C2+3" },
         { nums: [4, 2, 2], target: 8, hint: "4C2+2" },
       ] },
-      { id: 4, title: "4단계", name: "평균", rule: "평균 기호를 써서 목표 수를 만드세요.", ops: ["+", "−", "×", "÷", "(", ")", ",", "평균"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { id: 4, title: "4단계", name: "평균", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", ",", "√", "!", "C", "평균"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
         { nums: [2, 4, 6], target: 4, hint: "평균(2,4,6)" },
         { nums: [3, 5, 7], target: 5, hint: "평균(3,5,7)" },
         { nums: [1, 3, 8], target: 4, hint: "평균(1,3,8)" },
       ] },
-      { id: 5, title: "5단계", name: "번호판", rule: "번호판 숫자를 고등 기호까지 써서 앞 숫자를 만드세요.", ops: ["+", "−", "×", "÷", "(", ")", ",", "²", "√", "!", "P", "C", "평균"], useAll: true, maxConcat: 2, kind: "plate", outdoorLike: true },
+      { id: 5, title: "5단계", name: "번호판", rule: "번호판 숫자로 앞 숫자를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", ",", "²", "√", "!", "P", "C", "평균"], useAll: true, maxConcat: 2, kind: "plate", outdoorLike: true },
     ],
     adv: [
-      { id: 1, title: "1단계", name: "거듭제곱", rule: "거듭제곱 기호 ^ 를 써서 목표 수를 만드세요.", ops: ["+", "−", "×", "÷", "^"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { id: 1, title: "1단계", name: "거듭제곱", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "^"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
         { nums: [2, 3, 1], target: 9, hint: "2^3+1" },
         { nums: [3, 2, 1], target: 10, hint: "3^2+1" },
         { nums: [2, 4, 1], target: 17, hint: "2^4+1" },
       ] },
-      { id: 2, title: "2단계", name: "로그", rule: "로그 기호 log 를 써서 목표 수를 만드세요.", ops: ["+", "−", "×", "÷", "(", ")", "log"], useAll: true, maxConcat: 2, kind: "pick", puzzles: [
+      { id: 2, title: "2단계", name: "로그", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "^", "log"], useAll: true, maxConcat: 2, kind: "pick", puzzles: [
         { nums: [1, 0, 2], target: 3, hint: "log(10)+2" },
         { nums: [1, 0, 0], target: 2, hint: "log(100)" },
         { nums: [1, 0, 5], target: 6, hint: "log(10)+5" },
       ] },
-      { id: 3, title: "3단계", name: "삼각함수", rule: "삼각함수는 도 단위입니다. sin, cos 를 써서 목표 수를 만드세요.", ops: ["+", "−", "×", "÷", "(", ")", "sin", "cos"], useAll: false, maxConcat: 2, kind: "pick", puzzles: [
+      { id: 3, title: "3단계", name: "삼각함수", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다. 삼각함수는 도 단위입니다.", ops: ["+", "−", "×", "÷", "(", ")", "^", "log", "sin", "cos"], useAll: false, maxConcat: 2, kind: "pick", puzzles: [
         { nums: [3, 0, 1], target: 0.5, hint: "sin(30)" },
         { nums: [6, 0, 2], target: 0.5, hint: "cos(60)" },
         { nums: [9, 0, 1], target: 1, hint: "sin(90)" },
       ] },
-      { id: 4, title: "4단계", name: "절댓값", rule: "절댓값 abs 를 써서 목표 수를 만드세요.", ops: ["+", "−", "×", "÷", "(", ")", "abs"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { id: 4, title: "4단계", name: "절댓값", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "^", "log", "sin", "cos", "abs"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
         { nums: [3, 8, 2], target: 7, hint: "abs(3−8)+2" },
         { nums: [2, 9, 1], target: 8, hint: "abs(2−9)+1" },
         { nums: [4, 1, 5], target: 8, hint: "abs(4−1)+5" },
       ] },
-      { id: 5, title: "5단계", name: "번호판", rule: "번호판 숫자를 고급 수학 기호까지 써서 앞 숫자를 만드세요.", ops: ["+", "−", "×", "÷", "(", ")", ",", "²", "^", "√", "!", "P", "C", "평균", "abs", "log", "ln", "sin", "cos", "tan", "π"], useAll: true, maxConcat: 2, kind: "plate", outdoorLike: true },
+      { id: 5, title: "5단계", name: "번호판", rule: "번호판 숫자로 앞 숫자를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", ",", "²", "^", "√", "!", "P", "C", "평균", "abs", "log", "ln", "sin", "cos", "tan", "π"], useAll: true, maxConcat: 2, kind: "plate", outdoorLike: true },
     ],
   };
 
