@@ -4,16 +4,16 @@
 
 ## 공개 주소
 
-- GitHub Pages: https://mruedu.github.io/games/
-- 숫자 놀이: https://mruedu.github.io/games/numbers/
-- 번호판 숫자 게임: https://mruedu.github.io/games/plate/
-
-나중에 `games.vibestatics.com` 서브도메인을 붙일 수 있습니다.
+- https://games.vibestatics.com/
+- 숫자 놀이: https://games.vibestatics.com/numbers/
+- 번호판 숫자 게임: https://games.vibestatics.com/plate/
 
 ## 구성
 
 | 경로 | 내용 |
 |------|------|
-| `/` | 놀이 고르기 |
-| `/numbers/` | 숫자 놀이 |
-| `/plate/` | 번호판 숫자 게임 |
+| `/` | 이름 넣기와 놀이 고르기 |
+| `/numbers/?mode=expr` | 숫자 놀이 · 식 만들기 |
+| `/numbers/?mode=mental` | 숫자 놀이 · 암산하기 |
+| `/plate/?mode=expr` | 번호판 숫자 게임 · 식 만들기 |
+| `/plate/?mode=mental` | 번호판 숫자 게임 · 암산하기 |

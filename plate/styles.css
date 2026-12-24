@@ -13,6 +13,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -33,6 +34,25 @@ h1 { margin: 6px 0; font-size: 32px; }
 h2 { margin: 0; font-size: 24px; }
 h3 { margin: 0 0 8px; font-size: 18px; }
 .lead, .hint, .rule, .foot { color: var(--muted); }
+.greet { margin: 8px 0 0; color: var(--good); font-weight: 800; }
+.score-bar { margin: 4px 0 0; font-weight: 800; color: var(--target); }
+.mode-card { display: block; text-decoration: none; color: inherit; }
+.mental-board {
+  margin: 12px 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ebe4d6;
+  text-align: center;
+}
+.mental-expr {
+  margin: 8px 0 0;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+details.rule-card, details.guide-board { cursor: pointer; }
+details.rule-card summary, details.guide-board summary { font-weight: 800; }
+details.rule-card ol { margin-top: 10px; }
 
 .panel {
   background: var(--card);
@@ -162,7 +182,7 @@ h3 { margin: 0 0 8px; font-size: 18px; }
 }
 
 .level-btn strong { display: block; margin-bottom: 4px; }
-.level-btn span { color: var(--muted); font-size: 13px; }
+.level-btn span { color: var(--muted); font-size: 14px; }
 .level-btn[disabled] { opacity: 0.45; cursor: not-allowed; }
 .level-btn.done { outline: 3px solid var(--good); }
 
@@ -171,6 +191,19 @@ h3 { margin: 0 0 8px; font-size: 18px; }
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+}
+
+.play-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: inherit;
 }
 
 .outdoor-tools { margin-top: 14px; }
@@ -312,6 +345,17 @@ button, .tile, .op {
 .feedback.no { color: var(--bad); }
 
 .foot { padding: 8px 0 28px; font-size: 14px; }
+
+body.is-play .top h1,
+body.is-play .top .lead { display: none; }
+body.is-play .top { padding-top: 12px; }
+body.is-play .play-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--card);
+  padding: 4px 0 8px;
+}
 
 @media (max-width: 520px) {
   .plate-num { font-size: 30px; }

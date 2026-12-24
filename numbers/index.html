@@ -4,58 +4,67 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>숫자 놀이 · 바이브스타틱스 수학 놀이</title>
-  <meta name="description" content="번호판 없이 숫자만으로 목표 수를 만드는 수학 놀이. 초등학생부터 고급 수학까지, 여기 있는 연산자는 어느 것을 이용해도 됩니다." />
-  <link rel="canonical" href="https://mruedu.github.io/games/numbers/" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <meta name="description" content="번호판 없이 숫자만으로 하는 수학 놀이. 식 만들기와 암산하기가 따로 있습니다." />
+  <link rel="canonical" href="https://games.vibestatics.com/numbers/" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <header class="top">
     <p class="brand"><a href="../">수학 놀이</a> · 숫자 놀이</p>
-    <h1>숫자 놀이</h1>
-    <p class="lead">나온 숫자로 목표 수를 만들어 보세요. 번호판 없이, 숫자만으로 하는 놀이입니다. 맞히면 칭찬이 나와요.</p>
+    <h1 id="game-title">숫자 놀이</h1>
+    <p class="lead" id="game-lead">식 만들기와 암산하기 중에서 골라 주세요.</p>
+    <p class="greet" id="player-greet"></p>
+    <p class="score-bar" id="score-bar">0점</p>
   </header>
 
   <main>
     <section class="panel" id="home-panel" aria-labelledby="home-heading">
-      <h2 id="home-heading">학년 고르기</h2>
-      <p class="hint">학년에 맞는 기호가 나옵니다. 여기 있는 연산자는 어느 것을 이용해도 됩니다. 고등은 이과·문과로 나누지 않고, 그 위에 고급 수학을 둡니다.</p>
-      <div class="school-switch" role="tablist" aria-label="학년">
-        <button type="button" class="switch-btn" id="btn-school-elem" aria-pressed="true">초등학생</button>
-        <button type="button" class="switch-btn" id="btn-school-middle" aria-pressed="false">중학생</button>
-        <button type="button" class="switch-btn" id="btn-school-high" aria-pressed="false">고등학생</button>
-        <button type="button" class="switch-btn" id="btn-school-adv" aria-pressed="false">고급 수학</button>
+      <div id="mode-pick">
+        <h2 id="home-heading">놀이 고르기</h2>
+        <p class="hint">식 만들기와 암산하기는 문제가 다릅니다.</p>
+        <div class="mode-list">
+          <a class="mode-card primary-card" href="?mode=expr">
+            <strong>식 만들기</strong>
+            <span>목표 수를 보고, 나온 숫자로 식을 만듭니다.</span>
+          </a>
+          <a class="mode-card" href="?mode=mental">
+            <strong>암산하기</strong>
+            <span>식을 보고, 계산한 값만 적습니다.</span>
+          </a>
+        </div>
       </div>
-      <p class="school-note" id="school-note">초등학생: 더하기, 빼기, 곱하기, 나누기</p>
 
-      <h2 id="stage-heading">초등학생 단계</h2>
-      <p class="hint">1단계부터 시작합니다. 맞히면 칭찬과 함께 다음 단계가 열립니다.</p>
-      <p class="streak" id="home-streak">오늘도 한 문제씩, 천천히 해 봐요.</p>
-      <div class="level-grid" id="stage-grid"></div>
-
-      <div class="rule-card">
-        <h3>이렇게 합니다</h3>
-        <ol>
-          <li>나온 숫자와 목표 수를 봅니다.</li>
-          <li>머릿속으로 계산하고 답만 적어도 됩니다.</li>
-          <li>식을 만들고 싶으면 숫자와 연산자를 눌러도 됩니다.</li>
-          <li>여기 있는 연산자는 어느 것을 이용해도 됩니다.</li>
-          <li>맞히면 다음 단계가 열립니다.</li>
-        </ol>
+      <div id="stage-pick" hidden>
+        <h2 id="stage-heading">단계</h2>
+        <p class="hint" id="stage-hint">원하는 단계를 골라 시작하세요. 너무 쉬우면 다른 단계로 바로 가도 됩니다.</p>
+        <p class="school-note" id="school-note"></p>
+        <p class="streak" id="home-streak">오늘도 한 문제씩, 천천히 해 봐요.</p>
+        <div class="level-grid" id="stage-grid"></div>
+        <p class="hint"><a href="./">다른 놀이 고르기</a></p>
       </div>
     </section>
 
     <section class="panel play" id="play-panel" hidden>
       <div class="play-head">
-        <button type="button" class="ghost" id="btn-back">뒤로</button>
+        <div class="play-nav">
+          <button type="button" class="ghost" id="btn-back">단계</button>
+          <a class="ghost home-btn" href="../">홈</a>
+        </div>
         <p class="level-label" id="level-label">숫자 놀이</p>
       </div>
 
-      <div class="given-board" aria-label="나온 숫자">
+      <div class="given-board" id="given-board" aria-label="나온 숫자">
         <p class="given-label">나온 숫자</p>
         <p class="given-nums" id="given-nums">3 · 5</p>
       </div>
 
-      <p class="goal">목표 수 <strong id="target-num">8</strong></p>
+      <div class="mental-board" id="mental-board" hidden>
+        <p class="given-label">이 식을 계산하세요</p>
+        <p class="mental-expr" id="mental-expr">3+5</p>
+      </div>
+
+      <p class="goal" id="goal-line">목표 수 <strong id="target-num">8</strong></p>
       <p class="rule" id="rule-text"></p>
       <p class="streak" id="play-streak">준비됐으면 시작해 보세요.</p>
 
@@ -65,18 +74,13 @@
         <p class="cheer-sub" id="cheer-sub">최고입니다!</p>
       </div>
 
-      <div class="mode-switch" role="tablist" aria-label="답 적는 방법">
-        <button type="button" class="switch-btn" id="btn-answer-only" aria-pressed="true">답만 적기</button>
-        <button type="button" class="switch-btn" id="btn-build-expr" aria-pressed="false">식 만들기</button>
-      </div>
-
       <form class="answer-form" id="answer-form">
         <label for="answer-input">암산한 답</label>
         <div class="plate-form-row">
-          <input id="answer-input" name="answer" type="text" inputmode="decimal" maxlength="8" placeholder="만든 수" autocomplete="off" />
+          <input id="answer-input" name="answer" type="text" inputmode="decimal" maxlength="8" placeholder="계산한 값" autocomplete="off" />
           <button type="submit" class="primary">확인</button>
         </div>
-        <p class="hint">머릿속으로 계산하고, 만든 수만 적으면 됩니다.</p>
+        <p class="hint">식을 보고, 계산한 값만 적으면 됩니다.</p>
       </form>
 
       <div id="builder">
@@ -109,6 +113,7 @@
     <p>숫자만 있으면 어디서든 할 수 있는 수학 놀이입니다.</p>
   </footer>
 
-  <script src="game.js"></script>
+  <script src="../player.js?v=5"></script>
+  <script src="game.js?v=7"></script>
 </body>
 </html>

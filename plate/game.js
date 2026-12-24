@@ -1,131 +1,97 @@
 (function () {
   const HANGUL = ["가", "나", "다", "라", "마", "거", "너", "더", "러", "머", "버", "서", "어", "저", "고", "노", "도", "로", "모", "보", "소", "오", "조", "구", "누", "두", "루", "무", "부", "수", "우", "주"];
   const OUTDOOR_OPS = ["+", "−", "×", "÷"];
-  const SCHOOLS = {
-    elem: {
-      id: "elem",
-      name: "초등학생",
-      note: "초등학생: 더하기, 빼기, 곱하기, 나누기",
-      ops: ["+", "−", "×", "÷"],
-      examples: [
-        "20 − 3 + 8 = 25",
-        "2 × 03 + 8처럼, 2와 03과 8로 식을 만들 수도 있습니다.",
-        "03은 0과 3을 둘 다 쓴 것이고, 값은 3입니다.",
-      ],
-    },
-    middle: {
-      id: "middle",
-      name: "중학생",
-      note: "중학생: 사칙연산에 괄호와 제곱을 더합니다. 여기 있는 연산자는 어느 것을 이용해도 됩니다.",
-      ops: ["+", "−", "×", "÷", "(", ")", "²"],
-      examples: [
-        "20 − 3 + 8 = 25",
-        "(20 − 3) + 8 = 25처럼 괄호로 순서를 바꿀 수 있습니다.",
-        "2² = 4처럼 제곱을 쓸 수 있습니다.",
-      ],
-    },
-    high: {
-      id: "high",
-      name: "고등학생",
-      note: "고등학생: 이과·문과로 나누지 않습니다. 제곱근, 팩토리얼, 순열, 조합, 평균을 쓸 수 있습니다. 여기 있는 연산자는 어느 것을 이용해도 됩니다.",
-      ops: ["+", "−", "×", "÷", "(", ")", ",", "²", "√", "!", "P", "C", "평균"],
-      examples: [
-        "20 − 3 + 8 = 25",
-        "√9 = 3, 3! = 6처럼 제곱근과 팩토리얼을 씁니다.",
-        "8C2 = 28, 평균(2, 0, 3, 8)처럼 통계 기호를 씁니다.",
-      ],
-    },
-    adv: {
-      id: "adv",
-      name: "고급 수학",
-      note: "고급 수학: 고등 기호에 거듭제곱, 로그, 삼각함수, 절댓값, π를 더합니다. 삼각함수는 도 단위입니다. 여기 있는 연산자는 어느 것을 이용해도 됩니다.",
-      ops: ["+", "−", "×", "÷", "(", ")", ",", "²", "^", "√", "!", "P", "C", "평균", "abs", "log", "ln", "sin", "cos", "tan", "π"],
-      examples: [
-        "2^3 = 8처럼 거듭제곱을 씁니다.",
-        "log(100) = 2, sin(30) = 0.5처럼 로그와 삼각함수를 씁니다.",
-        "abs(3 − 8) = 5, π는 원주율입니다.",
-      ],
-    },
-  };
   const STORE_KEY = "vibestat-plate-progress-v3";
   const PRAISE = ["참 잘했습니다!", "최고입니다!", "멋져요!", "대단해요!", "정확해요!", "훌륭합니다!"];
   const RETRY = ["괜찮아요. 다시 한번 해볼까요?", "천천히 다시 생각해 보세요.", "거의 다 왔어요. 한 번 더!"];
-
-  const SCHOOL_STAGES = {
-    elem: [
-      { id: 1, title: "1단계", name: "두 수 더하기", rule: "숫자 두 개를 더해서 목표 수를 만드세요.", ops: ["+"], useAll: true, maxConcat: 1, kind: "indoor", sourceId: 1 },
-      { id: 2, title: "2단계", name: "더하기와 빼기", rule: "숫자 두 개와 더하기·빼기로 목표 수를 만드세요.", ops: ["+", "−"], useAll: true, maxConcat: 1, kind: "indoor", sourceId: 2 },
-      { id: 3, title: "3단계", name: "세 수 계산", rule: "숫자 세 개를 모두 써서 목표 수를 만드세요.", ops: ["+", "−"], useAll: true, maxConcat: 1, kind: "indoor", sourceId: 3 },
-      { id: 4, title: "4단계", name: "곱하기", rule: "곱하기를 써서 목표 수를 만드세요.", ops: ["+", "−", "×"], useAll: true, maxConcat: 1, kind: "indoor", sourceId: 5 },
-      { id: 5, title: "5단계", name: "나누기", rule: "나누기를 써서 목표 수를 만드세요.", ops: ["+", "−", "×", "÷"], useAll: true, maxConcat: 1, kind: "indoor", sourceId: 6 },
-      { id: 6, title: "6단계", name: "두 자리 수", rule: "숫자 두 개를 붙여 두 자리 수를 만들 수 있습니다.", ops: ["+", "−"], useAll: false, maxConcat: 2, kind: "indoor", sourceId: 4 },
-      { id: 7, title: "7단계", name: "번호판", rule: "뒤 숫자를 보이는 순서대로, 한 자리 또는 두 자리로 읽어 앞 숫자를 만드세요.", ops: ["+", "−", "×", "÷"], useAll: true, maxConcat: 2, kind: "plate", outdoorLike: true },
-    ],
-    middle: [
-      { id: 1, title: "1단계", name: "괄호", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
-        { nums: [4, 3, 6, 5], target: 8, hint: "6×(5−3)−4" },
-        { nums: [9, 7, 6, 8], target: 10, hint: "(6×(7+8))÷9" },
-        { nums: [2, 3, 4, 5], target: 14, hint: "5×4−3×2" },
-      ] },
-      { id: 2, title: "2단계", name: "제곱", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "²"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
-        { nums: [3, 2, 1], target: 12, hint: "3²+2+1" },
-        { nums: [4, 2, 2], target: 20, hint: "4²+2+2" },
-        { nums: [5, 1, 1], target: 27, hint: "5²+1+1" },
-      ] },
-      { id: 3, title: "3단계", name: "괄호와 제곱", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "²"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
-        { nums: [3, 2, 1], target: 24, hint: "(3+2)²−1" },
-        { nums: [4, 1, 2], target: 23, hint: "(4+1)²−2" },
-        { nums: [2, 3, 1], target: 24, hint: "(2+3)²−1" },
-      ] },
-      { id: 4, title: "4단계", name: "번호판", rule: "번호판 숫자로 앞 숫자를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "²"], useAll: true, maxConcat: 2, kind: "plate", outdoorLike: true },
-    ],
-    high: [
-      { id: 1, title: "1단계", name: "제곱근", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "√"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
-        { nums: [9, 4, 1, 2], target: 6, hint: "√9+√4+2−1" },
-        { nums: [4, 4, 1, 1], target: 5, hint: "√4+√4+1×1" },
-        { nums: [9, 1, 2, 2], target: 8, hint: "√9+2×2+1" },
-      ] },
-      { id: 2, title: "2단계", name: "팩토리얼", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "√", "!"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
-        { nums: [3, 2, 1], target: 9, hint: "3!+2+1" },
-        { nums: [4, 2, 1], target: 12, hint: "4!÷2×1" },
-        { nums: [3, 3, 1], target: 18, hint: "3!×3×1" },
-      ] },
-      { id: 3, title: "3단계", name: "조합", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "√", "!", "C"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
-        { nums: [5, 2, 1], target: 11, hint: "5C2+1" },
-        { nums: [6, 2, 3], target: 18, hint: "6C2+3" },
-        { nums: [4, 2, 2], target: 8, hint: "4C2+2" },
-      ] },
-      { id: 4, title: "4단계", name: "평균", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", ",", "√", "!", "C", "평균"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
-        { nums: [2, 4, 6], target: 4, hint: "평균(2,4,6)" },
-        { nums: [3, 5, 7], target: 5, hint: "평균(3,5,7)" },
-        { nums: [1, 3, 8], target: 4, hint: "평균(1,3,8)" },
-      ] },
-      { id: 5, title: "5단계", name: "번호판", rule: "번호판 숫자로 앞 숫자를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", ",", "²", "√", "!", "P", "C", "평균"], useAll: true, maxConcat: 2, kind: "plate", outdoorLike: true },
-    ],
-    adv: [
-      { id: 1, title: "1단계", name: "거듭제곱", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "^"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
-        { nums: [2, 3, 1], target: 9, hint: "2^3+1" },
-        { nums: [3, 2, 1], target: 10, hint: "3^2+1" },
-        { nums: [2, 4, 1], target: 17, hint: "2^4+1" },
-      ] },
-      { id: 2, title: "2단계", name: "로그", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "^", "log"], useAll: true, maxConcat: 2, kind: "pick", puzzles: [
-        { nums: [1, 0, 2], target: 3, hint: "log(10)+2" },
-        { nums: [1, 0, 0], target: 2, hint: "log(100)" },
-        { nums: [1, 0, 5], target: 6, hint: "log(10)+5" },
-      ] },
-      { id: 3, title: "3단계", name: "삼각함수", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다. 삼각함수는 도 단위입니다.", ops: ["+", "−", "×", "÷", "(", ")", "^", "log", "sin", "cos"], useAll: false, maxConcat: 2, kind: "pick", puzzles: [
-        { nums: [3, 0, 1], target: 0.5, hint: "sin(30)" },
-        { nums: [6, 0, 2], target: 0.5, hint: "cos(60)" },
-        { nums: [9, 0, 1], target: 1, hint: "sin(90)" },
-      ] },
-      { id: 4, title: "4단계", name: "절댓값", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "^", "log", "sin", "cos", "abs"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
-        { nums: [3, 8, 2], target: 7, hint: "abs(3−8)+2" },
-        { nums: [2, 9, 1], target: 8, hint: "abs(2−9)+1" },
-        { nums: [4, 1, 5], target: 8, hint: "abs(4−1)+5" },
-      ] },
-      { id: 5, title: "5단계", name: "번호판", rule: "번호판 숫자로 앞 숫자를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", ",", "²", "^", "√", "!", "P", "C", "평균", "abs", "log", "ln", "sin", "cos", "tan", "π"], useAll: true, maxConcat: 2, kind: "plate", outdoorLike: true },
-    ],
-  };
+  const ALL_OPS = ["+", "−", "×", "÷", "(", ")", ",", "²", "^", "√", "!", "P", "C", "평균", "abs", "log", "ln", "sin", "cos", "tan", "π"];
+  const STAGES = [
+    { id: 1, title: "1단계", name: "두 수 더하기", rule: "숫자 두 개를 더해서 목표 수를 만드세요.", ops: ["+"], useAll: true, maxConcat: 1, kind: "indoor", sourceId: 1 },
+    { id: 2, title: "2단계", name: "더하기와 빼기", rule: "숫자 두 개와 더하기·빼기로 목표 수를 만드세요.", ops: ["+", "−"], useAll: true, maxConcat: 1, kind: "indoor", sourceId: 2 },
+    { id: 3, title: "3단계", name: "세 수 계산", rule: "숫자 세 개를 모두 써서 목표 수를 만드세요.", ops: ["+", "−"], useAll: true, maxConcat: 1, kind: "indoor", sourceId: 3 },
+    { id: 4, title: "4단계", name: "곱하기", rule: "곱하기를 써서 목표 수를 만드세요.", ops: ["+", "−", "×"], useAll: true, maxConcat: 1, kind: "indoor", sourceId: 5 },
+    { id: 5, title: "5단계", name: "나누기", rule: "나누기를 써서 목표 수를 만드세요.", ops: ["+", "−", "×", "÷"], useAll: true, maxConcat: 1, kind: "indoor", sourceId: 6 },
+    { id: 6, title: "6단계", name: "두 자리 수", rule: "숫자 두 개를 붙여 두 자리 수를 만들 수 있습니다.", ops: ["+", "−"], useAll: false, maxConcat: 2, kind: "indoor", sourceId: 4 },
+    { id: 7, title: "7단계", name: "번호판", rule: "뒤 숫자를 보이는 순서대로, 한 자리 또는 두 자리로 읽어 앞 숫자를 만드세요.", ops: ["+", "−", "×", "÷"], useAll: true, maxConcat: 2, kind: "plate", outdoorLike: true },
+    { id: 8, title: "8단계", name: "괄호", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { nums: [4, 3, 6, 5], target: 8, hint: "6×(5−3)−4" },
+      { nums: [9, 7, 6, 8], target: 10, hint: "(6×(7+8))÷9" },
+      { nums: [2, 3, 4, 5], target: 14, hint: "5×4−3×2" },
+      { nums: [8, 2, 3, 1], target: 18, hint: "(8−2)×3" },
+      { nums: [7, 5, 2, 4], target: 18, hint: "(7+2)×(5−3)" },
+    ] },
+    { id: 9, title: "9단계", name: "제곱", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "²"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { nums: [3, 2, 1], target: 12, hint: "3²+2+1" },
+      { nums: [4, 2, 2], target: 20, hint: "4²+2+2" },
+      { nums: [5, 1, 1], target: 27, hint: "5²+1+1" },
+      { nums: [6, 2, 1], target: 39, hint: "6²+2+1" },
+      { nums: [4, 3, 1], target: 20, hint: "4²+3+1" },
+    ] },
+    { id: 10, title: "10단계", name: "괄호와 제곱", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "²"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { nums: [3, 2, 1], target: 24, hint: "(3+2)²−1" },
+      { nums: [4, 1, 2], target: 23, hint: "(4+1)²−2" },
+      { nums: [2, 3, 1], target: 24, hint: "(2+3)²−1" },
+      { nums: [5, 1, 2], target: 34, hint: "(5+1)²−2" },
+      { nums: [4, 2, 1], target: 35, hint: "(4+2)²−1" },
+    ] },
+    { id: 11, title: "11단계", name: "제곱근", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "√"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { nums: [9, 4, 1, 2], target: 6, hint: "√9+√4+2−1" },
+      { nums: [4, 4, 1, 1], target: 5, hint: "√4+√4+1×1" },
+      { nums: [9, 1, 2, 2], target: 8, hint: "√9+2×2+1" },
+      { nums: [9, 4, 2, 1], target: 6, hint: "√9+√4+1" },
+      { nums: [4, 1, 2, 2], target: 7, hint: "√4+1+2+2" },
+    ] },
+    { id: 12, title: "12단계", name: "팩토리얼", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "√", "!"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { nums: [3, 2, 1], target: 9, hint: "3!+2+1" },
+      { nums: [4, 2, 1], target: 12, hint: "4!÷2×1" },
+      { nums: [3, 3, 1], target: 18, hint: "3!×3×1" },
+      { nums: [4, 1, 1], target: 25, hint: "4!+1×1" },
+      { nums: [3, 2, 2], target: 10, hint: "3!+2+2" },
+    ] },
+    { id: 13, title: "13단계", name: "조합", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "√", "!", "C"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { nums: [5, 2, 1], target: 11, hint: "5C2+1" },
+      { nums: [6, 2, 3], target: 18, hint: "6C2+3" },
+      { nums: [4, 2, 2], target: 8, hint: "4C2+2" },
+      { nums: [5, 2, 3], target: 13, hint: "5C2+3" },
+      { nums: [6, 2, 1], target: 16, hint: "6C2+1" },
+    ] },
+    { id: 14, title: "14단계", name: "평균", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", ",", "√", "!", "C", "평균"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { nums: [2, 4, 6], target: 4, hint: "평균(2,4,6)" },
+      { nums: [3, 5, 7], target: 5, hint: "평균(3,5,7)" },
+      { nums: [1, 3, 8], target: 4, hint: "평균(1,3,8)" },
+      { nums: [2, 6, 7], target: 5, hint: "평균(2,6,7)" },
+      { nums: [4, 5, 9], target: 6, hint: "평균(4,5,9)" },
+    ] },
+    { id: 15, title: "15단계", name: "거듭제곱", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "^"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { nums: [2, 3, 1], target: 9, hint: "2^3+1" },
+      { nums: [3, 2, 1], target: 10, hint: "3^2+1" },
+      { nums: [2, 4, 1], target: 17, hint: "2^4+1" },
+      { nums: [3, 3, 1], target: 28, hint: "3^3+1" },
+      { nums: [2, 5, 1], target: 33, hint: "2^5+1" },
+    ] },
+    { id: 16, title: "16단계", name: "로그", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "^", "log"], useAll: true, maxConcat: 2, kind: "pick", puzzles: [
+      { nums: [1, 0, 2], target: 3, hint: "log(10)+2" },
+      { nums: [1, 0, 0], target: 2, hint: "log(100)" },
+      { nums: [1, 0, 5], target: 6, hint: "log(10)+5" },
+      { nums: [1, 0, 1], target: 2, hint: "log(10)+1" },
+      { nums: [1, 0, 8], target: 9, hint: "log(10)+8" },
+    ] },
+    { id: 17, title: "17단계", name: "삼각함수", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다. 삼각함수는 도 단위입니다.", ops: ["+", "−", "×", "÷", "(", ")", "^", "log", "sin", "cos"], useAll: false, maxConcat: 2, kind: "pick", puzzles: [
+      { nums: [3, 0, 1], target: 0.5, hint: "sin(30)" },
+      { nums: [6, 0, 2], target: 0.5, hint: "cos(60)" },
+      { nums: [9, 0, 1], target: 1, hint: "sin(90)" },
+      { nums: [0, 1, 2], target: 1, hint: "cos(0)" },
+      { nums: [3, 0, 2], target: 0.5, hint: "sin(30)" },
+    ] },
+    { id: 18, title: "18단계", name: "절댓값", rule: "목표 수를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ["+", "−", "×", "÷", "(", ")", "^", "log", "sin", "cos", "abs"], useAll: true, maxConcat: 1, kind: "pick", puzzles: [
+      { nums: [3, 8, 2], target: 7, hint: "abs(3−8)+2" },
+      { nums: [2, 9, 1], target: 8, hint: "abs(2−9)+1" },
+      { nums: [4, 1, 5], target: 8, hint: "abs(4−1)+5" },
+      { nums: [1, 6, 2], target: 7, hint: "abs(1−6)+2" },
+      { nums: [5, 9, 3], target: 7, hint: "abs(5−9)+3" },
+    ] },
+    { id: 19, title: "19단계", name: "번호판", rule: "번호판 숫자로 앞 숫자를 만드세요. 여기 있는 연산자는 어느 것을 이용해도 됩니다.", ops: ALL_OPS, useAll: true, maxConcat: 2, kind: "plate", outdoorLike: true },
+  ];
 
   const INDOOR_LEVELS = [
     { id: 1, title: "1단계", name: "두 수 더하기", rule: "숫자 두 개를 더해서 목표 수를 만드세요.", ops: ["+"], useAll: true, maxConcat: 1 },
@@ -145,20 +111,19 @@
   ];
 
   const state = {
-    stageProgress: {
-      elem: { unlocked: 1, cleared: {} },
-      middle: { unlocked: 1, cleared: {} },
-      high: { unlocked: 1, cleared: {} },
-      adv: { unlocked: 1, cleared: {} },
-    },
-    school: "elem",
+    progress: { unlocked: 99, cleared: {} },
     track: "home",
     outdoorMode: "back",
-    answerMode: "answer",
+    playKind: "",
+    answerMode: "expr",
     level: null,
     puzzle: null,
     tokens: [],
     streak: 0,
+    solved: false,
+    nextTimer: 0,
+    lastStage: 0,
+    score: 0,
   };
 
   const els = {
@@ -173,6 +138,15 @@
     plateFront: document.getElementById("plate-front"),
     plateHangul: document.getElementById("plate-hangul"),
     plateBack: document.getElementById("plate-back"),
+    plateBoard: document.getElementById("plate-board"),
+    mentalBoard: document.getElementById("mental-board"),
+    mentalExpr: document.getElementById("mental-expr"),
+    goalLine: document.getElementById("goal-line"),
+    modePick: document.getElementById("mode-pick"),
+    stagePick: document.getElementById("stage-pick"),
+    outdoorWrap: document.getElementById("outdoor-wrap"),
+    gameTitle: document.getElementById("game-title"),
+    gameLead: document.getElementById("game-lead"),
     target: document.getElementById("target-num"),
     rule: document.getElementById("rule-text"),
     tiles: document.getElementById("number-tiles"),
@@ -187,8 +161,6 @@
     answerForm: document.getElementById("answer-form"),
     answerInput: document.getElementById("answer-input"),
     builder: document.getElementById("builder"),
-    answerOnly: document.getElementById("btn-answer-only"),
-    buildExpr: document.getElementById("btn-build-expr"),
     playGuide: document.getElementById("play-guide"),
     groupPad: document.getElementById("group-pad"),
     remain: document.getElementById("remain-text"),
@@ -198,10 +170,7 @@
     guideExamples: document.getElementById("guide-examples"),
     stageGrid: document.getElementById("stage-grid"),
     stageHeading: document.getElementById("stage-heading"),
-    schoolElem: document.getElementById("btn-school-elem"),
-    schoolMiddle: document.getElementById("btn-school-middle"),
-    schoolHigh: document.getElementById("btn-school-high"),
-    schoolAdv: document.getElementById("btn-school-adv"),
+    scoreBar: document.getElementById("score-bar"),
     cheer: document.getElementById("cheer"),
     cheerText: document.getElementById("cheer-text"),
     cheerSub: document.getElementById("cheer-sub"),
@@ -209,37 +178,64 @@
     playStreak: document.getElementById("play-streak"),
   };
 
+  function mergeCleared(raw) {
+    const cleared = {};
+    const add = (obj) => {
+      Object.keys(obj || {}).forEach((id) => {
+        if (obj[id]) cleared[id] = true;
+      });
+    };
+    add(raw.progress && raw.progress.cleared);
+    add(raw.cleared);
+    if (raw.stageProgress) {
+      Object.keys(raw.stageProgress).forEach((key) => add(raw.stageProgress[key] && raw.stageProgress[key].cleared));
+    }
+    return cleared;
+  }
+
   function loadProgress() {
     try {
-      const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-      if (raw.stageProgress) {
-        Object.keys(state.stageProgress).forEach((key) => {
-          const saved = raw.stageProgress[key] || {};
-          state.stageProgress[key] = {
-            unlocked: Math.max(1, Number(saved.unlocked) || 1),
-            cleared: saved.cleared || {},
-          };
-        });
-      }
-      if (raw.school && SCHOOLS[raw.school]) state.school = raw.school;
-    } catch {
-      state.stageProgress = {
-        elem: { unlocked: 1, cleared: {} },
-        middle: { unlocked: 1, cleared: {} },
-        high: { unlocked: 1, cleared: {} },
-        adv: { unlocked: 1, cleared: {} },
+      const raw = (window.VibePlayer && VibePlayer.loadGame("plate")) || JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+      state.progress = {
+        unlocked: 99,
+        cleared: mergeCleared(raw || {}),
       };
+      if (raw.lastStage) state.lastStage = Number(raw.lastStage) || 0;
+      state.score = Number(raw.score) || 0;
+    } catch {
+      state.progress = { unlocked: 99, cleared: {} };
+      state.score = 0;
     }
   }
 
   function saveProgress() {
-    localStorage.setItem(
-      STORE_KEY,
-      JSON.stringify({
-        stageProgress: state.stageProgress,
-        school: state.school,
-      }),
-    );
+    const payload = {
+      progress: state.progress,
+      cleared: state.progress.cleared,
+      lastStage: state.lastStage || 0,
+      score: state.score || 0,
+    };
+    if (window.VibePlayer) VibePlayer.saveGame("plate", payload);
+    localStorage.setItem(STORE_KEY, JSON.stringify(payload));
+  }
+
+  function renderScore() {
+    const name = window.VibePlayer ? VibePlayer.currentName() : "";
+    const text = name ? `${name} · ${state.score}점` : `${state.score}점`;
+    if (els.scoreBar) els.scoreBar.textContent = text;
+  }
+
+  function currentScoreValue() {
+    if (state.track === "outdoor") return 70;
+    if (state.level && state.level.id) return state.level.id * 10;
+    return 10;
+  }
+
+  function clearNextTimer() {
+    if (state.nextTimer) {
+      clearTimeout(state.nextTimer);
+      state.nextTimer = 0;
+    }
   }
 
   function randInt(min, max) {
@@ -255,6 +251,7 @@
     els.indoor.hidden = name !== "indoor";
     els.advanced.hidden = name !== "advanced";
     els.play.hidden = name !== "play";
+    document.body.classList.toggle("is-play", name === "play");
   }
 
   function parsePlate(text) {
@@ -518,7 +515,7 @@
       maxConcat: 2,
       ordered: true,
       digitStr: useBack ? plate.back : plate.front + plate.back,
-      ops: schoolOps().slice(),
+      ops: OUTDOOR_OPS.slice(),
       rule: useBack
         ? "뒤 숫자를 보이는 순서대로, 한 자리 또는 두 자리로 읽어 앞 숫자를 만드세요. 03도 됩니다."
         : "앞뒤 숫자를 보이는 순서대로, 한 자리 또는 두 자리로 읽어 앞 숫자를 만드세요.",
@@ -637,8 +634,9 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "level-btn" + (cleared[level.id] ? " done" : "");
-      btn.disabled = level.id > unlocked;
-      btn.innerHTML = `<strong>${level.title} · ${level.name}</strong><span>${level.rule}</span>`;
+      btn.disabled = false;
+      const rule = state.playKind === "mental" ? "식을 보고, 계산한 값을 적으세요." : level.rule;
+      btn.innerHTML = `<strong>${level.title} · ${level.name}</strong><span>${rule}</span>`;
       btn.addEventListener("click", () => onStart(level.id));
       grid.appendChild(btn);
     });
@@ -652,12 +650,8 @@
     renderLevelGrid(els.advancedGrid, ADVANCED_LEVELS, state.advancedUnlocked, state.advancedCleared, (id) => startAdvanced(id));
   }
 
-  function schoolOps() {
-    return SCHOOLS[state.school].ops;
-  }
-
   function currentOps() {
-    if (state.track === "outdoor") return schoolOps();
+    if (state.track === "outdoor") return OUTDOOR_OPS;
     return state.level.ops;
   }
 
@@ -676,12 +670,8 @@
     return Boolean(state.level && state.level.outdoorLike);
   }
 
-  function schoolStages() {
-    return SCHOOL_STAGES[state.school];
-  }
-
   function stageState() {
-    return state.stageProgress[state.school];
+    return state.progress;
   }
 
   function makeSchoolPuzzle(level) {
@@ -708,14 +698,16 @@
 
   function renderStages() {
     const progress = stageState();
-    els.stageHeading.textContent = `${SCHOOLS[state.school].name} 단계`;
-    renderLevelGrid(els.stageGrid, schoolStages(), progress.unlocked, progress.cleared, (id) => startStage(id));
+    els.stageHeading.textContent = "단계";
+    renderLevelGrid(els.stageGrid, STAGES, progress.unlocked, progress.cleared, (id) => startStage(id));
   }
 
   function startStage(id) {
-    if (state.track !== "stage") state.answerMode = "expr";
+    state.answerMode = state.playKind === "mental" ? "answer" : "expr";
     state.track = "stage";
-    state.level = schoolStages().find((level) => level.id === id);
+    state.level = STAGES.find((level) => level.id === id);
+    state.lastStage = id;
+    saveProgress();
     els.outdoorTools.hidden = true;
     els.next.textContent = "다음 문제";
     showPanel("play");
@@ -778,7 +770,8 @@
     const entering = state.track !== "outdoor";
     state.track = "outdoor";
     state.level = { id: 0, name: "바깥 번호판 놀이" };
-    if (entering) state.answerMode = "answer";
+    state.playKind = "expr";
+    state.answerMode = "expr";
     if (!forcedPlate) state.outdoorMode = "back";
     els.outdoorTools.hidden = false;
     els.next.textContent = "다음 차";
@@ -808,10 +801,16 @@
   }
 
   function nextPuzzle() {
+    clearNextTimer();
     if (state.track === "outdoor") {
       state.puzzle = makeOutdoorPuzzle();
     } else if (state.track === "stage") {
       state.puzzle = makeSchoolPuzzle(state.level);
+      if (state.playKind === "mental") {
+        for (let i = 0; i < 8 && !state.puzzle.hint; i += 1) {
+          state.puzzle = makeSchoolPuzzle(state.level);
+        }
+      }
     } else if (state.track === "indoor") {
       state.puzzle = makeIndoorPuzzle(state.level);
     } else {
@@ -822,15 +821,21 @@
 
   function resetPlay() {
     state.tokens = [];
+    state.solved = false;
+    const mental = state.playKind === "mental" && state.track !== "outdoor";
     if (state.track === "outdoor") {
       els.levelLabel.textContent = state.outdoorMode === "back" ? "바깥 놀이 · 뒤 숫자" : "바깥 놀이 · 전체 숫자";
       els.rule.textContent = state.puzzle.rule;
     } else {
       els.levelLabel.textContent = `${state.level.title} · ${state.level.name}`;
-      els.rule.textContent = state.level.rule;
+      els.rule.textContent = mental ? "식을 보고, 계산한 값만 적으세요." : state.level.rule;
     }
     renderPlate(state.puzzle.plate);
     els.target.textContent = String(state.puzzle.target);
+    if (els.plateBoard) els.plateBoard.hidden = mental;
+    if (els.goalLine) els.goalLine.hidden = mental;
+    if (els.mentalBoard) els.mentalBoard.hidden = !mental;
+    if (els.mentalExpr) els.mentalExpr.textContent = state.puzzle.hint || "";
     els.feedback.textContent = "";
     els.feedback.className = "feedback";
     els.next.hidden = true;
@@ -844,7 +849,7 @@
     renderExpr();
     syncModeButtons();
     syncAnswerMode();
-    els.playGuide.hidden = !usesOrderedGroups();
+    els.playGuide.hidden = mental || !usesOrderedGroups();
     hideCheer();
     renderStreak();
   }
@@ -853,8 +858,6 @@
     const answer = state.answerMode === "answer";
     els.answerForm.hidden = !answer;
     els.builder.hidden = answer;
-    els.answerOnly.setAttribute("aria-pressed", answer ? "true" : "false");
-    els.buildExpr.setAttribute("aria-pressed", answer ? "false" : "true");
   }
 
   function renderPlate(plate) {
@@ -1154,20 +1157,39 @@
   }
 
   function checkTypedAnswer() {
+    if (state.solved) return;
     const raw = els.answerInput.value.trim().replace(/,/g, "");
     if (!/^-?\d+(\.\d+)?$/.test(raw)) {
       setFeedback("답을 숫자로 적어 주세요.", false);
       return;
     }
     const value = Number(raw);
-    if (Math.abs(value - state.puzzle.target) < 1e-8) {
+    const expected = mentalAnswer();
+    if (Math.abs(value - expected) < 1e-8) {
       celebrate();
       return;
     }
     miss();
   }
 
+  function mentalAnswer() {
+    if (state.puzzle && state.puzzle.hint) {
+      try {
+        const src = String(state.puzzle.hint)
+          .replace(/×/g, "*")
+          .replace(/÷/g, "/")
+          .replace(/−/g, "-");
+        const value = parseExpression(src);
+        if (Number.isFinite(value)) return value;
+      } catch {
+        /* use stored target */
+      }
+    }
+    return state.puzzle.target;
+  }
+
   function checkAnswer() {
+    if (state.solved) return;
     if (state.answerMode === "answer") {
       checkTypedAnswer();
       return;
@@ -1211,11 +1233,7 @@
   function markCleared() {
     if (state.track === "stage") {
       const progress = stageState();
-      const stages = schoolStages();
       progress.cleared[state.level.id] = true;
-      if (state.level.id >= progress.unlocked && state.level.id < stages.length) {
-        progress.unlocked = state.level.id + 1;
-      }
       saveProgress();
     }
     if (state.track === "indoor") {
@@ -1263,12 +1281,16 @@
   }
 
   function celebrate() {
-    const before = state.track === "stage" ? stageState().unlocked : 0;
+    if (state.solved) return;
+    state.solved = true;
     state.streak += 1;
+    const gained = currentScoreValue();
+    state.score += gained;
     markCleared();
-    const unlockedNext = state.track === "stage" && stageState().unlocked > before;
+    saveProgress();
+    renderScore();
     const main = praiseLine();
-    const sub = unlockedNext ? "다음 단계가 열렸어요! 최고입니다!" : "최고입니다!";
+    const sub = `${gained}점! 다음 문제가 나와요.`;
     if (els.cheer) {
       els.cheer.hidden = false;
       els.cheerText.textContent = main;
@@ -1276,7 +1298,12 @@
     }
     setFeedback(main, true);
     renderStreak();
-    els.next.hidden = false;
+    els.next.hidden = true;
+    clearNextTimer();
+    state.nextTimer = setTimeout(() => {
+      state.nextTimer = 0;
+      if (state.track !== "home") nextPuzzle();
+    }, 1400);
   }
 
   function miss(extra) {
@@ -1292,36 +1319,46 @@
     els.modeAll.setAttribute("aria-pressed", back ? "false" : "true");
   }
 
-  function renderSchool() {
-    const school = SCHOOLS[state.school];
-    els.schoolNote.textContent = school.note;
-    els.guideExamples.innerHTML = school.examples.map((line) => `<li><code>${line}</code></li>`).join("");
-    els.schoolElem.setAttribute("aria-pressed", state.school === "elem" ? "true" : "false");
-    els.schoolMiddle.setAttribute("aria-pressed", state.school === "middle" ? "true" : "false");
-    els.schoolHigh.setAttribute("aria-pressed", state.school === "high" ? "true" : "false");
-    els.schoolAdv.setAttribute("aria-pressed", state.school === "adv" ? "true" : "false");
-    renderStages();
+  function readPlayKind() {
+    const mode = new URLSearchParams(location.search).get("mode");
+    return mode === "mental" || mode === "expr" ? mode : "";
   }
 
-  function setSchool(id) {
-    if (!SCHOOLS[id]) return;
-    state.school = id;
-    saveProgress();
-    renderSchool();
+  function renderHome() {
+    state.playKind = readPlayKind();
+    const greet = document.getElementById("player-greet");
+    if (greet && window.VibePlayer) greet.textContent = VibePlayer.greet();
+    const mental = state.playKind === "mental";
+    const expr = state.playKind === "expr";
+    if (els.modePick) els.modePick.hidden = Boolean(state.playKind);
+    if (els.stagePick) els.stagePick.hidden = !state.playKind;
+    if (els.outdoorWrap) els.outdoorWrap.hidden = mental;
+    if (els.gameTitle) els.gameTitle.textContent = mental ? "번호판 숫자 게임 · 암산하기" : expr ? "번호판 숫자 게임 · 식 만들기" : "번호판 숫자 게임";
+    if (els.gameLead) {
+      els.gameLead.textContent = mental
+        ? "번호판에서 읽은 식을 보고, 계산한 값만 적습니다."
+        : expr
+          ? "앞 숫자를 목표로 두고, 번호판 숫자로 식을 만듭니다."
+          : "식 만들기와 암산하기 중에서 골라 주세요.";
+    }
+    if (els.schoolNote) {
+      els.schoolNote.textContent = mental
+        ? "쉬운 단계는 간단한 식부터 나오고, 단계가 올라갈수록 식이 어려워집니다."
+        : "쉬운 단계는 사칙연산부터 시작하고, 단계가 올라갈수록 기호가 늘어납니다.";
+    }
+    renderScore();
+    if (state.playKind) renderStages();
   }
 
   function goHome() {
+    clearNextTimer();
     state.track = "home";
     hideCheer();
-    renderSchool();
+    renderHome();
     renderStreak();
     showPanel("home");
   }
 
-  document.getElementById("btn-school-elem").addEventListener("click", () => setSchool("elem"));
-  document.getElementById("btn-school-middle").addEventListener("click", () => setSchool("middle"));
-  document.getElementById("btn-school-high").addEventListener("click", () => setSchool("high"));
-  document.getElementById("btn-school-adv").addEventListener("click", () => setSchool("adv"));
   document.getElementById("btn-outdoor").addEventListener("click", () => startOutdoor());
   document.getElementById("btn-back").addEventListener("click", () => {
     goHome();
@@ -1336,6 +1373,10 @@
   });
   document.getElementById("btn-check").addEventListener("click", checkAnswer);
   document.getElementById("btn-hint").addEventListener("click", () => {
+    if (state.playKind === "mental" && state.track !== "outdoor") {
+      setFeedback(`힌트: ${formatNum(mentalAnswer())}`, true);
+      return;
+    }
     if (state.puzzle.hint) setFeedback(`힌트: ${state.puzzle.hint}`, true);
     else setFeedback("이 번호는 힌트를 찾지 못했습니다. 다른 차를 보세요.", false);
   });
@@ -1354,15 +1395,6 @@
   });
   document.getElementById("btn-take-one").addEventListener("click", () => takeGroup(1));
   document.getElementById("btn-take-two").addEventListener("click", () => takeGroup(2));
-  document.getElementById("btn-answer-only").addEventListener("click", () => {
-    state.answerMode = "answer";
-    syncAnswerMode();
-    els.answerInput.focus();
-  });
-  document.getElementById("btn-build-expr").addEventListener("click", () => {
-    state.answerMode = "expr";
-    syncAnswerMode();
-  });
   document.getElementById("answer-form").addEventListener("submit", (event) => {
     event.preventDefault();
     checkTypedAnswer();
@@ -1377,7 +1409,10 @@
     startOutdoor(plate);
   });
 
+  if (!window.VibePlayer || !VibePlayer.requireName("../")) {
+    return;
+  }
   loadProgress();
-  renderSchool();
+  renderHome();
   showPanel("home");
 })();

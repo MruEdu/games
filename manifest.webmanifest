@@ -1,0 +1,9 @@
+{
+  "name": "바이브스타틱스 수학 놀이",
+  "short_name": "수학 놀이",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ddd6c8",
+  "theme_color": "#ddd6c8",
+  "lang": "ko"
+}
