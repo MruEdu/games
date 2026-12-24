@@ -10,6 +10,8 @@
 
 * { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
@@ -103,6 +105,38 @@ h1 { margin: 8px 0; font-size: 34px; line-height: 1.25; }
   line-height: 1.6;
 }
 
+.install-card p { margin: 0 0 14px; color: var(--muted); line-height: 1.55; }
+.install-card .play-btn {
+  border: 0;
+  cursor: pointer;
+  margin: 0 0 16px;
+  font: inherit;
+}
+.install-done { color: var(--good); font-weight: 700; }
+.kakao-note {
+  background: #ebe1cc;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.install-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.install-steps > div {
+  background: #f7f3eb;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.install-steps h3 { margin: 0 0 8px; font-size: 20px; }
+.install-steps ol {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+.install-note { margin: 10px 0 0; font-size: 14px; }
+
 .name-card, .level-card {
   background: var(--card);
   border: 2px solid var(--line);
@@ -156,4 +190,5 @@ h1 { margin: 8px 0; font-size: 34px; line-height: 1.25; }
   .mini-plate { font-size: 26px; }
   .mini-nums span { width: 48px; height: 48px; font-size: 24px; }
   .name-row { flex-direction: column; }
+  .install-steps { grid-template-columns: 1fr; }
 }

@@ -65,5 +65,47 @@
     input.focus();
   });
 
+  setupInstallGuide();
   render();
+
+  function setupInstallGuide() {
+    const card = document.getElementById("install-card");
+    const installBtn = document.getElementById("btn-install");
+    const installDone = document.getElementById("install-done");
+    const kakaoNote = document.getElementById("kakao-note");
+    if (!card) return;
+
+    const standalone = window.matchMedia("(display-mode: standalone)").matches
+      || window.navigator.standalone === true;
+    if (standalone) {
+      card.hidden = true;
+      return;
+    }
+
+    if (/KAKAOTALK/i.test(navigator.userAgent) && kakaoNote) {
+      kakaoNote.hidden = false;
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      if (installBtn) installBtn.hidden = false;
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.hidden = true;
+      });
+    }
+
+    window.addEventListener("appinstalled", () => {
+      if (installBtn) installBtn.hidden = true;
+      if (installDone) installDone.hidden = false;
+    });
+  }
 })();
