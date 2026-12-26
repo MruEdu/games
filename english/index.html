@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>영어 공부방 · 바이브스타틱스 수학 놀이</title>
-  <meta name="description" content="종이를 접듯 한쪽을 가리고, 영어 단어와 짧은 문장을 공부하는 방입니다." />
+  <title>영어 공부방 · 바이브스타틱스 바이브 놀이터</title>
+  <meta name="description" content="영어 단어를 고르거나 직접 쓰고, 짧은 문장은 직접 써서 공부하는 방입니다." />
   <link rel="canonical" href="https://games.vibestatics.com/english/" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <meta name="theme-color" content="#ddd6c8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="수학 놀이" />
+  <meta name="apple-mobile-web-app-title" content="바이브 놀이터" />
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
   <link rel="icon" href="../icons/icon-192.png" type="image/png" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="top">
-    <p class="brand"><a href="../">수학 놀이</a> · 영어 공부방</p>
+    <p class="brand"><a href="../">바이브 놀이터</a> · 영어 공부방</p>
     <h1 id="room-title">영어 공부방</h1>
-    <p class="lead" id="room-lead">한쪽을 보고, 가려진 쪽을 적어 보세요. 종이를 접어 공부하듯 합니다.</p>
+    <p class="lead" id="room-lead">단어는 고르거나 직접 쓰고, 짧은 문장은 직접 씁니다.</p>
     <p class="greet" id="player-greet"></p>
     <p class="score-bar" id="score-bar">0점</p>
   </header>
@@ -26,7 +26,7 @@
   <main>
     <section class="panel" id="home-panel">
       <h2>공부 고르기</h2>
-      <p class="hint">단계는 언제든 자유롭게 고를 수 있습니다. 단어와 짧은 문장, 두 방향이 있습니다.</p>
+      <p class="hint">단계는 언제든 자유롭게 고를 수 있습니다. 단어는 고르기와 직접 쓰기가 있고, 짧은 문장은 직접 쓰기만 있습니다.</p>
 
       <p class="pick-label">단계</p>
       <div class="chip-row" id="level-row">
@@ -41,13 +41,20 @@
         <button type="button" class="chip" data-kind="sentences">짧은 문장</button>
       </div>
 
+      <p class="pick-label">방법</p>
+      <div class="chip-row" id="way-row">
+        <button type="button" class="chip" data-way="choice">고르기</button>
+        <button type="button" class="chip" data-way="type">직접 쓰기</button>
+      </div>
+      <p class="hint" id="way-hint">단어는 네 가지 중에서 고르거나, 종이를 접듯 직접 적을 수 있습니다.</p>
+
       <p class="pick-label">방향</p>
       <div class="chip-row" id="dir-row">
         <button type="button" class="chip" data-dir="en-ko">영어 → 한글</button>
         <button type="button" class="chip" data-dir="ko-en">한글 → 영어</button>
       </div>
 
-      <p class="streak" id="home-note">초등 · 단어 · 영어 → 한글로 시작합니다.</p>
+      <p class="streak" id="home-note">초등 · 단어 · 고르기 · 영어 → 한글로 시작합니다.</p>
       <button type="button" class="primary start-btn" id="btn-start">공부 시작</button>
       <p class="hint"><a href="../">홈으로</a></p>
     </section>
@@ -55,7 +62,7 @@
     <section class="panel play" id="play-panel" hidden>
       <div class="play-head">
         <div class="play-nav">
-          <button type="button" class="ghost" id="btn-back">고르기</button>
+          <button type="button" class="ghost" id="btn-back">다시 고르기</button>
           <a class="ghost home-btn" href="../">홈</a>
         </div>
         <p class="level-label" id="level-label">초등 · 단어</p>
@@ -71,6 +78,14 @@
           <p class="fold-kicker" id="hidden-label">한글을 적어 보세요</p>
           <p class="fold-answer" id="revealed-answer" hidden></p>
         </div>
+      </div>
+
+      <div class="choice-card" id="choice-card" hidden>
+        <p class="fold-kicker" id="choice-shown-label">영어</p>
+        <p class="fold-shown" id="choice-shown-text">happy</p>
+        <p class="fold-kicker" id="choice-prompt">알맞은 뜻을 골라 보세요</p>
+        <div class="choice-grid" id="choice-grid"></div>
+        <p class="fold-answer" id="choice-revealed" hidden></p>
       </div>
 
       <div class="cheer" id="cheer" hidden>
@@ -102,8 +117,8 @@
     <p>교과서 글을 옮기지 않고, 학교생활에서 쓰는 짧은 말로 공부합니다.</p>
   </footer>
 
-  <script src="../player.js?v=6"></script>
-  <script src="data.js?v=1"></script>
-  <script src="study.js?v=1"></script>
+  <script src="../player.js?v=7"></script>
+  <script src="data.js?v=2"></script>
+  <script src="study.js?v=2"></script>
 </body>
 </html>

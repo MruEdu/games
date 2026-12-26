@@ -1,13 +1,16 @@
 (function () {
   const PRAISE = ["참 잘했습니다!", "최고입니다!", "멋져요!", "대단해요!", "정확해요!", "훌륭합니다!"];
   const RETRY = ["괜찮아요. 다시 한번 적어 볼까요?", "천천히 다시 생각해 보세요.", "거의 다 왔어요. 한 번 더!"];
+  const RETRY_CHOICE = ["괜찮아요. 다시 한번 골라 볼까요?", "천천히 다시 생각해 보세요.", "거의 다 왔어요. 한 번 더!"];
   const LEVELS = { elem: "초등", mid: "중등", high: "고등" };
   const KINDS = { words: "단어", sentences: "짧은 문장" };
+  const WAYS = { choice: "고르기", type: "직접 쓰기" };
   const DIRS = { "en-ko": "영어 → 한글", "ko-en": "한글 → 영어" };
 
   const state = {
     level: "elem",
     kind: "words",
+    way: "choice",
     dir: "en-ko",
     score: 0,
     streak: 0,
@@ -15,6 +18,7 @@
     solved: false,
     item: null,
     queue: [],
+    choices: [],
     nextTimer: 0,
     listening: false,
   };
@@ -25,12 +29,20 @@
     greet: document.getElementById("player-greet"),
     scoreBar: document.getElementById("score-bar"),
     homeNote: document.getElementById("home-note"),
+    wayHint: document.getElementById("way-hint"),
     playStreak: document.getElementById("play-streak"),
     levelLabel: document.getElementById("level-label"),
+    foldCard: document.getElementById("fold-card"),
     shownLabel: document.getElementById("shown-label"),
     shownText: document.getElementById("shown-text"),
     hiddenLabel: document.getElementById("hidden-label"),
     revealed: document.getElementById("revealed-answer"),
+    choiceCard: document.getElementById("choice-card"),
+    choiceShownLabel: document.getElementById("choice-shown-label"),
+    choiceShownText: document.getElementById("choice-shown-text"),
+    choicePrompt: document.getElementById("choice-prompt"),
+    choiceGrid: document.getElementById("choice-grid"),
+    choiceRevealed: document.getElementById("choice-revealed"),
     answerLabel: document.getElementById("answer-label"),
     input: document.getElementById("answer-input"),
     form: document.getElementById("answer-form"),
@@ -47,12 +59,18 @@
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   let recognizer = null;
 
+  function isChoiceMode() {
+    return state.kind === "words" && state.way === "choice";
+  }
+
   function loadProgress() {
     const raw = (window.VibePlayer && VibePlayer.loadGame("english")) || {};
     state.score = Number(raw.score) || 0;
     if (raw.lastLevel && LEVELS[raw.lastLevel]) state.level = raw.lastLevel;
     if (raw.lastKind && KINDS[raw.lastKind]) state.kind = raw.lastKind;
+    if (raw.lastWay && WAYS[raw.lastWay]) state.way = raw.lastWay;
     if (raw.lastDir && DIRS[raw.lastDir]) state.dir = raw.lastDir;
+    if (state.kind === "sentences") state.way = "type";
   }
 
   function saveProgress() {
@@ -60,6 +78,7 @@
       score: state.score || 0,
       lastLevel: state.level,
       lastKind: state.kind,
+      lastWay: state.way,
       lastDir: state.dir,
     };
     if (window.VibePlayer) VibePlayer.saveGame("english", payload);
@@ -93,15 +112,31 @@
   }
 
   function renderHomeChoices() {
+    if (state.kind === "sentences") state.way = "type";
     pickOn("level-row", "data-level", state.level);
     pickOn("kind-row", "data-kind", state.kind);
+    pickOn("way-row", "data-way", state.way);
     pickOn("dir-row", "data-dir", state.dir);
-    els.homeNote.textContent = `${LEVELS[state.level]} · ${KINDS[state.kind]} · ${DIRS[state.dir]}로 시작합니다.`;
+    document.querySelectorAll("#way-row .chip").forEach((btn) => {
+      const way = btn.getAttribute("data-way");
+      btn.disabled = state.kind === "sentences" && way === "choice";
+    });
+    if (els.wayHint) {
+      els.wayHint.textContent = state.kind === "sentences"
+        ? "짧은 문장은 직접 쓰기로 공부합니다."
+        : "단어는 네 가지 중에서 고르거나, 종이를 접듯 직접 적을 수 있습니다.";
+    }
+    els.homeNote.textContent = `${LEVELS[state.level]} · ${KINDS[state.kind]} · ${WAYS[state.way]} · ${DIRS[state.dir]}로 시작합니다.`;
   }
 
   function bank() {
     const pack = (window.ENGLISH_DATA && ENGLISH_DATA[state.level]) || { words: [], sentences: [] };
     return state.kind === "sentences" ? pack.sentences.slice() : pack.words.slice();
+  }
+
+  function wordBank() {
+    const pack = (window.ENGLISH_DATA && ENGLISH_DATA[state.level]) || { words: [] };
+    return (pack.words || []).slice();
   }
 
   function shuffle(list) {
@@ -134,14 +169,82 @@
     return state.dir === "en-ko" ? state.item.ko[0] : state.item.en;
   }
 
+  function choiceAnswer() {
+    if (!state.item) return "";
+    return state.dir === "en-ko" ? state.item.ko[0] : state.item.en;
+  }
+
+  function meaningKeys(item) {
+    return (item.ko || []).map(normKo).filter(Boolean);
+  }
+
+  function meaningsOverlap(a, b) {
+    const keys = new Set(meaningKeys(a));
+    return meaningKeys(b).some((key) => keys.has(key));
+  }
+
+  function buildChoices() {
+    const item = state.item;
+    if (!item) return [];
+    const correctLabel = choiceAnswer();
+    const seen = new Set([state.dir === "en-ko" ? normKo(correctLabel) : normEn(correctLabel)]);
+    const distractors = [];
+    shuffle(wordBank()).forEach((word) => {
+      if (distractors.length >= 3) return;
+      if (!word || word.en === item.en) return;
+      if (meaningsOverlap(item, word)) return;
+      const label = state.dir === "en-ko" ? (word.ko && word.ko[0]) : word.en;
+      if (!label) return;
+      const key = state.dir === "en-ko" ? normKo(label) : normEn(label);
+      if (!key || seen.has(key)) return;
+      if (state.dir === "en-ko" && meaningKeys(item).indexOf(key) !== -1) return;
+      seen.add(key);
+      distractors.push({ label, correct: false });
+    });
+    return shuffle([{ label: correctLabel, correct: true }].concat(distractors));
+  }
+
+  function renderChoices() {
+    els.choiceGrid.innerHTML = "";
+    state.choices.forEach((choice) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.textContent = choice.label;
+      btn.addEventListener("click", () => pickChoice(choice, btn));
+      els.choiceGrid.appendChild(btn);
+    });
+  }
+
+  function lockChoices() {
+    els.choiceGrid.querySelectorAll(".choice-btn").forEach((btn) => {
+      btn.disabled = true;
+    });
+  }
+
+  function markCorrectChoice() {
+    els.choiceGrid.querySelectorAll(".choice-btn").forEach((btn) => {
+      if (btn.textContent === choiceAnswer()) btn.classList.add("answer");
+    });
+  }
+
   function renderCard() {
     const enToKo = state.dir === "en-ko";
+    const choiceMode = isChoiceMode();
+    els.foldCard.hidden = choiceMode;
+    els.choiceCard.hidden = !choiceMode;
+    els.form.hidden = choiceMode;
     els.shownLabel.textContent = enToKo ? "영어" : "한글";
     els.hiddenLabel.textContent = enToKo ? "한글을 적어 보세요" : "영어를 적어 보세요";
     els.answerLabel.textContent = enToKo ? "한글 답" : "영어 답";
     els.shownText.textContent = shownText();
     els.revealed.hidden = true;
     els.revealed.textContent = "";
+    els.choiceShownLabel.textContent = enToKo ? "영어" : "한글";
+    els.choiceShownText.textContent = shownText();
+    els.choicePrompt.textContent = enToKo ? "알맞은 뜻을 골라 보세요" : "알맞은 영어를 골라 보세요";
+    els.choiceRevealed.hidden = true;
+    els.choiceRevealed.textContent = "";
     els.input.value = "";
     els.input.placeholder = enToKo ? "한글 뜻을 적어 보세요" : "영어를 적어 보세요";
     els.next.hidden = true;
@@ -150,11 +253,21 @@
     state.missCount = 0;
     hideCheer();
     setFeedback("");
-    els.levelLabel.textContent = `${LEVELS[state.level]} · ${KINDS[state.kind]} · ${DIRS[state.dir]}`;
-    els.playStreak.textContent = state.streak > 0
-      ? `연속 ${state.streak}문제 맞혔어요!`
-      : "보이는 쪽을 읽고, 접힌 쪽에 답을 적어 보세요.";
-    els.input.focus();
+    els.levelLabel.textContent = `${LEVELS[state.level]} · ${KINDS[state.kind]} · ${WAYS[state.way]} · ${DIRS[state.dir]}`;
+    if (choiceMode) {
+      state.choices = buildChoices();
+      renderChoices();
+      els.playStreak.textContent = state.streak > 0
+        ? `연속 ${state.streak}문제 맞혔어요!`
+        : "보이는 쪽을 읽고, 알맞은 답을 골라 보세요.";
+    } else {
+      state.choices = [];
+      els.choiceGrid.innerHTML = "";
+      els.playStreak.textContent = state.streak > 0
+        ? `연속 ${state.streak}문제 맞혔어요!`
+        : "보이는 쪽을 읽고, 접힌 쪽에 답을 적어 보세요.";
+      els.input.focus();
+    }
   }
 
   function normEn(text) {
@@ -253,6 +366,13 @@
   }
 
   function revealAnswer() {
+    if (isChoiceMode()) {
+      els.choiceRevealed.hidden = false;
+      els.choiceRevealed.textContent = choiceAnswer();
+      markCorrectChoice();
+      lockChoices();
+      return;
+    }
     els.revealed.hidden = false;
     els.revealed.textContent = modelAnswer();
   }
@@ -285,15 +405,29 @@
     state.streak = 0;
     state.missCount += 1;
     hideCheer();
-    const retry = RETRY[Math.floor(Math.random() * RETRY.length)];
+    const lines = isChoiceMode() ? RETRY_CHOICE : RETRY;
+    const retry = lines[Math.floor(Math.random() * lines.length)];
     if (state.missCount >= 2) {
       revealAnswer();
-      setFeedback(`${retry} 접힌 쪽에 정답을 펼쳐 두었어요.`, "no");
+      setFeedback(`${retry} 정답을 보여 두었어요.`, "no");
     } else {
       setFeedback(retry, "no");
     }
     els.playStreak.textContent = "틀려도 괜찮아요. 다시 생각하면 됩니다.";
-    els.input.focus();
+    if (!isChoiceMode()) els.input.focus();
+  }
+
+  function pickChoice(choice, btn) {
+    if (state.solved) return;
+    if (choice.correct) {
+      btn.classList.add("ok");
+      lockChoices();
+      celebrate("ok");
+      return;
+    }
+    btn.classList.add("no");
+    btn.disabled = true;
+    miss();
   }
 
   function checkAnswer() {
@@ -315,6 +449,7 @@
   }
 
   function startStudy() {
+    if (state.kind === "sentences") state.way = "type";
     saveProgress();
     state.queue = shuffle(bank());
     state.streak = 0;
@@ -396,6 +531,13 @@
     const btn = event.target.closest("[data-kind]");
     if (!btn) return;
     state.kind = btn.getAttribute("data-kind");
+    if (state.kind === "sentences") state.way = "type";
+    renderHomeChoices();
+  });
+  document.getElementById("way-row").addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-way]");
+    if (!btn || btn.disabled) return;
+    state.way = btn.getAttribute("data-way");
     renderHomeChoices();
   });
   document.getElementById("dir-row").addEventListener("click", (event) => {
@@ -408,7 +550,7 @@
   document.getElementById("btn-back").addEventListener("click", goHomePanel);
   document.getElementById("btn-reveal").addEventListener("click", () => {
     revealAnswer();
-    setFeedback(`정답: ${modelAnswer()}`, "ok");
+    setFeedback(`정답: ${isChoiceMode() ? choiceAnswer() : modelAnswer()}`, "ok");
   });
   document.getElementById("btn-next").addEventListener("click", goNext);
   els.form.addEventListener("submit", (event) => {
