@@ -6,6 +6,8 @@
   const playPanel = document.getElementById("play-panel");
   const numbersLevel = document.getElementById("numbers-level");
   const plateLevel = document.getElementById("plate-level");
+  const englishLevel = document.getElementById("english-level");
+  const writingLevel = document.getElementById("writing-level");
   const totalScore = document.getElementById("total-score");
   const nameList = document.getElementById("name-list");
   const changeBtn = document.getElementById("btn-change-name");
@@ -43,6 +45,8 @@
     totalScore.textContent = `${name} · ${VibePlayer.totalScore()}점`;
     numbersLevel.textContent = `숫자 놀이 · ${VibePlayer.levelText("numbers")} · ${VibePlayer.scoreText("numbers")}`;
     plateLevel.textContent = `번호판 숫자 게임 · ${VibePlayer.levelText("plate")} · ${VibePlayer.scoreText("plate")}`;
+    if (englishLevel) englishLevel.textContent = `영어 공부방 · ${VibePlayer.levelText("english")} · ${VibePlayer.scoreText("english")}`;
+    if (writingLevel) writingLevel.textContent = `한글 글쓰기방 · ${VibePlayer.levelText("writing")} · ${VibePlayer.scoreText("writing")}`;
   }
 
   form.addEventListener("submit", (event) => {

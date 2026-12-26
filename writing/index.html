@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한글 글쓰기방 · 바이브스타틱스 수학 놀이</title>
+  <meta name="description" content="의견, 이유, 사례를 칸에 나누어 적고, 한 편의 글로 모아 보는 글쓰기방입니다." />
+  <link rel="canonical" href="https://games.vibestatics.com/writing/" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta name="theme-color" content="#ddd6c8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="수학 놀이" />
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+  <link rel="icon" href="../icons/icon-192.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <header class="top">
+    <p class="brand"><a href="../">수학 놀이</a> · 한글 글쓰기방</p>
+    <h1 id="room-title">한글 글쓰기방</h1>
+    <p class="lead" id="room-lead">칸에 나누어 적은 뒤, 한 편의 글로 모아 봅니다. 글의 솜씨를 점수로 매기지는 않습니다.</p>
+    <p class="greet" id="player-greet"></p>
+    <p class="score-bar" id="score-bar">0점</p>
+  </header>
+
+  <main>
+    <section class="panel" id="home-panel">
+      <h2>글의 길이 고르기</h2>
+      <p class="hint">처음에는 짧은 의견 글부터 써 보세요. 익숙해지면 더 긴 글로 가면 됩니다.</p>
+      <div class="mode-list" id="level-list">
+        <button type="button" class="mode-card" data-level="oreo">
+          <strong>초등 · 의견 글</strong>
+          <span>의견, 이유, 사례, 다시 의견의 네 칸입니다.</span>
+          <em>OREO</em>
+        </button>
+        <button type="button" class="mode-card" data-level="tee">
+          <strong>조금 더 긴 글</strong>
+          <span>주제, 설명, 예시의 세 칸입니다.</span>
+          <em>TEE</em>
+        </button>
+        <button type="button" class="mode-card" data-level="teeel">
+          <strong>문단</strong>
+          <span>주제, 설명, 근거, 예시, 연결/마무리의 다섯 칸입니다.</span>
+          <em>TEEEL</em>
+        </button>
+      </div>
+      <p class="hint"><a href="../">홈으로</a></p>
+    </section>
+
+    <section class="panel play" id="play-panel" hidden>
+      <div class="play-head">
+        <div class="play-nav">
+          <button type="button" class="ghost" id="btn-back">고르기</button>
+          <a class="ghost home-btn" href="../">홈</a>
+        </div>
+        <p class="level-label" id="level-label">초등 · 의견 글</p>
+      </div>
+
+      <p class="prompt-kicker">오늘의 주제</p>
+      <p class="prompt" id="prompt-text">숙제는 꼭 해야 할까요?</p>
+      <p class="hint" id="frame-hint">칸마다 한두 문장씩 적어 보세요.</p>
+
+      <form id="write-form">
+        <div id="box-list"></div>
+        <div class="actions">
+          <button type="button" id="btn-other">다른 주제</button>
+          <button type="submit" class="primary">글로 모으기</button>
+        </div>
+      </form>
+
+      <div class="cheer" id="cheer" hidden>
+        <p class="cheer-stars" aria-hidden="true">★ ★ ★</p>
+        <p class="cheer-main" id="cheer-text">참 잘했습니다!</p>
+        <p class="cheer-sub" id="cheer-sub">글을 끝까지 썼어요.</p>
+      </div>
+
+      <div class="assembled" id="assembled" hidden>
+        <p class="fold-kicker">모은 글</p>
+        <p class="assembled-text" id="assembled-text"></p>
+      </div>
+
+      <p class="feedback" id="feedback" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>칸이 비어 있지 않은지만 살펴봅니다. 마지막 글은 이 기기에 남겨 둡니다.</p>
+  </footer>
+
+  <script src="../player.js?v=6"></script>
+  <script src="write.js?v=1"></script>
+</body>
+</html>

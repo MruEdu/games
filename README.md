@@ -1,12 +1,14 @@
 # 바이브스타틱스 수학 놀이
 
-아이와 함께하는 수학 놀이 모음입니다.
+아이와 함께하는 수학 놀이와 공부방 모음입니다.
 
 ## 공개 주소
 
 - https://games.vibestatics.com/
 - 숫자 놀이: https://games.vibestatics.com/numbers/
 - 번호판 숫자 게임: https://games.vibestatics.com/plate/
+- 영어 공부방: https://games.vibestatics.com/english/
+- 한글 글쓰기방: https://games.vibestatics.com/writing/
 
 ## 구성
 
@@ -17,6 +19,8 @@
 | `/numbers/?mode=mental` | 숫자 놀이 · 암산하기 |
 | `/plate/?mode=expr` | 번호판 숫자 게임 · 식 만들기 |
 | `/plate/?mode=mental` | 번호판 숫자 게임 · 암산하기 |
+| `/english/` | 영어 공부방 · 단어와 짧은 문장 |
+| `/writing/` | 한글 글쓰기방 · 의견 글, 긴 글, 문단 |
 
 ## 핸드폰 홈 화면
 

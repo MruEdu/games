@@ -124,6 +124,14 @@
   function levelText(game) {
     const data = loadGame(game);
     if (!data) return "아직 시작 전";
+    if (game === "english") {
+      const names = { elem: "초등", mid: "중등", high: "고등" };
+      return names[data.lastLevel] || "공부 중";
+    }
+    if (game === "writing") {
+      const names = { oreo: "초등 의견 글", tee: "조금 더 긴 글", teeel: "문단" };
+      return names[data.lastLevel] || "쓰는 중";
+    }
     const cleared = clearedIds(data);
     const best = cleared.length ? Math.max.apply(null, cleared) : 0;
     const stage = Number(data.lastStage) || best;
@@ -136,7 +144,7 @@
   }
 
   function totalScore() {
-    return scoreOf("numbers") + scoreOf("plate");
+    return scoreOf("numbers") + scoreOf("plate") + scoreOf("english") + scoreOf("writing");
   }
 
   function requireName(homePath) {

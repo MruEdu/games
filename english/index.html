@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>영어 공부방 · 바이브스타틱스 수학 놀이</title>
+  <meta name="description" content="종이를 접듯 한쪽을 가리고, 영어 단어와 짧은 문장을 공부하는 방입니다." />
+  <link rel="canonical" href="https://games.vibestatics.com/english/" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta name="theme-color" content="#ddd6c8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="수학 놀이" />
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+  <link rel="icon" href="../icons/icon-192.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <header class="top">
+    <p class="brand"><a href="../">수학 놀이</a> · 영어 공부방</p>
+    <h1 id="room-title">영어 공부방</h1>
+    <p class="lead" id="room-lead">한쪽을 보고, 가려진 쪽을 적어 보세요. 종이를 접어 공부하듯 합니다.</p>
+    <p class="greet" id="player-greet"></p>
+    <p class="score-bar" id="score-bar">0점</p>
+  </header>
+
+  <main>
+    <section class="panel" id="home-panel">
+      <h2>공부 고르기</h2>
+      <p class="hint">단계는 언제든 자유롭게 고를 수 있습니다. 단어와 짧은 문장, 두 방향이 있습니다.</p>
+
+      <p class="pick-label">단계</p>
+      <div class="chip-row" id="level-row">
+        <button type="button" class="chip" data-level="elem">초등</button>
+        <button type="button" class="chip" data-level="mid">중등</button>
+        <button type="button" class="chip" data-level="high">고등</button>
+      </div>
+
+      <p class="pick-label">내용</p>
+      <div class="chip-row" id="kind-row">
+        <button type="button" class="chip" data-kind="words">단어</button>
+        <button type="button" class="chip" data-kind="sentences">짧은 문장</button>
+      </div>
+
+      <p class="pick-label">방향</p>
+      <div class="chip-row" id="dir-row">
+        <button type="button" class="chip" data-dir="en-ko">영어 → 한글</button>
+        <button type="button" class="chip" data-dir="ko-en">한글 → 영어</button>
+      </div>
+
+      <p class="streak" id="home-note">초등 · 단어 · 영어 → 한글로 시작합니다.</p>
+      <button type="button" class="primary start-btn" id="btn-start">공부 시작</button>
+      <p class="hint"><a href="../">홈으로</a></p>
+    </section>
+
+    <section class="panel play" id="play-panel" hidden>
+      <div class="play-head">
+        <div class="play-nav">
+          <button type="button" class="ghost" id="btn-back">고르기</button>
+          <a class="ghost home-btn" href="../">홈</a>
+        </div>
+        <p class="level-label" id="level-label">초등 · 단어</p>
+      </div>
+
+      <p class="streak" id="play-streak">보이는 쪽을 읽고, 접힌 쪽에 답을 적어 보세요.</p>
+
+      <div class="fold-card" id="fold-card">
+        <p class="fold-kicker" id="shown-label">영어</p>
+        <p class="fold-shown" id="shown-text">happy</p>
+        <div class="fold-crease" aria-hidden="true"><span>접힌 곳</span></div>
+        <div class="fold-hidden">
+          <p class="fold-kicker" id="hidden-label">한글을 적어 보세요</p>
+          <p class="fold-answer" id="revealed-answer" hidden></p>
+        </div>
+      </div>
+
+      <div class="cheer" id="cheer" hidden>
+        <p class="cheer-stars" aria-hidden="true">★ ★ ★</p>
+        <p class="cheer-main" id="cheer-text">참 잘했습니다!</p>
+        <p class="cheer-sub" id="cheer-sub">최고입니다!</p>
+      </div>
+
+      <form class="answer-form" id="answer-form">
+        <label for="answer-input" id="answer-label">가려진 쪽</label>
+        <div class="answer-row">
+          <input id="answer-input" name="answer" type="text" maxlength="120" placeholder="여기에 적어 보세요" autocomplete="off" />
+          <button type="button" class="mic-btn" id="btn-mic" hidden>말하기</button>
+          <button type="submit" class="primary">확인</button>
+        </div>
+        <p class="hint" id="voice-hint" hidden>말하기는 연습용입니다. 들은 말이 칸에 들어가면, 확인을 눌러 채점합니다.</p>
+      </form>
+
+      <div class="actions">
+        <button type="button" id="btn-reveal">정답 보기</button>
+        <button type="button" id="btn-next" hidden>다음 문제</button>
+      </div>
+
+      <p class="feedback" id="feedback" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>교과서 글을 옮기지 않고, 학교생활에서 쓰는 짧은 말로 공부합니다.</p>
+  </footer>
+
+  <script src="../player.js?v=6"></script>
+  <script src="data.js?v=1"></script>
+  <script src="study.js?v=1"></script>
+</body>
+</html>

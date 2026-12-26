@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>바이브스타틱스 수학 놀이</title>
-  <meta name="description" content="아이와 함께하는 수학 놀이. 식 만들기와 암산하기가 있습니다. 이름을 넣으면 레벨이 이어집니다." />
+  <meta name="description" content="아이와 함께하는 수학 놀이와 공부방. 숫자 놀이, 영어 공부방, 한글 글쓰기방이 있습니다. 이름을 넣으면 기록이 이어집니다." />
   <link rel="canonical" href="https://games.vibestatics.com/" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#ddd6c8" />
@@ -12,13 +12,13 @@
   <meta name="apple-mobile-web-app-title" content="수학 놀이" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="icon" href="icons/icon-192.png" type="image/png" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="hero">
     <p class="brand">바이브스타틱스 · 수학 놀이</p>
     <h1 id="greet-text">이름을 알려 주세요</h1>
-    <p class="lead">같은 핸드폰에서 다시 열면, 하던 레벨부터 이어서 할 수 있어요.</p>
+    <p class="lead">같은 핸드폰에서 다시 열면, 하던 놀이와 공부부터 이어서 할 수 있어요.</p>
   </header>
 
   <main>
@@ -40,6 +40,8 @@
         <p id="total-score">홍길동 · 0점</p>
         <p id="numbers-level">숫자 놀이 · 아직 시작 전 · 0점</p>
         <p id="plate-level">번호판 숫자 게임 · 아직 시작 전 · 0점</p>
+        <p id="english-level">영어 공부방 · 아직 시작 전 · 0점</p>
+        <p id="writing-level">한글 글쓰기방 · 아직 시작 전 · 0점</p>
         <button type="button" class="text-btn" id="btn-change-name">이름 바꾸기</button>
       </div>
 
@@ -66,6 +68,30 @@
         <div class="mode-actions">
           <a class="play-btn" href="plate/?mode=expr">식 만들기</a>
           <a class="play-btn play-btn-alt" href="plate/?mode=mental">암산하기</a>
+        </div>
+      </section>
+
+      <section class="game-card">
+        <div class="mini-en" aria-hidden="true">
+          <span>A</span><span>가</span>
+        </div>
+        <p class="card-kicker">세 번째 방</p>
+        <h2>영어 공부방</h2>
+        <p>종이를 접듯 한쪽을 가리고, 단어와 짧은 문장을 공부합니다. 초등, 중등, 고등을 자유롭게 고를 수 있습니다.</p>
+        <div class="mode-actions">
+          <a class="play-btn" href="english/">영어 공부방 열기</a>
+        </div>
+      </section>
+
+      <section class="game-card">
+        <div class="mini-write" aria-hidden="true">
+          <span>의견</span><span>이유</span><span>사례</span>
+        </div>
+        <p class="card-kicker">네 번째 방</p>
+        <h2>한글 글쓰기방</h2>
+        <p>의견과 이유를 칸에 나누어 적고, 한 편의 글로 모아 봅니다. 글의 솜씨를 점수로 매기지는 않습니다.</p>
+        <div class="mode-actions">
+          <a class="play-btn" href="writing/">한글 글쓰기방 열기</a>
         </div>
       </section>
     </div>
@@ -107,6 +133,8 @@
         <li>맞히면 “참 잘했습니다”, “최고입니다” 같은 칭찬이 나오고, 바로 다음 문제가 나옵니다.</li>
         <li>너무 쉬우면 홈이나 단계 고르기로 가서 다른 단계를 고르면 됩니다.</li>
         <li>틀려도 괜찮아요. 다시 생각하면 됩니다.</li>
+        <li>영어 공부방에서는 한쪽을 보고, 가려진 쪽을 적습니다. 비슷한 뜻도 받아 줍니다.</li>
+        <li>한글 글쓰기방에서는 칸을 채운 뒤 글을 모아 봅니다. 칸이 비어 있지 않은지만 살펴봅니다.</li>
         <li>핸드폰에서는 홈 화면에 바로가기를 만들어 두면 다음에 바로 열 수 있습니다.</li>
         <li>밖에서는 지나가는 자동차 번호판으로 바로 놀 수 있습니다.</li>
         <li>운전 중에는 하지 마세요. 차가 멈춘 곳이나 길을 걸을 때 함께 즐기면 됩니다.</li>
@@ -115,10 +143,10 @@
   </main>
 
   <footer class="foot">
-    <p>바이브스타틱스 수학 놀이 · 아이와 함께하는 숫자 놀이</p>
+    <p>바이브스타틱스 수학 놀이 · 아이와 함께하는 숫자 놀이와 공부방</p>
   </footer>
 
-  <script src="player.js?v=5"></script>
-  <script src="hub.js?v=6"></script>
+  <script src="player.js?v=6"></script>
+  <script src="hub.js?v=7"></script>
 </body>
 </html>

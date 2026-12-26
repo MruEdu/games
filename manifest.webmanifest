@@ -1,6 +1,7 @@
 {
   "name": "바이브스타틱스 수학 놀이",
   "short_name": "수학 놀이",
+  "description": "아이와 함께하는 수학 놀이와 공부방. 숫자 놀이, 영어 공부방, 한글 글쓰기방이 있습니다.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
