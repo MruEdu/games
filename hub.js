@@ -11,6 +11,7 @@
   const totalScore = document.getElementById("total-score");
   const nameList = document.getElementById("name-list");
   const changeBtn = document.getElementById("btn-change-name");
+  const nameStatus = document.getElementById("name-status");
 
   function renderNames() {
     const current = VibePlayer.currentName();
@@ -32,21 +33,22 @@
 
   function render() {
     const name = VibePlayer.currentName();
-    const ready = Boolean(name);
-    namePanel.hidden = ready;
-    playPanel.hidden = !ready;
-    if (!ready) {
-      greet.textContent = "이름을 알려 주세요";
-      renderNames();
-      input.focus();
-      return;
-    }
+    if (namePanel) namePanel.hidden = false;
+    if (playPanel) playPanel.hidden = false;
     greet.textContent = VibePlayer.greet(name);
-    totalScore.textContent = `${name} · ${VibePlayer.totalScore()}점`;
+    totalScore.textContent = name ? `${name} · ${VibePlayer.totalScore()}점` : `${VibePlayer.totalScore()}점`;
     numbersLevel.textContent = `숫자 놀이 · ${VibePlayer.levelText("numbers")} · ${VibePlayer.scoreText("numbers")}`;
     plateLevel.textContent = `번호판 숫자 게임 · ${VibePlayer.levelText("plate")} · ${VibePlayer.scoreText("plate")}`;
     if (englishLevel) englishLevel.textContent = `영어 공부방 · ${VibePlayer.levelText("english")} · ${VibePlayer.scoreText("english")}`;
     if (writingLevel) writingLevel.textContent = `한글 글쓰기방 · ${VibePlayer.levelText("writing")} · ${VibePlayer.scoreText("writing")}`;
+    if (nameStatus) {
+      nameStatus.textContent = name
+        ? `${name} 이름으로 점수와 단계가 이어집니다.`
+        : "이름을 넣으면 점수와 단계가 이어집니다.";
+    }
+    if (changeBtn) changeBtn.hidden = !name;
+    if (input && name && document.activeElement !== input) input.value = name;
+    renderNames();
   }
 
   form.addEventListener("submit", (event) => {
@@ -56,18 +58,17 @@
       input.focus();
       return;
     }
-    input.value = "";
     render();
   });
 
-  changeBtn.addEventListener("click", () => {
-    namePanel.hidden = false;
-    playPanel.hidden = true;
-    greet.textContent = "이름을 알려 주세요";
-    renderNames();
-    input.value = VibePlayer.currentName();
-    input.focus();
-  });
+  if (changeBtn) {
+    changeBtn.addEventListener("click", () => {
+      if (namePanel) namePanel.hidden = false;
+      if (playPanel) playPanel.hidden = false;
+      input.value = VibePlayer.currentName();
+      input.focus();
+    });
+  }
 
   setupInstallGuide();
   render();

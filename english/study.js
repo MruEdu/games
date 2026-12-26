@@ -558,7 +558,7 @@
     checkAnswer();
   });
 
-  if (!window.VibePlayer || !VibePlayer.requireName("../")) {
+  if (!window.VibePlayer) {
     return;
   }
   if (els.greet) els.greet.textContent = VibePlayer.greet();

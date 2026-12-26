@@ -1357,7 +1357,7 @@
     event.preventDefault();
     checkTypedAnswer();
   });
-  if (!window.VibePlayer || !VibePlayer.requireName("../")) {
+  if (!window.VibePlayer) {
     return;
   }
   loadProgress();

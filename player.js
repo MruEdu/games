@@ -2,6 +2,9 @@
   const SAVE_KEY = "vibestat-save-v1";
   const OLD_NUMBERS = "vibestat-numbers-progress-v1";
   const OLD_PLATE = "vibestat-plate-progress-v3";
+  const GUEST_KEY = "__guest__";
+  const GAMES = ["numbers", "plate", "english", "writing"];
+
   function scoreOf(game) {
     const data = loadGame(game);
     return data && Number(data.score) ? Number(data.score) : 0;
@@ -34,25 +37,35 @@
     return String(name || "").replace(/\s+/g, " ").trim().slice(0, 12);
   }
 
+  function isGuestKey(key) {
+    return !key || key === GUEST_KEY;
+  }
+
   function currentName() {
-    return readSave().current;
+    const current = cleanName(readSave().current);
+    return isGuestKey(current) ? "" : current;
   }
 
   function names() {
-    return Object.keys(readSave().players);
+    return Object.keys(readSave().players).filter((name) => !isGuestKey(name));
   }
 
-  function playerData(name) {
-    const save = readSave();
-    const key = cleanName(name || save.current);
-    if (!key) return null;
-    if (!save.players[key]) save.players[key] = {};
-    return save.players[key];
+  function activeKey() {
+    return currentName() || GUEST_KEY;
   }
 
-  function migrateOldProgress(name) {
+  function cloneData(value) {
+    return JSON.parse(JSON.stringify(value || {}));
+  }
+
+  function playerHasProgress(player) {
+    if (!player || typeof player !== "object") return false;
+    return GAMES.some((game) => player[game] && typeof player[game] === "object");
+  }
+
+  function migrateOldProgress(key) {
     const save = readSave();
-    const player = save.players[name] || {};
+    const player = save.players[key] || {};
     if (!player.numbers) {
       try {
         const old = JSON.parse(localStorage.getItem(OLD_NUMBERS) || "null");
@@ -69,15 +82,27 @@
         /* keep going */
       }
     }
-    save.players[name] = player;
+    save.players[key] = player;
     writeSave(save);
   }
 
   function setName(name) {
     const cleaned = cleanName(name);
-    if (!cleaned) return "";
+    if (!cleaned || isGuestKey(cleaned)) return "";
     const save = readSave();
-    if (!save.players[cleaned]) save.players[cleaned] = {};
+    const wasGuest = isGuestKey(cleanName(save.current));
+    const existing = save.players[cleaned];
+    const existingHasProgress = playerHasProgress(existing);
+
+    if (!existing) save.players[cleaned] = {};
+
+    if (wasGuest && !existingHasProgress) {
+      const guest = save.players[GUEST_KEY];
+      if (playerHasProgress(guest)) {
+        save.players[cleaned] = cloneData(guest);
+      }
+    }
+
     save.current = cleaned;
     writeSave(save);
     migrateOldProgress(cleaned);
@@ -86,22 +111,21 @@
 
   function greet(name) {
     const who = cleanName(name || currentName());
-    return who ? `${who}님 어서오세요` : "";
+    return who && !isGuestKey(who) ? `${who}님 어서오세요` : "어서 오세요";
   }
 
   function loadGame(game) {
-    const name = currentName();
-    if (!name) return null;
-    const player = playerData(name) || {};
+    const key = activeKey();
+    if (isGuestKey(key)) migrateOldProgress(GUEST_KEY);
+    const player = readSave().players[key] || {};
     return player[game] || null;
   }
 
   function saveGame(game, payload) {
-    const name = currentName();
-    if (!name) return;
+    const key = activeKey();
     const save = readSave();
-    if (!save.players[name]) save.players[name] = {};
-    save.players[name][game] = payload;
+    if (!save.players[key]) save.players[key] = {};
+    save.players[key][game] = payload;
     writeSave(save);
   }
 
@@ -147,10 +171,8 @@
     return scoreOf("numbers") + scoreOf("plate") + scoreOf("english") + scoreOf("writing");
   }
 
-  function requireName(homePath) {
-    if (currentName()) return true;
-    location.href = homePath || "../";
-    return false;
+  function requireName() {
+    return true;
   }
 
   global.VibePlayer = {

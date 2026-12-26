@@ -247,7 +247,7 @@
   document.getElementById("btn-other").addEventListener("click", otherPrompt);
   els.form.addEventListener("submit", finishWriting);
 
-  if (!window.VibePlayer || !VibePlayer.requireName("../")) {
+  if (!window.VibePlayer) {
     return;
   }
   if (els.greet) els.greet.textContent = VibePlayer.greet();
