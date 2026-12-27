@@ -26,6 +26,18 @@ body {
 
 .hero { padding: 32px 0 8px; }
 .brand { margin: 0; color: var(--muted); font-size: 14px; }
+.home-main-wrap { margin: 10px 0 0; }
+.home-main, .foot a {
+  color: var(--accent);
+  font-weight: 700;
+}
+.home-main {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #cfc4b2;
+}
 h1 { margin: 8px 0; font-size: 34px; line-height: 1.25; }
 .lead, .foot { color: var(--muted); }
 
