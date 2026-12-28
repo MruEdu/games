@@ -66,10 +66,7 @@ window.ENGLISH_WORDS = {
   ],
 };
 
-window.ENGLISH_QUESTION = function (track, grade) {
-  const key = track === "toeic" ? "toeic" : `${track}${grade}`;
-  const list = window.ENGLISH_WORDS[key] || [];
-  const item = list[Math.floor(Math.random() * list.length)];
+function englishQuestion(list, item) {
   const toKorean = Math.random() < 0.5;
   const answer = toKorean ? item.ko : item.en;
   const pool = list.map((word) => (toKorean ? word.ko : word.en)).filter((text) => text !== answer);
@@ -86,4 +83,15 @@ window.ENGLISH_QUESTION = function (track, grade) {
     speakLang: toKorean ? "en-US" : "ko-KR",
     listenLang: toKorean ? "ko-KR" : "en-US",
   };
+}
+
+window.ENGLISH_DECK = function (track, grade) {
+  const key = track === "toeic" ? "toeic" : `${track}${grade}`;
+  const list = window.ENGLISH_WORDS[key] || [];
+  return list.map((item) => englishQuestion(list, item));
+};
+
+window.ENGLISH_QUESTION = function (track, grade) {
+  const deck = window.ENGLISH_DECK(track, grade);
+  return deck[Math.floor(Math.random() * deck.length)];
 };

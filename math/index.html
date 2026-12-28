@@ -36,7 +36,7 @@
         <p class="problem-label" id="problem-label">계산한 답을 고르세요</p>
         <p class="problem-text" id="problem-text">3 + 2</p>
       </div>
-      <p class="round" id="round-text">1 / 5</p>
+      <p class="round" id="round-text">1 / 10</p>
       <div class="choice-grid" id="choice-grid"></div>
       <p class="feedback" id="feedback" role="status"></p>
       <div class="cheer" id="cheer" hidden>
@@ -49,7 +49,7 @@
   </main>
   <footer class="foot"><p>© 2026 바이브스타틱스 학습멘탈연구소</p></footer>
   <script src="../player.js?v=10"></script>
-  <script src="questions.js?v=1"></script>
+  <script src="questions.js?v=2"></script>
   <script>
     window.LEARN_ROOM = {
       id: "math",
@@ -58,9 +58,9 @@
         { id: "mid", name: "중등", grades: [1, 2, 3] },
         { id: "high", name: "고등", grades: [1, 2, 3] },
       ],
-      question: function (track, grade) { return window.MATH_QUESTION(track, grade); },
+      deck: function (track, grade) { return window.MATH_DECK(track, grade); },
     };
   </script>
-  <script src="../learn/engine.js?v=1"></script>
+  <script src="../learn/engine.js?v=3"></script>
 </body>
 </html>

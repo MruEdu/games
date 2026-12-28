@@ -2,7 +2,6 @@
   const room = window.LEARN_ROOM;
   if (!room || !window.VibePlayer) return;
 
-  const ROUND = 5;
   const PRAISE = ["참 잘했습니다!", "최고입니다!", "멋져요!", "정답이에요!", "대단해요!"];
   const state = {
     track: "",
@@ -12,6 +11,7 @@
     locked: false,
     question: null,
     lastLabel: "",
+    deck: [],
   };
 
   const els = {
@@ -94,26 +94,36 @@
     show("grade");
   }
 
+  function buildDeck() {
+    const list = room.deck ? room.deck(state.track, state.grade) : [];
+    return list.slice().sort(() => Math.random() - 0.5);
+  }
+
   function startPlay(grade) {
     state.grade = grade;
     state.round = 0;
     state.locked = false;
     const track = trackById(state.track);
     state.lastLabel = labelFor(track, grade);
+    state.deck = buildDeck();
     save();
     els.level.textContent = state.lastLabel;
     els.cheer.hidden = true;
     show("play");
+    if (!state.deck.length) {
+      finish();
+      return;
+    }
     nextQuestion();
   }
 
   function nextQuestion() {
     state.locked = false;
     state.round += 1;
-    state.question = room.question(state.track, state.grade);
+    state.question = state.deck[state.round - 1];
     els.promptLabel.textContent = state.question.label;
     els.prompt.textContent = state.question.prompt;
-    els.round.textContent = `${state.round} / ${ROUND}`;
+    els.round.textContent = `${state.round} / ${state.deck.length}`;
     els.feedback.textContent = room.voice ? "들어 보고, 맞는 답을 고르거나 말해 보세요." : "맞는 답을 고르세요.";
     els.feedback.className = "feedback";
     renderVoice();
@@ -168,7 +178,7 @@
       els.feedback.className = "feedback bad";
     }
     window.setTimeout(() => {
-      if (state.round >= ROUND) finish();
+      if (state.round >= state.deck.length) finish();
       else nextQuestion();
     }, 1100);
   }
@@ -176,7 +186,7 @@
   function finish() {
     els.cheer.hidden = false;
     els.cheerText.textContent = PRAISE[randInt(0, PRAISE.length - 1)];
-    els.cheerSub.textContent = `${state.lastLabel} 한 판을 마쳤습니다.`;
+    els.cheerSub.textContent = `${state.lastLabel} 문제를 모두 마쳤습니다.`;
     els.choices.innerHTML = "";
     els.cheer.scrollIntoView({ block: "center" });
   }

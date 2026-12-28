@@ -36,7 +36,7 @@
         <p class="problem-label" id="problem-label">이 한자의 뜻을 고르세요</p>
         <p class="problem-text" id="problem-text">一</p>
       </div>
-      <p class="round" id="round-text">1 / 5</p>
+      <p class="round" id="round-text">1 / 10</p>
       <div class="voice-bar" id="voice-bar">
         <button type="button" class="primary" id="btn-speak">읽어 주기</button>
         <button type="button" class="ghost" id="btn-listen">말하기</button>
@@ -54,7 +54,7 @@
   </main>
   <footer class="foot"><p>© 2026 바이브스타틱스 학습멘탈연구소</p></footer>
   <script src="../player.js?v=10"></script>
-  <script src="data.js?v=2"></script>
+  <script src="data.js?v=3"></script>
   <script>
     window.LEARN_ROOM = {
       id: "hanja",
@@ -64,10 +64,10 @@
         { id: "high", name: "고등", grades: [1, 2, 3] },
       ],
       voice: true,
-      question: function (track, grade) { return window.HANJA_QUESTION(track, grade); },
+      deck: function (track, grade) { return window.HANJA_DECK(track, grade); },
     };
   </script>
   <script src="../learn/voice.js?v=1"></script>
-  <script src="../learn/engine.js?v=2"></script>
+  <script src="../learn/engine.js?v=3"></script>
 </body>
 </html>

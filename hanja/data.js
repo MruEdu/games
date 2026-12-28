@@ -76,9 +76,7 @@ window.HANJA_READING = {
   "憲": "헌", "裁": "재", "訟": "송", "證": "증", "據": "거", "論": "론", "爭": "쟁", "協": "협", "議": "의",
 };
 
-window.HANJA_QUESTION = function (track, grade) {
-  const list = window.HANJA_BANK[`${track}${grade}`] || [];
-  const item = list[Math.floor(Math.random() * list.length)];
+function hanjaQuestion(list, item) {
   const toMeaning = Math.random() < 0.5;
   const answer = toMeaning ? item.meaning : item.hanja;
   const pool = list.map((entry) => (toMeaning ? entry.meaning : entry.hanja)).filter((text) => text !== answer);
@@ -97,4 +95,14 @@ window.HANJA_QUESTION = function (track, grade) {
     listenLang: "ko-KR",
     accept: toMeaning ? [item.meaning] : [item.hanja, reading, item.meaning],
   };
+}
+
+window.HANJA_DECK = function (track, grade) {
+  const list = window.HANJA_BANK[`${track}${grade}`] || [];
+  return list.map((item) => hanjaQuestion(list, item));
+};
+
+window.HANJA_QUESTION = function (track, grade) {
+  const deck = window.HANJA_DECK(track, grade);
+  return deck[Math.floor(Math.random() * deck.length)];
 };
