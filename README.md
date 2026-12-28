@@ -8,6 +8,7 @@
 - 수학: https://games.vibestatics.com/math/
 - 영어 단어: https://games.vibestatics.com/english/
 - 한자: https://games.vibestatics.com/hanja/
+- 몽골어 베타: https://games.vibestatics.com/mongolian/
 - 한글 글쓰기방: https://games.vibestatics.com/writing/
 - 번호판 숫자 게임: https://games.vibestatics.com/plate/
 
@@ -18,7 +19,8 @@
 | `/` | 방 고르기. 이름은 선택이며, 넣으면 점수와 단계가 이어집니다 |
 | `/math/` | 수학. 초등 1~6학년, 중등 1~3학년, 고등 1~3학년 |
 | `/english/` | 영어 단어. 학년별 고르기, 고등 다음 토익 |
-| `/hanja/` | 한자. 학년별 뜻 고르기 |
+| `/hanja/` | 한자. 학년별 뜻 고르기, 한국어 읽어 주기 |
+| `/mongolian/` | 몽골어 베타. 쉬운 단어 고르기 |
 | `/writing/` | 한글 글쓰기방 · 의견 글, 긴 글, 문단 |
 | `/plate/?mode=expr` | 번호판 숫자 게임 · 식 만들기 |
 | `/plate/?mode=mental` | 번호판 숫자 게임 · 암산하기 |

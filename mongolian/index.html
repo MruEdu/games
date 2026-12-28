@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>몽골어 베타 · 학습 놀이방</title>
+  <meta name="description" content="몽골어 단어를 고르고, 되는 기기에서는 읽어 주는 베타 놀이입니다." />
+  <link rel="canonical" href="https://games.vibestatics.com/mongolian/" />
+  <link rel="stylesheet" href="../learn/room.css?v=2" />
+</head>
+<body>
+  <header class="top">
+    <p class="brand"><a href="../">학습 놀이방</a> · 몽골어 베타</p>
+    <h1>몽골어 베타</h1>
+    <p class="lead">쉬운 몽골어 단어를 고릅니다. 읽어 주기는 몽골어 목소리가 있는 기기에서만 됩니다.</p>
+    <p class="greet" id="player-greet"></p>
+    <p class="score-bar" id="score-bar">0점</p>
+  </header>
+  <main>
+    <section class="panel" id="pick-school">
+      <h2>베타 놀이</h2>
+      <p class="hint">몽골어 목소리와 알아듣기는 기기와 인터넷에 따라 달라집니다.</p>
+      <div class="pick-grid" id="school-grid"></div>
+    </section>
+    <section class="panel" id="pick-grade" hidden>
+      <h2 id="grade-title">학년 고르기</h2>
+      <div class="pick-grid" id="grade-grid"></div>
+      <button type="button" class="ghost" id="btn-back-school">다시 고르기</button>
+    </section>
+    <section class="panel" id="play-panel" hidden>
+      <div class="play-head">
+        <button type="button" class="ghost" id="btn-back-grade">다시 고르기</button>
+        <p class="level-label" id="level-label">몽골어 베타</p>
+      </div>
+      <div class="problem">
+        <p class="problem-label" id="problem-label">이 몽골어의 뜻을 고르세요</p>
+        <p class="problem-text" id="problem-text">ном</p>
+      </div>
+      <p class="round" id="round-text">1 / 5</p>
+      <div class="voice-bar" id="voice-bar">
+        <button type="button" class="primary" id="btn-speak">읽어 주기</button>
+        <button type="button" class="ghost" id="btn-listen">말하기</button>
+        <p class="voice-note" id="voice-note"></p>
+      </div>
+      <div class="choice-grid" id="choice-grid"></div>
+      <p class="feedback" id="feedback" role="status"></p>
+      <div class="cheer" id="cheer" hidden>
+        <p class="cheer-main" id="cheer-text">참 잘했습니다!</p>
+        <p id="cheer-sub"></p>
+        <button type="button" class="primary" id="btn-again">한 판 더</button>
+        <button type="button" class="ghost" id="btn-home-pick">다시 고르기</button>
+      </div>
+    </section>
+  </main>
+  <footer class="foot"><p>© 2026 바이브스타틱스 학습멘탈연구소</p></footer>
+  <script src="../player.js?v=10"></script>
+  <script src="words.js?v=1"></script>
+  <script>
+    window.LEARN_ROOM = {
+      id: "mongolian",
+      voice: true,
+      betaVoice: true,
+      tracks: [{ id: "beta", name: "베타 시작" }],
+      question: function () { return window.MONGOLIAN_QUESTION(); },
+    };
+  </script>
+  <script src="../learn/voice.js?v=1"></script>
+  <script src="../learn/engine.js?v=2"></script>
+</body>
+</html>

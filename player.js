@@ -3,7 +3,7 @@
   const OLD_NUMBERS = "vibestat-numbers-progress-v1";
   const OLD_PLATE = "vibestat-plate-progress-v3";
   const GUEST_KEY = "__guest__";
-  const GAMES = ["numbers", "math", "plate", "english", "hanja", "writing"];
+  const GAMES = ["numbers", "math", "plate", "english", "hanja", "mongolian", "writing"];
 
   function scoreOf(game) {
     const data = loadGame(game);
@@ -148,7 +148,7 @@
   function levelText(game) {
     const data = loadGame(game);
     if (!data) return "아직 시작 전";
-    if (game === "english" || game === "math" || game === "hanja") {
+    if (game === "english" || game === "math" || game === "hanja" || game === "mongolian") {
       if (data.lastLabel) return data.lastLabel;
       const names = { elem: "초등", mid: "중등", high: "고등", toeic: "토익" };
       return names[data.lastLevel] || "공부 중";
@@ -169,7 +169,7 @@
   }
 
   function totalScore() {
-    return scoreOf("numbers") + scoreOf("math") + scoreOf("plate") + scoreOf("english") + scoreOf("hanja") + scoreOf("writing");
+    return scoreOf("numbers") + scoreOf("math") + scoreOf("plate") + scoreOf("english") + scoreOf("hanja") + scoreOf("mongolian") + scoreOf("writing");
   }
 
   function requireName() {

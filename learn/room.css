@@ -114,6 +114,21 @@ h2 { margin: 0 0 8px; font-size: 24px; }
   word-break: keep-all;
 }
 
+.voice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 8px 0;
+}
+.voice-note {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 .feedback {
   min-height: 1.5em;
   margin: 8px 0 0;

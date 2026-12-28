@@ -1,6 +1,6 @@
 window.ENGLISH_WORDS = {
   elem1: [
-    { en: "apple", ko: "사과" }, { en: "book", ko: "책" }, { en: "cat", ko: "고양이" }, { en: "dog", ko: "개" },
+    { en: "banana", ko: "바나나" }, { en: "apple", ko: "사과" }, { en: "book", ko: "책" }, { en: "cat", ko: "고양이" }, { en: "dog", ko: "개" },
     { en: "school", ko: "학교" }, { en: "water", ko: "물" }, { en: "milk", ko: "우유" }, { en: "house", ko: "집" },
     { en: "friend", ko: "친구" }, { en: "bag", ko: "가방" },
   ],
@@ -82,5 +82,8 @@ window.ENGLISH_QUESTION = function (track, grade) {
     prompt: toKorean ? item.en : item.ko,
     answer,
     choices,
+    speakText: toKorean ? item.en : item.ko,
+    speakLang: toKorean ? "en-US" : "ko-KR",
+    listenLang: toKorean ? "ko-KR" : "en-US",
   };
 };

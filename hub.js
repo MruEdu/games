@@ -8,6 +8,7 @@
   const plateLevel = document.getElementById("plate-level");
   const englishLevel = document.getElementById("english-level");
   const hanjaLevel = document.getElementById("hanja-level");
+  const mongolianLevel = document.getElementById("mongolian-level");
   const writingLevel = document.getElementById("writing-level");
   const totalScore = document.getElementById("total-score");
   const nameList = document.getElementById("name-list");
@@ -41,6 +42,7 @@
     if (mathLevel) mathLevel.textContent = `수학 · ${VibePlayer.levelText("math")} · ${VibePlayer.scoreText("math")}`;
     if (englishLevel) englishLevel.textContent = `영어 단어 · ${VibePlayer.levelText("english")} · ${VibePlayer.scoreText("english")}`;
     if (hanjaLevel) hanjaLevel.textContent = `한자 · ${VibePlayer.levelText("hanja")} · ${VibePlayer.scoreText("hanja")}`;
+    if (mongolianLevel) mongolianLevel.textContent = `몽골어 베타 · ${VibePlayer.levelText("mongolian")} · ${VibePlayer.scoreText("mongolian")}`;
     if (writingLevel) writingLevel.textContent = `한글 글쓰기방 · ${VibePlayer.levelText("writing")} · ${VibePlayer.scoreText("writing")}`;
     plateLevel.textContent = `번호판 숫자 게임 · ${VibePlayer.levelText("plate")} · ${VibePlayer.scoreText("plate")}`;
     if (nameStatus) {

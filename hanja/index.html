@@ -6,7 +6,7 @@
   <title>한자 · 학습 놀이방</title>
   <meta name="description" content="학년을 고르고, 한자의 뜻을 고르는 놀이입니다." />
   <link rel="canonical" href="https://games.vibestatics.com/hanja/" />
-  <link rel="stylesheet" href="../learn/room.css?v=1" />
+  <link rel="stylesheet" href="../learn/room.css?v=2" />
 </head>
 <body>
   <header class="top">
@@ -37,6 +37,11 @@
         <p class="problem-text" id="problem-text">一</p>
       </div>
       <p class="round" id="round-text">1 / 5</p>
+      <div class="voice-bar" id="voice-bar">
+        <button type="button" class="primary" id="btn-speak">읽어 주기</button>
+        <button type="button" class="ghost" id="btn-listen">말하기</button>
+        <p class="voice-note" id="voice-note"></p>
+      </div>
       <div class="choice-grid" id="choice-grid"></div>
       <p class="feedback" id="feedback" role="status"></p>
       <div class="cheer" id="cheer" hidden>
@@ -48,8 +53,8 @@
     </section>
   </main>
   <footer class="foot"><p>© 2026 바이브스타틱스 학습멘탈연구소</p></footer>
-  <script src="../player.js?v=9"></script>
-  <script src="data.js?v=1"></script>
+  <script src="../player.js?v=10"></script>
+  <script src="data.js?v=2"></script>
   <script>
     window.LEARN_ROOM = {
       id: "hanja",
@@ -58,9 +63,11 @@
         { id: "mid", name: "중등", grades: [1, 2, 3] },
         { id: "high", name: "고등", grades: [1, 2, 3] },
       ],
+      voice: true,
       question: function (track, grade) { return window.HANJA_QUESTION(track, grade); },
     };
   </script>
-  <script src="../learn/engine.js?v=1"></script>
+  <script src="../learn/voice.js?v=1"></script>
+  <script src="../learn/engine.js?v=2"></script>
 </body>
 </html>

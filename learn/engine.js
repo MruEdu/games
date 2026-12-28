@@ -114,8 +114,10 @@
     els.promptLabel.textContent = state.question.label;
     els.prompt.textContent = state.question.prompt;
     els.round.textContent = `${state.round} / ${ROUND}`;
-    els.feedback.textContent = "맞는 답을 고르세요.";
+    els.feedback.textContent = room.voice ? "들어 보고, 맞는 답을 고르거나 말해 보세요." : "맞는 답을 고르세요.";
     els.feedback.className = "feedback";
+    renderVoice();
+    if (room.voice && state.question.speakText) window.VibeVoice.speak(state.question.speakText, state.question.speakLang);
     els.choices.innerHTML = "";
     const choices = state.question.choices.slice().sort(() => Math.random() - 0.5);
     choices.forEach((choice) => {
@@ -126,6 +128,25 @@
       btn.addEventListener("click", () => pick(btn, choice));
       els.choices.appendChild(btn);
     });
+  }
+
+  function renderVoice() {
+    const bar = document.getElementById("voice-bar");
+    if (!bar) return;
+    bar.hidden = !room.voice;
+    const speakBtn = document.getElementById("btn-speak");
+    const listenBtn = document.getElementById("btn-listen");
+    const note = document.getElementById("voice-note");
+    if (!room.voice || !window.VibeVoice) return;
+    const lang = state.question && state.question.speakLang;
+    const canSpeak = lang ? VibeVoice.canSpeak(lang) : false;
+    if (speakBtn) speakBtn.hidden = !canSpeak;
+    if (listenBtn) listenBtn.hidden = !(window.SpeechRecognition || window.webkitSpeechRecognition);
+    if (note) {
+      note.textContent = canSpeak
+        ? (room.betaVoice ? "베타: 이 기기에서 몽골어 목소리를 찾았습니다." : "읽어 주기를 누르면 다시 들을 수 있습니다.")
+        : "이 기기에는 몽골어 목소리가 없어 글자만 보여 줍니다.";
+    }
   }
 
   function pick(btn, choice) {
@@ -170,6 +191,40 @@
     if (track && track.grades) openTrack(state.track);
     else show("school");
   });
+  const speakBtn = document.getElementById("btn-speak");
+  const listenBtn = document.getElementById("btn-listen");
+  if (speakBtn) {
+    speakBtn.addEventListener("click", () => {
+      if (!state.question || !window.VibeVoice) return;
+      const ok = VibeVoice.speak(state.question.speakText, state.question.speakLang);
+      if (!ok) els.feedback.textContent = "이 기기에서는 이 말을 읽어 줄 수 없습니다.";
+    });
+  }
+  if (listenBtn) {
+    listenBtn.addEventListener("click", async () => {
+      if (state.locked || !state.question || !window.VibeVoice) return;
+      listenBtn.textContent = "듣는 중";
+      try {
+        const said = await VibeVoice.listen(state.question.listenLang || "ko-KR");
+        const accepted = state.question.accept || [state.question.answer];
+        const hit = said.find((text) => accepted.some((answer) => VibeVoice.matches(text, answer)));
+        const choice = hit || said[0] || "";
+        const btn = hit
+          ? [...els.choices.children].find((item) => item.textContent === state.question.answer)
+          : null;
+        els.feedback.textContent = choice ? `들은 말: ${choice}` : "잘 듣지 못했어요.";
+        if (btn) pick(btn, btn.textContent);
+        else {
+          els.feedback.textContent = choice ? `들은 말: ${choice}. 다시 말하거나 골라 보세요.` : "잘 듣지 못했어요. 다시 말하거나 골라 보세요.";
+          els.feedback.className = "feedback bad";
+        }
+      } catch {
+        els.feedback.textContent = "잘 듣지 못했어요. 다시 말하거나 골라 보세요.";
+        els.feedback.className = "feedback bad";
+      }
+      listenBtn.textContent = "말하기";
+    });
+  }
   document.getElementById("btn-again").addEventListener("click", () => startPlay(state.grade));
   document.getElementById("btn-home-pick").addEventListener("click", () => show("school"));
 
