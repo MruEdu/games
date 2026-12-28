@@ -63,6 +63,12 @@ h1 { margin: 8px 0; font-size: 34px; line-height: 1.25; }
   background: #3f6b4e;
 }
 
+.notes-count {
+  margin: 0 0 8px;
+  font-weight: 800;
+  color: #9a3412;
+}
+
 .mini-nums {
   display: flex;
   justify-content: center;

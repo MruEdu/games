@@ -27,6 +27,62 @@ body {
 .top { padding: 22px 0 6px; }
 .brand { margin: 0; color: var(--muted); font-size: 14px; }
 .brand a, .foot a, .hint a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+.room-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+.home-go, .notes-go, a.home-go, a.notes-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.home-go, a.home-go {
+  background: #fff;
+  border: 2px solid #cfc4b2;
+  color: var(--ink);
+}
+
+.notes-go, a.notes-go {
+  background: #efe0d0;
+  border: 2px solid #d7b394;
+  color: var(--ink);
+}
+
+.play-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.note-list { display: grid; gap: 10px; margin: 12px 0; }
+.note-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  border-radius: 18px;
+  border: 2px solid #d7b394;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.note-card strong { display: block; font-size: 22px; margin: 4px 0; }
+.note-meta { margin: 0; color: var(--muted); font-size: 14px; font-weight: 700; }
+.note-miss { margin: 6px 0 0; color: var(--bad); font-weight: 700; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.filter-row button.on { background: var(--accent); color: #fff; }
 h1 { margin: 6px 0; font-size: 32px; }
 h2 { margin: 0 0 8px; font-size: 24px; }
 .lead, .hint, .foot { color: var(--muted); }
@@ -146,6 +202,6 @@ h2 { margin: 0 0 8px; font-size: 24px; }
   text-align: center;
 }
 .cheer-main { margin: 6px 0; font-size: 28px; font-weight: 800; }
-.cheer button { margin: 4px; }
+.cheer button, .cheer .home-go { margin: 4px; }
 
 .foot { padding: 8px 0 28px; text-align: center; }

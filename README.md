@@ -11,6 +11,7 @@
 - 몽골어 베타: https://games.vibestatics.com/mongolian/
 - 한글 글쓰기방: https://games.vibestatics.com/writing/
 - 번호판 숫자 게임: https://games.vibestatics.com/plate/
+- 오답 노트: https://games.vibestatics.com/notes/
 
 ## 구성
 
@@ -24,6 +25,7 @@
 | `/writing/` | 한글 글쓰기방 · 의견 글, 긴 글, 문단 |
 | `/plate/?mode=expr` | 번호판 숫자 게임 · 식 만들기 |
 | `/plate/?mode=mental` | 번호판 숫자 게임 · 암산하기 |
+| `/notes/` | 오답 노트. 틀린 문제를 이 기기에 모아 다시 풀어 봅니다 |
 
 ## 핸드폰 홈 화면
 

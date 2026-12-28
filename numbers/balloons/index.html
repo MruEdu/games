@@ -12,11 +12,12 @@
   <meta name="apple-mobile-web-app-title" content="바이브 놀이터" />
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
   <link rel="icon" href="../../icons/icon-192.png" type="image/png" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="top">
-    <p class="brand"><a href="../../">바이브 놀이터</a> · <a href="../">숫자 놀이</a> · 풍선 터뜨리기</p>
+    <p class="brand"><a href="../../">학습 놀이방</a> · <a href="../">숫자 놀이</a> · 풍선 터뜨리기</p>
+    <p class="home-go-wrap"><a class="home-go" href="../../">홈으로 가기</a></p>
     <h1>풍선 터뜨리기</h1>
     <p class="lead">식을 보고, 답이 적힌 풍선을 손으로 톡 누르세요.</p>
     <p class="greet" id="player-greet"></p>
@@ -34,7 +35,10 @@
 
     <section class="panel play" id="play-panel" hidden>
       <div class="play-head">
-        <button type="button" class="ghost" id="btn-back">단계</button>
+        <div class="play-nav">
+          <button type="button" class="ghost" id="btn-back">단계</button>
+          <a class="home-go" href="../../">홈으로 가기</a>
+        </div>
         <p class="level-label" id="level-label">1단계</p>
       </div>
 
@@ -53,6 +57,7 @@
         <p class="cheer-sub" id="cheer-sub">풍선이 팡 터졌어요!</p>
         <button type="button" class="primary" id="btn-again">한 판 더</button>
         <button type="button" id="btn-next-stage" hidden>다음 단계</button>
+        <a class="home-go" href="../../">홈으로 가기</a>
       </div>
     </section>
   </main>

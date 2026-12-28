@@ -10,6 +10,7 @@
   const hanjaLevel = document.getElementById("hanja-level");
   const mongolianLevel = document.getElementById("mongolian-level");
   const writingLevel = document.getElementById("writing-level");
+  const notesCount = document.getElementById("notes-count");
   const totalScore = document.getElementById("total-score");
   const nameList = document.getElementById("name-list");
   const changeBtn = document.getElementById("btn-change-name");
@@ -45,6 +46,10 @@
     if (mongolianLevel) mongolianLevel.textContent = `몽골어 베타 · ${VibePlayer.levelText("mongolian")} · ${VibePlayer.scoreText("mongolian")}`;
     if (writingLevel) writingLevel.textContent = `한글 글쓰기방 · ${VibePlayer.levelText("writing")} · ${VibePlayer.scoreText("writing")}`;
     plateLevel.textContent = `번호판 숫자 게임 · ${VibePlayer.levelText("plate")} · ${VibePlayer.scoreText("plate")}`;
+    if (notesCount) {
+      const count = VibePlayer.wrongNoteCount();
+      notesCount.textContent = count ? `다시 볼 문제 ${count}개` : "아직 틀린 문제가 없습니다.";
+    }
     if (nameStatus) {
       nameStatus.textContent = name
         ? `${name} 이름으로 점수와 단계가 이어집니다.`

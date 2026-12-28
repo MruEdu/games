@@ -30,6 +30,21 @@ body {
 .top { padding: 22px 0 6px; }
 .brand { margin: 0; color: var(--muted); font-size: 14px; }
 .brand a, .foot a, .hint a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.home-go-wrap { margin: 10px 0 0; }
+.home-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid #b7d4e4;
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+.play-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 h1 { margin: 6px 0; font-size: 32px; }
 h2 { margin: 0 0 8px; font-size: 24px; }
 .lead, .hint, .foot, .round { color: var(--muted); }
@@ -191,7 +206,7 @@ h2 { margin: 0 0 8px; font-size: 24px; }
 .cheer-stars { margin: 0; color: #e09f3e; letter-spacing: 4px; }
 .cheer-main { margin: 6px 0; font-size: 28px; font-weight: 800; }
 .cheer-sub { margin: 0 0 12px; }
-.cheer button { margin: 4px; }
+.cheer button, .cheer .home-go { margin: 4px; }
 
 .foot { padding: 8px 0 28px; text-align: center; }
 

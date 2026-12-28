@@ -60,6 +60,7 @@
 
   function playerHasProgress(player) {
     if (!player || typeof player !== "object") return false;
+    if (Array.isArray(player.wrongNotes) && player.wrongNotes.length) return true;
     return GAMES.some((game) => player[game] && typeof player[game] === "object");
   }
 
@@ -129,6 +130,60 @@
     writeSave(save);
   }
 
+  const NOTE_GAMES = ["math", "english", "hanja", "mongolian"];
+  const NOTE_LIMIT = 80;
+
+  function noteList(player) {
+    return Array.isArray(player && player.wrongNotes) ? player.wrongNotes : [];
+  }
+
+  function loadWrongNotes(game) {
+    const key = activeKey();
+    if (isGuestKey(key)) migrateOldProgress(GUEST_KEY);
+    const list = noteList(readSave().players[key]);
+    if (!game) return list.slice();
+    return list.filter((item) => item && item.game === game);
+  }
+
+  function wrongNoteCount(game) {
+    return loadWrongNotes(game).length;
+  }
+
+  function addWrongNote(note) {
+    if (!note || NOTE_GAMES.indexOf(note.game) < 0) return;
+    const prompt = String(note.prompt || "").trim();
+    const answer = String(note.answer || "").trim();
+    if (!prompt || !answer) return;
+    const key = activeKey();
+    const save = readSave();
+    if (!save.players[key]) save.players[key] = {};
+    const id = `${note.game}|${prompt}|${answer}`;
+    const next = noteList(save.players[key]).filter((item) => item && item.id !== id);
+    next.unshift({
+      id,
+      game: note.game,
+      label: String(note.label || ""),
+      prompt,
+      answer,
+      chosen: String(note.chosen || ""),
+      choices: Array.isArray(note.choices) ? note.choices.map((item) => String(item)).slice(0, 6) : [],
+      track: String(note.track || ""),
+      grade: Number(note.grade) || 0,
+      roomLabel: String(note.roomLabel || ""),
+      at: Date.now(),
+    });
+    save.players[key].wrongNotes = next.slice(0, NOTE_LIMIT);
+    writeSave(save);
+  }
+
+  function removeWrongNote(id) {
+    const key = activeKey();
+    const save = readSave();
+    if (!save.players[key]) return;
+    save.players[key].wrongNotes = noteList(save.players[key]).filter((item) => item && item.id !== id);
+    writeSave(save);
+  }
+
   function clearedIds(data) {
     const ids = [];
     const add = (obj) => {
@@ -184,6 +239,10 @@
     greet,
     loadGame,
     saveGame,
+    loadWrongNotes,
+    wrongNoteCount,
+    addWrongNote,
+    removeWrongNote,
     levelText,
     scoreText,
     totalScore,

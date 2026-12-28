@@ -166,6 +166,19 @@
       btn.classList.add("wrong");
       els.feedback.textContent = `아쉬워요. 답은 ${state.question.answer}입니다.`;
       els.feedback.className = "feedback bad";
+      if (window.VibePlayer && VibePlayer.addWrongNote) {
+        VibePlayer.addWrongNote({
+          game: room.id,
+          label: state.question.label,
+          prompt: state.question.prompt,
+          answer: state.question.answer,
+          chosen: choice,
+          choices: state.question.choices,
+          track: state.track,
+          grade: state.grade,
+          roomLabel: state.lastLabel,
+        });
+      }
     }
     window.setTimeout(() => {
       if (state.round >= ROUND) finish();

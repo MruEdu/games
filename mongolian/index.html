@@ -6,11 +6,15 @@
   <title>몽골어 베타 · 학습 놀이방</title>
   <meta name="description" content="몽골어 단어를 고르고, 되는 기기에서는 읽어 주는 베타 놀이입니다." />
   <link rel="canonical" href="https://games.vibestatics.com/mongolian/" />
-  <link rel="stylesheet" href="../learn/room.css?v=2" />
+  <link rel="stylesheet" href="../learn/room.css?v=3" />
 </head>
 <body>
   <header class="top">
     <p class="brand"><a href="../">학습 놀이방</a> · 몽골어 베타</p>
+    <div class="room-nav">
+      <a class="home-go" href="../">홈으로 가기</a>
+      <a class="notes-go" href="../notes/">오답 노트</a>
+    </div>
     <h1>몽골어 베타</h1>
     <p class="lead">쉬운 몽골어 단어를 고릅니다. 읽어 주기는 몽골어 목소리가 있는 기기에서만 됩니다.</p>
     <p class="greet" id="player-greet"></p>
@@ -29,7 +33,10 @@
     </section>
     <section class="panel" id="play-panel" hidden>
       <div class="play-head">
-        <button type="button" class="ghost" id="btn-back-grade">다시 고르기</button>
+        <div class="play-nav">
+          <button type="button" class="ghost" id="btn-back-grade">다시 고르기</button>
+          <a class="home-go" href="../">홈으로 가기</a>
+        </div>
         <p class="level-label" id="level-label">몽골어 베타</p>
       </div>
       <div class="problem">
@@ -49,11 +56,12 @@
         <p id="cheer-sub"></p>
         <button type="button" class="primary" id="btn-again">한 판 더</button>
         <button type="button" class="ghost" id="btn-home-pick">다시 고르기</button>
+        <a class="home-go" href="../">홈으로 가기</a>
       </div>
     </section>
   </main>
   <footer class="foot"><p>© 2026 바이브스타틱스 학습멘탈연구소</p></footer>
-  <script src="../player.js?v=10"></script>
+  <script src="../player.js?v=11"></script>
   <script src="words.js?v=1"></script>
   <script>
     window.LEARN_ROOM = {
@@ -65,6 +73,6 @@
     };
   </script>
   <script src="../learn/voice.js?v=1"></script>
-  <script src="../learn/engine.js?v=2"></script>
+  <script src="../learn/engine.js?v=3"></script>
 </body>
 </html>

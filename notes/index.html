@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오답 노트 · 학습 놀이방</title>
+  <meta name="description" content="틀린 문제를 이 기기에 모아 두고, 나중에 다시 풀어 보는 오답 노트입니다." />
+  <link rel="canonical" href="https://games.vibestatics.com/notes/" />
+  <link rel="stylesheet" href="../learn/room.css?v=3" />
+</head>
+<body>
+  <header class="top">
+    <p class="brand"><a href="../">학습 놀이방</a> · 오답 노트</p>
+    <div class="room-nav">
+      <a class="home-go" href="../">홈으로 가기</a>
+    </div>
+    <h1>오답 노트</h1>
+    <p class="lead">틀린 문제는 이 기기에만 남습니다. 다시 맞히면 노트에서 빠집니다.</p>
+    <p class="greet" id="player-greet"></p>
+    <p class="score-bar" id="note-count">0문제</p>
+  </header>
+  <main>
+    <section class="panel" id="list-panel">
+      <h2>다시 볼 문제</h2>
+      <p class="hint">방을 고르거나, 문제를 눌러 다시 풀어 보세요.</p>
+      <div class="filter-row" id="filter-row">
+        <button type="button" class="ghost on" data-game="">모두</button>
+        <button type="button" class="ghost" data-game="math">수학</button>
+        <button type="button" class="ghost" data-game="english">영어 단어</button>
+        <button type="button" class="ghost" data-game="hanja">한자</button>
+        <button type="button" class="ghost" data-game="mongolian">몽골어 베타</button>
+      </div>
+      <div class="note-list" id="note-list"></div>
+      <p class="hint" id="empty-note" hidden>아직 틀린 문제가 없습니다. 방에서 틀린 문제가 여기에 모입니다.</p>
+    </section>
+
+    <section class="panel" id="play-panel" hidden>
+      <div class="play-head">
+        <div class="play-nav">
+          <button type="button" class="ghost" id="btn-back-list">목록</button>
+          <a class="home-go" href="../">홈으로 가기</a>
+        </div>
+        <p class="level-label" id="level-label">오답 노트</p>
+      </div>
+      <div class="problem">
+        <p class="problem-label" id="problem-label">맞는 답을 고르세요</p>
+        <p class="problem-text" id="problem-text"></p>
+      </div>
+      <div class="choice-grid" id="choice-grid"></div>
+      <p class="feedback" id="feedback" role="status"></p>
+    </section>
+  </main>
+  <footer class="foot"><p>© 2026 바이브스타틱스 학습멘탈연구소</p></footer>
+  <script src="../player.js?v=11"></script>
+  <script src="notes.js?v=1"></script>
+</body>
+</html>
