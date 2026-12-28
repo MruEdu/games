@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>풍선 터뜨리기 · 바이브스타틱스 학습멘탈연구소 바이브 놀이터</title>
+  <meta name="description" content="식을 보고, 답이 적힌 풍선을 손으로 톡 눌러 터뜨리는 숫자 놀이입니다." />
+  <link rel="canonical" href="https://games.vibestatics.com/numbers/balloons/" />
+  <link rel="manifest" href="../../manifest.webmanifest" />
+  <meta name="theme-color" content="#8ecae6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="바이브 놀이터" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="icon" href="../../icons/icon-192.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <header class="top">
+    <p class="brand"><a href="../../">바이브 놀이터</a> · <a href="../">숫자 놀이</a> · 풍선 터뜨리기</p>
+    <h1>풍선 터뜨리기</h1>
+    <p class="lead">식을 보고, 답이 적힌 풍선을 손으로 톡 누르세요.</p>
+    <p class="greet" id="player-greet"></p>
+    <p class="score-bar" id="score-bar">0점</p>
+  </header>
+
+  <main>
+    <section class="panel" id="home-panel" aria-labelledby="home-heading">
+      <h2 id="home-heading">단계</h2>
+      <p class="hint">쉬운 단계부터 골라도 되고, 바로 어려운 단계로 가도 됩니다.</p>
+      <p class="streak" id="home-streak">풍선을 톡 누르면 팡 하고 터져요.</p>
+      <div class="level-grid" id="stage-grid"></div>
+      <p class="hint"><a href="../">다른 숫자 놀이 고르기</a></p>
+    </section>
+
+    <section class="panel play" id="play-panel" hidden>
+      <div class="play-head">
+        <button type="button" class="ghost" id="btn-back">단계</button>
+        <p class="level-label" id="level-label">1단계</p>
+      </div>
+
+      <div class="problem">
+        <p class="problem-label" id="problem-label">이 숫자와 같은 풍선</p>
+        <p class="problem-text" id="problem-text">3</p>
+      </div>
+
+      <p class="round" id="round-text">1 / 5</p>
+      <div class="sky" id="sky" aria-label="숫자 풍선"></div>
+      <p class="feedback" id="feedback" role="status">맞는 풍선을 찾아 톡 누르세요.</p>
+
+      <div class="cheer" id="cheer" hidden>
+        <p class="cheer-stars" aria-hidden="true">★ ★ ★</p>
+        <p class="cheer-main" id="cheer-text">참 잘했습니다!</p>
+        <p class="cheer-sub" id="cheer-sub">풍선이 팡 터졌어요!</p>
+        <button type="button" class="primary" id="btn-again">한 판 더</button>
+        <button type="button" id="btn-next-stage" hidden>다음 단계</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>숫자 풍선을 톡톡 누르며 노는 수학 놀이입니다.</p>
+    <p>© 2026 바이브스타틱스 학습멘탈연구소 · <a href="https://vibestatics.com/">홈으로 가기</a></p>
+  </footer>
+
+  <script src="../../player.js?v=8"></script>
+  <script src="game.js?v=1"></script>
+</body>
+</html>

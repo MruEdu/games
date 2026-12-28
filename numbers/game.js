@@ -195,12 +195,14 @@
   }
 
   function saveProgress() {
+    const prev = (window.VibePlayer && VibePlayer.loadGame("numbers")) || {};
     const payload = {
       progress: state.progress,
       cleared: state.progress.cleared,
       lastStage: state.lastStage || 0,
       score: state.score || 0,
     };
+    if (prev.balloons) payload.balloons = prev.balloons;
     if (window.VibePlayer) VibePlayer.saveGame("numbers", payload);
     localStorage.setItem(STORE_KEY, JSON.stringify(payload));
   }
@@ -1312,7 +1314,7 @@
         ? "식을 보고, 계산한 값만 적습니다."
         : expr
           ? "나온 숫자로 목표 수를 만드는 식을 만듭니다."
-          : "식 만들기와 암산하기 중에서 골라 주세요.";
+          : "식 만들기, 암산하기, 풍선 터뜨리기 중에서 골라 주세요.";
     }
     if (els.schoolNote) {
       els.schoolNote.textContent = mental
