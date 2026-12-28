@@ -6,7 +6,7 @@
   <title>몽골어 베타 · 학습 놀이방</title>
   <meta name="description" content="몽골어 단어를 고르고, 되는 기기에서는 읽어 주는 베타 놀이입니다." />
   <link rel="canonical" href="https://games.vibestatics.com/mongolian/" />
-  <link rel="stylesheet" href="../learn/room.css?v=3" />
+  <link rel="stylesheet" href="../learn/room.css?v=4" />
 </head>
 <body>
   <header class="top">
@@ -43,7 +43,7 @@
         <p class="problem-label" id="problem-label">이 몽골어의 뜻을 고르세요</p>
         <p class="problem-text" id="problem-text">ном</p>
       </div>
-      <p class="round" id="round-text">1 / 5</p>
+      <p class="round" id="round-text">1 / 12</p>
       <div class="voice-bar" id="voice-bar">
         <button type="button" class="primary" id="btn-speak">읽어 주기</button>
         <button type="button" class="ghost" id="btn-listen">말하기</button>
@@ -62,17 +62,18 @@
   </main>
   <footer class="foot"><p>© 2026 바이브스타틱스 학습멘탈연구소</p></footer>
   <script src="../player.js?v=11"></script>
-  <script src="words.js?v=1"></script>
+  <script src="words.js?v=3"></script>
   <script>
     window.LEARN_ROOM = {
       id: "mongolian",
       voice: true,
       betaVoice: true,
       tracks: [{ id: "beta", name: "베타 시작" }],
-      question: function () { return window.MONGOLIAN_QUESTION(); },
+      deck: function () { return window.MONGOLIAN_DECK(); },
     };
   </script>
   <script src="../learn/voice.js?v=1"></script>
-  <script src="../learn/engine.js?v=3"></script>
+  <script src="../learn/balloons.js?v=1"></script>
+  <script src="../learn/engine.js?v=4"></script>
 </body>
 </html>

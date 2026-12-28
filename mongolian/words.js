@@ -13,9 +13,7 @@ window.MONGOLIAN_WORDS = [
   { mn: "сайн байна уу", ko: "안녕하세요" },
 ];
 
-window.MONGOLIAN_QUESTION = function () {
-  const list = window.MONGOLIAN_WORDS;
-  const item = list[Math.floor(Math.random() * list.length)];
+function mongolianQuestion(list, item) {
   const toKorean = Math.random() < 0.5;
   const answer = toKorean ? item.ko : item.mn;
   const pool = list.map((word) => (toKorean ? word.ko : word.mn)).filter((text) => text !== answer);
@@ -32,4 +30,14 @@ window.MONGOLIAN_QUESTION = function () {
     speakLang: toKorean ? "mn-MN" : "ko-KR",
     listenLang: toKorean ? "ko-KR" : "mn-MN",
   };
+}
+
+window.MONGOLIAN_DECK = function () {
+  const list = window.MONGOLIAN_WORDS;
+  return list.map((item) => mongolianQuestion(list, item));
+};
+
+window.MONGOLIAN_QUESTION = function () {
+  const deck = window.MONGOLIAN_DECK();
+  return deck[Math.floor(Math.random() * deck.length)];
 };

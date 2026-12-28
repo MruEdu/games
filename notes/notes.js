@@ -71,19 +71,23 @@
     els.level.textContent = item.roomLabel ? `${room} · ${item.roomLabel}` : room;
     els.promptLabel.textContent = item.label || "맞는 답을 고르세요";
     els.prompt.textContent = item.prompt;
-    els.feedback.textContent = "맞는 답을 다시 골라 보세요.";
+    els.feedback.textContent = "맞는 풍선을 다시 톡 눌러 보세요.";
     els.feedback.className = "feedback";
-    els.choices.innerHTML = "";
     const choices = (item.choices && item.choices.length ? item.choices : [item.answer]).slice();
     if (!choices.includes(item.answer)) choices.unshift(item.answer);
-    choices.sort(() => Math.random() - 0.5).forEach((choice) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "choice-btn";
-      btn.textContent = choice;
-      btn.addEventListener("click", () => pick(btn, choice));
-      els.choices.appendChild(btn);
-    });
+    choices.sort(() => Math.random() - 0.5);
+    if (window.VibeBalloons) window.VibeBalloons.render(els.choices, choices, pick);
+    else {
+      els.choices.innerHTML = "";
+      choices.forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.textContent = choice;
+        btn.addEventListener("click", () => pick(btn, choice));
+        els.choices.appendChild(btn);
+      });
+    }
   }
 
   function pick(btn, choice) {
@@ -91,14 +95,21 @@
     state.locked = true;
     const right = choice === state.current.answer;
     [...els.choices.children].forEach((item) => {
-      if (item.textContent === state.current.answer) item.classList.add("right");
+      const value = (window.VibeBalloons && window.VibeBalloons.choiceOf(item)) || item.textContent;
+      if (value === state.current.answer) item.classList.add("right");
     });
     if (right) {
       VibePlayer.removeWrongNote(state.current.id);
+      if (window.VibeBalloons) {
+        window.VibeBalloons.popSound();
+        window.VibeBalloons.burst(els.choices, btn);
+        btn.classList.add("popping");
+      }
       els.feedback.textContent = "맞혔어요. 오답 노트에서 뺐습니다.";
       els.feedback.className = "feedback good";
     } else {
       btn.classList.add("wrong");
+      btn.classList.add("shake");
       els.feedback.textContent = `아쉬워요. 답은 ${state.current.answer}입니다.`;
       els.feedback.className = "feedback bad";
     }

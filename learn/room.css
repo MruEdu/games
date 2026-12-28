@@ -135,6 +135,102 @@ h2 { margin: 0 0 8px; font-size: 24px; }
 .choice-btn.right { background: #dff3e6; border-color: #1f7a4d; }
 .choice-btn.wrong { background: #f8e4e1; border-color: #a33b32; }
 
+.choice-grid.sky {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  min-height: 360px;
+  padding: 16px 8px 8px;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 22%, #fff 0 18px, transparent 19px),
+    radial-gradient(circle at 72% 16%, #fff 0 26px, transparent 27px),
+    linear-gradient(#8fd0ef, #d7f1fb 70%, #f4e3b2);
+}
+
+.balloon {
+  position: relative;
+  width: 100%;
+  min-height: 148px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  animation: bob 2.6s ease-in-out infinite;
+}
+
+.balloon .body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(148px, 92%);
+  min-height: 118px;
+  margin: 0 auto;
+  padding: 12px 10px;
+  border-radius: 50% 50% 48% 48%;
+  color: #fff;
+  font-size: clamp(16px, 4.4vw, 22px);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  word-break: keep-all;
+  text-shadow: 0 2px 0 #0003;
+  box-shadow: inset -10px -12px 0 #0002, 0 8px 0 #0001;
+}
+
+.balloon .string {
+  display: block;
+  width: 2px;
+  height: 28px;
+  margin: -2px auto 0;
+  background: #6b5b4b;
+}
+
+.balloon.popping {
+  animation: pop 280ms ease-in forwards;
+  pointer-events: none;
+}
+
+.balloon.shake { animation: shake 320ms ease-in-out; }
+.balloon.right .body { outline: 4px solid #1f7a4d; }
+.balloon.wrong .body { outline: 4px solid #a33b32; }
+
+.burst {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: burst 420ms ease-out forwards;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+@keyframes burst {
+  to { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
+
+@media (max-width: 520px) {
+  .choice-grid.sky { min-height: 400px; }
+  .balloon .body { min-height: 108px; font-size: 16px; }
+}
+
 .play-head {
   display: flex;
   justify-content: space-between;
