@@ -54,7 +54,7 @@
   }
 
   function scoreText(task) {
-    return task.score >= 1 && task.score <= 5 ? `스스로 점수 ${task.score}점` : "스스로 점수는 아직 없습니다";
+    return task.score >= 1 && task.score <= 10 ? `스스로 점수 ${task.score}점` : "스스로 점수는 아직 없습니다";
   }
 
   function renderMotto() {
@@ -117,9 +117,9 @@
 
       const didLabel = document.createElement("p");
       didLabel.className = "task-label";
-      didLabel.textContent = "연습한 일";
+      didLabel.textContent = "실천한 일";
       const didBody = document.createElement("p");
-      didBody.textContent = task.did || "아직 연습한 일을 적지 않았습니다.";
+      didBody.textContent = task.did || "아직 계획을 실천한 일을 적지 않았습니다.";
       card.appendChild(didLabel);
       card.appendChild(didBody);
 
@@ -128,7 +128,7 @@
         didForm.className = "inline-form";
         const didField = document.createElement("label");
         didField.className = "field";
-        didField.textContent = task.did ? "연습한 일 고치기" : "연습한 일 적기";
+        didField.textContent = task.did ? "실천한 일 고치기" : "계획을 실천한 일";
         const didInput = document.createElement("input");
         didInput.maxLength = 160;
         didInput.placeholder = "예: 분수 덧셈 10문제를 풀었다";
@@ -138,14 +138,14 @@
         const didSave = document.createElement("button");
         didSave.type = "submit";
         didSave.className = "primary";
-        didSave.textContent = "연습한 일 저장";
+        didSave.textContent = "실천한 일 저장";
         didForm.appendChild(didField);
         didForm.appendChild(didSave);
         didForm.addEventListener("submit", (event) => {
           event.preventDefault();
           task.did = didInput.value;
           saveDay(day);
-          note(els.taskNote, "연습한 일을 적었습니다.");
+          note(els.taskNote, "계획을 실천한 일을 적었습니다.");
         });
         card.appendChild(didForm);
       }
@@ -179,7 +179,7 @@
         legend.textContent = "스스로 점수";
         const picks = document.createElement("div");
         picks.className = "score-picks";
-        for (let value = 1; value <= 5; value += 1) {
+        for (let value = 1; value <= 10; value += 1) {
           const label = document.createElement("label");
           const radio = document.createElement("input");
           radio.type = "radio";
@@ -265,9 +265,9 @@
       const day = planner.days[date];
       const tasks = day.tasks.map((task) => {
         const plan = task.plan ? escapeHtml(task.plan) : "계획이 적혀 있지 않습니다.";
-        const did = task.did ? escapeHtml(task.did) : "연습한 일이 아직 없습니다.";
-        const score = task.score >= 1 && task.score <= 5 ? `스스로 ${task.score}점` : "스스로 점수 없음";
-        return `<li><strong>${escapeHtml(task.subject)}</strong><br>계획: ${plan}<br>연습한 일: ${did}<br>${task.done ? "다 함" : "아직"} · ${score}</li>`;
+        const did = task.did ? escapeHtml(task.did) : "실천한 일이 아직 없습니다.";
+        const score = task.score >= 1 && task.score <= 10 ? `스스로 ${task.score}점` : "스스로 점수 없음";
+        return `<li><strong>${escapeHtml(task.subject)}</strong><br>계획: ${plan}<br>실천한 일: ${did}<br>${task.done ? "다 함" : "아직"} · ${score}</li>`;
       }).join("");
       const letter = day.letter ? `<p>${escapeHtml(day.letter).replace(/\n/g, "<br>")}</p>` : "<p>편지는 없습니다.</p>";
       return `<section><h2>${escapeHtml(pretty(date))}</h2><ul>${tasks || "<li>적은 공부가 없습니다.</li>"}</ul><h3>나에게 쓴 편지</h3>${letter}</section>`;
@@ -333,7 +333,7 @@
     planner.days[selected] = day;
     persist();
     els.form.reset();
-    note(els.taskNote, "이 날의 계획을 적었습니다. 연습한 뒤에 한 일과 점수를 적으세요.");
+    note(els.taskNote, "이 날의 계획을 적었습니다. 그 계획을 실천한 일과 점수를 적으세요.");
     renderDay();
     renderPortfolio();
   });

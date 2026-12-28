@@ -262,7 +262,7 @@
     const plan = cleanLine(task.plan, 160);
     const did = cleanLine(task.did, 160);
     const rawScore = Math.round(Number(task.score));
-    const score = rawScore >= 1 && rawScore <= 5 ? rawScore : 0;
+    const score = rawScore >= 1 && rawScore <= 10 ? rawScore : 0;
     if (!subject || (!plan && !did)) return null;
     return {
       id: cleanLine(task.id, 40) || String(Date.now()),
