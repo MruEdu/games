@@ -4,9 +4,10 @@
   const greet = document.getElementById("greet-text");
   const namePanel = document.getElementById("name-panel");
   const playPanel = document.getElementById("play-panel");
-  const numbersLevel = document.getElementById("numbers-level");
+  const mathLevel = document.getElementById("math-level");
   const plateLevel = document.getElementById("plate-level");
   const englishLevel = document.getElementById("english-level");
+  const hanjaLevel = document.getElementById("hanja-level");
   const writingLevel = document.getElementById("writing-level");
   const totalScore = document.getElementById("total-score");
   const nameList = document.getElementById("name-list");
@@ -37,10 +38,11 @@
     if (playPanel) playPanel.hidden = false;
     greet.textContent = VibePlayer.greet(name);
     totalScore.textContent = name ? `${name} · ${VibePlayer.totalScore()}점` : `${VibePlayer.totalScore()}점`;
-    numbersLevel.textContent = `숫자 놀이 · ${VibePlayer.levelText("numbers")} · ${VibePlayer.scoreText("numbers")}`;
-    plateLevel.textContent = `번호판 숫자 게임 · ${VibePlayer.levelText("plate")} · ${VibePlayer.scoreText("plate")}`;
-    if (englishLevel) englishLevel.textContent = `영어 공부방 · ${VibePlayer.levelText("english")} · ${VibePlayer.scoreText("english")}`;
+    if (mathLevel) mathLevel.textContent = `수학 · ${VibePlayer.levelText("math")} · ${VibePlayer.scoreText("math")}`;
+    if (englishLevel) englishLevel.textContent = `영어 단어 · ${VibePlayer.levelText("english")} · ${VibePlayer.scoreText("english")}`;
+    if (hanjaLevel) hanjaLevel.textContent = `한자 · ${VibePlayer.levelText("hanja")} · ${VibePlayer.scoreText("hanja")}`;
     if (writingLevel) writingLevel.textContent = `한글 글쓰기방 · ${VibePlayer.levelText("writing")} · ${VibePlayer.scoreText("writing")}`;
+    plateLevel.textContent = `번호판 숫자 게임 · ${VibePlayer.levelText("plate")} · ${VibePlayer.scoreText("plate")}`;
     if (nameStatus) {
       nameStatus.textContent = name
         ? `${name} 이름으로 점수와 단계가 이어집니다.`

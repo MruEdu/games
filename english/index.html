@@ -3,123 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>영어 공부방 · 바이브스타틱스 학습멘탈연구소 바이브 놀이터</title>
-  <meta name="description" content="영어 단어를 고르거나 직접 쓰고, 짧은 문장은 직접 써서 공부하는 방입니다." />
+  <title>영어 단어 · 학습 놀이방</title>
+  <meta name="description" content="학년을 고르고, 영어 단어의 뜻을 고르는 놀이입니다." />
   <link rel="canonical" href="https://games.vibestatics.com/english/" />
-  <link rel="manifest" href="../manifest.webmanifest" />
-  <meta name="theme-color" content="#ddd6c8" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="바이브 놀이터" />
-  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
-  <link rel="icon" href="../icons/icon-192.png" type="image/png" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="../learn/room.css?v=1" />
 </head>
 <body>
   <header class="top">
-    <p class="brand"><a href="../">바이브 놀이터</a> · 영어 공부방 · <a href="https://vibestatics.com/">홈으로 가기</a></p>
-    <h1 id="room-title">영어 공부방</h1>
-    <p class="lead" id="room-lead">단어는 고르거나 직접 쓰고, 짧은 문장은 직접 씁니다.</p>
+    <p class="brand"><a href="../">학습 놀이방</a> · 영어 단어</p>
+    <h1>영어 단어</h1>
+    <p class="lead">학년을 고르고, 맞는 뜻을 고르세요. 고등 다음에는 토익이 있습니다.</p>
     <p class="greet" id="player-greet"></p>
     <p class="score-bar" id="score-bar">0점</p>
   </header>
-
   <main>
-    <section class="panel" id="home-panel">
-      <h2>공부 고르기</h2>
-      <p class="hint">단계는 언제든 자유롭게 고를 수 있습니다. 단어는 고르기와 직접 쓰기가 있고, 짧은 문장은 직접 쓰기만 있습니다.</p>
-
-      <p class="pick-label">단계</p>
-      <div class="chip-row" id="level-row">
-        <button type="button" class="chip" data-level="elem">초등</button>
-        <button type="button" class="chip" data-level="mid">중등</button>
-        <button type="button" class="chip" data-level="high">고등</button>
-      </div>
-
-      <p class="pick-label">내용</p>
-      <div class="chip-row" id="kind-row">
-        <button type="button" class="chip" data-kind="words">단어</button>
-        <button type="button" class="chip" data-kind="sentences">짧은 문장</button>
-      </div>
-
-      <p class="pick-label">방법</p>
-      <div class="chip-row" id="way-row">
-        <button type="button" class="chip" data-way="choice">고르기</button>
-        <button type="button" class="chip" data-way="type">직접 쓰기</button>
-      </div>
-      <p class="hint" id="way-hint">단어는 네 가지 중에서 고르거나, 종이를 접듯 직접 적을 수 있습니다.</p>
-
-      <p class="pick-label">방향</p>
-      <div class="chip-row" id="dir-row">
-        <button type="button" class="chip" data-dir="en-ko">영어 → 한글</button>
-        <button type="button" class="chip" data-dir="ko-en">한글 → 영어</button>
-      </div>
-
-      <p class="streak" id="home-note">초등 · 단어 · 고르기 · 영어 → 한글로 시작합니다.</p>
-      <button type="button" class="primary start-btn" id="btn-start">공부 시작</button>
-      <p class="hint"><a href="../">홈으로</a></p>
+    <section class="panel" id="pick-school">
+      <h2>단계 고르기</h2>
+      <p class="hint">초등, 중등, 고등을 고른 뒤 학년을 고르세요.</p>
+      <div class="pick-grid" id="school-grid"></div>
     </section>
-
-    <section class="panel play" id="play-panel" hidden>
+    <section class="panel" id="pick-grade" hidden>
+      <h2 id="grade-title">학년 고르기</h2>
+      <div class="pick-grid" id="grade-grid"></div>
+      <button type="button" class="ghost" id="btn-back-school">단계 다시 고르기</button>
+    </section>
+    <section class="panel" id="play-panel" hidden>
       <div class="play-head">
-        <div class="play-nav">
-          <button type="button" class="ghost" id="btn-back">다시 고르기</button>
-          <a class="ghost home-btn" href="../">홈</a>
-        </div>
-        <p class="level-label" id="level-label">초등 · 단어</p>
+        <button type="button" class="ghost" id="btn-back-grade">다시 고르기</button>
+        <p class="level-label" id="level-label">영어 단어</p>
       </div>
-
-      <p class="streak" id="play-streak">보이는 쪽을 읽고, 접힌 쪽에 답을 적어 보세요.</p>
-
-      <div class="fold-card" id="fold-card">
-        <p class="fold-kicker" id="shown-label">영어</p>
-        <p class="fold-shown" id="shown-text">happy</p>
-        <div class="fold-crease" aria-hidden="true"><span>접힌 곳</span></div>
-        <div class="fold-hidden">
-          <p class="fold-kicker" id="hidden-label">한글을 적어 보세요</p>
-          <p class="fold-answer" id="revealed-answer" hidden></p>
-        </div>
+      <div class="problem">
+        <p class="problem-label" id="problem-label">이 단어의 뜻을 고르세요</p>
+        <p class="problem-text" id="problem-text">apple</p>
       </div>
-
-      <div class="choice-card" id="choice-card" hidden>
-        <p class="fold-kicker" id="choice-shown-label">영어</p>
-        <p class="fold-shown" id="choice-shown-text">happy</p>
-        <p class="fold-kicker" id="choice-prompt">알맞은 뜻을 골라 보세요</p>
-        <div class="choice-grid" id="choice-grid"></div>
-        <p class="fold-answer" id="choice-revealed" hidden></p>
-      </div>
-
-      <div class="cheer" id="cheer" hidden>
-        <p class="cheer-stars" aria-hidden="true">★ ★ ★</p>
-        <p class="cheer-main" id="cheer-text">참 잘했습니다!</p>
-        <p class="cheer-sub" id="cheer-sub">최고입니다!</p>
-      </div>
-
-      <form class="answer-form" id="answer-form">
-        <label for="answer-input" id="answer-label">가려진 쪽</label>
-        <div class="answer-row">
-          <input id="answer-input" name="answer" type="text" maxlength="120" placeholder="여기에 적어 보세요" autocomplete="off" />
-          <button type="button" class="mic-btn" id="btn-mic" hidden>말하기</button>
-          <button type="submit" class="primary">확인</button>
-        </div>
-        <p class="hint" id="voice-hint" hidden>말하기는 연습용입니다. 들은 말이 칸에 들어가면, 확인을 눌러 채점합니다.</p>
-      </form>
-
-      <div class="actions">
-        <button type="button" id="btn-reveal">정답 보기</button>
-        <button type="button" id="btn-next" hidden>다음 문제</button>
-      </div>
-
+      <p class="round" id="round-text">1 / 5</p>
+      <div class="choice-grid" id="choice-grid"></div>
       <p class="feedback" id="feedback" role="status"></p>
+      <div class="cheer" id="cheer" hidden>
+        <p class="cheer-main" id="cheer-text">참 잘했습니다!</p>
+        <p id="cheer-sub"></p>
+        <button type="button" class="primary" id="btn-again">한 판 더</button>
+        <button type="button" class="ghost" id="btn-home-pick">다시 고르기</button>
+      </div>
     </section>
   </main>
-
-  <footer class="foot">
-    <p>교과서 글을 옮기지 않고, 학교생활에서 쓰는 짧은 말로 공부합니다.</p>
-    <p>© 2026 바이브스타틱스 학습멘탈연구소 · <a href="https://vibestatics.com/">홈으로 가기</a></p>
-  </footer>
-
-  <script src="../player.js?v=8"></script>
-  <script src="data.js?v=2"></script>
-  <script src="study.js?v=3"></script>
+  <footer class="foot"><p>© 2026 바이브스타틱스 학습멘탈연구소</p></footer>
+  <script src="../player.js?v=9"></script>
+  <script src="words.js?v=1"></script>
+  <script>
+    window.LEARN_ROOM = {
+      id: "english",
+      tracks: [
+        { id: "elem", name: "초등", grades: [1, 2, 3, 4, 5, 6] },
+        { id: "mid", name: "중등", grades: [1, 2, 3] },
+        { id: "high", name: "고등", grades: [1, 2, 3] },
+        { id: "toeic", name: "토익" },
+      ],
+      question: function (track, grade) { return window.ENGLISH_QUESTION(track, grade); },
+    };
+  </script>
+  <script src="../learn/engine.js?v=1"></script>
 </body>
 </html>

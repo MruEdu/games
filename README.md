@@ -1,28 +1,27 @@
-# 바이브스타틱스 학습멘탈연구소 바이브 놀이터
+# 바이브스타틱스 학습멘탈연구소 학습 놀이방
 
-아이와 함께하는 놀이와 공부방 모음입니다.
+학년을 고르고 답을 고르는 학습 놀이방입니다.
 
 ## 공개 주소
 
 - https://games.vibestatics.com/
-- 숫자 놀이: https://games.vibestatics.com/numbers/
-- 풍선 터뜨리기: https://games.vibestatics.com/numbers/balloons/
-- 번호판 숫자 게임: https://games.vibestatics.com/plate/
-- 영어 공부방: https://games.vibestatics.com/english/
+- 수학: https://games.vibestatics.com/math/
+- 영어 단어: https://games.vibestatics.com/english/
+- 한자: https://games.vibestatics.com/hanja/
 - 한글 글쓰기방: https://games.vibestatics.com/writing/
+- 번호판 숫자 게임: https://games.vibestatics.com/plate/
 
 ## 구성
 
 | 경로 | 내용 |
 |------|------|
-| `/` | 놀이 고르기. 이름은 선택이며, 넣으면 점수와 단계가 이어집니다 |
-| `/numbers/?mode=expr` | 숫자 놀이 · 식 만들기 |
-| `/numbers/?mode=mental` | 숫자 놀이 · 암산하기 |
-| `/numbers/balloons/` | 숫자 놀이 · 풍선 터뜨리기 |
+| `/` | 방 고르기. 이름은 선택이며, 넣으면 점수와 단계가 이어집니다 |
+| `/math/` | 수학. 초등 1~6학년, 중등 1~3학년, 고등 1~3학년 |
+| `/english/` | 영어 단어. 학년별 고르기, 고등 다음 토익 |
+| `/hanja/` | 한자. 학년별 뜻 고르기 |
+| `/writing/` | 한글 글쓰기방 · 의견 글, 긴 글, 문단 |
 | `/plate/?mode=expr` | 번호판 숫자 게임 · 식 만들기 |
 | `/plate/?mode=mental` | 번호판 숫자 게임 · 암산하기 |
-| `/english/` | 영어 공부방 · 단어 고르기와 직접 쓰기, 짧은 문장 |
-| `/writing/` | 한글 글쓰기방 · 의견 글, 긴 글, 문단 |
 
 ## 핸드폰 홈 화면
 

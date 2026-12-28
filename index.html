@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>바이브스타틱스 학습멘탈연구소 바이브 놀이터</title>
-  <meta name="description" content="아이와 함께하는 바이브 놀이터. 숫자 놀이, 영어 공부방, 한글 글쓰기방이 있습니다. 이름을 넣으면 기록이 이어집니다." />
+  <title>바이브스타틱스 학습멘탈연구소 학습 놀이방</title>
+  <meta name="description" content="학년을 고르고 답을 고르는 학습 놀이방. 수학, 영어 단어, 한자, 한글 글쓰기, 번호판 놀이가 있습니다." />
   <link rel="canonical" href="https://games.vibestatics.com/" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#ddd6c8" />
@@ -12,11 +12,11 @@
   <meta name="apple-mobile-web-app-title" content="바이브 놀이터" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="icon" href="icons/icon-192.png" type="image/png" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <header class="hero">
-    <p class="brand">바이브스타틱스 학습멘탈연구소 · 바이브 놀이터</p>
+    <p class="brand">바이브스타틱스 학습멘탈연구소 · 학습 놀이방</p>
     <p class="home-main-wrap"><a class="home-main" href="https://vibestatics.com/">홈으로 가기</a></p>
     <h1 id="greet-text">어서 오세요</h1>
     <p class="lead">원하는 방을 골라 바로 시작할 수 있어요. 같은 핸드폰에서 다시 열면, 하던 놀이와 공부부터 이어서 할 수 있습니다.</p>
@@ -26,10 +26,11 @@
     <div id="play-panel">
       <div class="level-card">
         <p id="total-score">0점</p>
-        <p id="numbers-level">숫자 놀이 · 아직 시작 전 · 0점</p>
-        <p id="plate-level">번호판 숫자 게임 · 아직 시작 전 · 0점</p>
-        <p id="english-level">영어 공부방 · 아직 시작 전 · 0점</p>
+        <p id="math-level">수학 · 아직 시작 전 · 0점</p>
+        <p id="english-level">영어 단어 · 아직 시작 전 · 0점</p>
+        <p id="hanja-level">한자 · 아직 시작 전 · 0점</p>
         <p id="writing-level">한글 글쓰기방 · 아직 시작 전 · 0점</p>
+        <p id="plate-level">번호판 숫자 게임 · 아직 시작 전 · 0점</p>
         <button type="button" class="text-btn" id="btn-change-name" hidden>이름 바꾸기</button>
       </div>
 
@@ -37,26 +38,11 @@
         <div class="mini-nums" aria-hidden="true">
           <span>3</span><span>8</span><span>2</span><span>5</span>
         </div>
-        <p class="card-kicker">첫 번째 놀이</p>
-        <h2>숫자 놀이</h2>
-        <p>번호판 없이, 숫자만으로 합니다. 식 만들기, 암산하기, 풍선 터뜨리기는 서로 다른 문제입니다.</p>
+        <p class="card-kicker">첫 번째 방</p>
+        <h2>수학</h2>
+        <p>초등, 중등, 고등을 고른 뒤 학년을 고릅니다. 문제를 보고 맞는 답을 고릅니다.</p>
         <div class="mode-actions">
-          <a class="play-btn" href="numbers/?mode=expr">식 만들기</a>
-          <a class="play-btn play-btn-alt" href="numbers/?mode=mental">암산하기</a>
-          <a class="play-btn play-btn-alt" href="numbers/balloons/">풍선 터뜨리기</a>
-        </div>
-      </section>
-
-      <section class="game-card">
-        <div class="mini-plate" aria-hidden="true">
-          <span>25</span><span>가</span><span>2038</span>
-        </div>
-        <p class="card-kicker">두 번째 놀이</p>
-        <h2>번호판 숫자 게임</h2>
-        <p>한글은 빼고 번호판 숫자로 합니다. 식 만들기와 암산하기는 서로 다른 문제입니다.</p>
-        <div class="mode-actions">
-          <a class="play-btn" href="plate/?mode=expr">식 만들기</a>
-          <a class="play-btn play-btn-alt" href="plate/?mode=mental">암산하기</a>
+          <a class="play-btn" href="math/">수학 열기</a>
         </div>
       </section>
 
@@ -64,11 +50,23 @@
         <div class="mini-en" aria-hidden="true">
           <span>A</span><span>가</span>
         </div>
-        <p class="card-kicker">세 번째 방</p>
-        <h2>영어 공부방</h2>
-        <p>단어는 고르거나 직접 쓰고, 짧은 문장은 직접 씁니다. 초등, 중등, 고등을 자유롭게 고를 수 있습니다.</p>
+        <p class="card-kicker">두 번째 방</p>
+        <h2>영어 단어</h2>
+        <p>학년을 고르고, 단어와 뜻을 맞춰 고릅니다. 고등 다음에는 토익이 있습니다.</p>
         <div class="mode-actions">
-          <a class="play-btn" href="english/">영어 공부방 열기</a>
+          <a class="play-btn" href="english/">영어 단어 열기</a>
+        </div>
+      </section>
+
+      <section class="game-card">
+        <div class="mini-en" aria-hidden="true">
+          <span>一</span><span>二</span><span>三</span>
+        </div>
+        <p class="card-kicker">세 번째 방</p>
+        <h2>한자</h2>
+        <p>학년을 고르고, 한자를 보고 뜻을 고르거나 뜻을 보고 한자를 고릅니다.</p>
+        <div class="mode-actions">
+          <a class="play-btn" href="hanja/">한자 열기</a>
         </div>
       </section>
 
@@ -81,6 +79,19 @@
         <p>의견과 이유를 칸에 나누어 적고, 한 편의 글로 모아 봅니다. 글의 솜씨를 점수로 매기지는 않습니다.</p>
         <div class="mode-actions">
           <a class="play-btn" href="writing/">한글 글쓰기방 열기</a>
+        </div>
+      </section>
+
+      <section class="game-card">
+        <div class="mini-plate" aria-hidden="true">
+          <span>25</span><span>가</span><span>2038</span>
+        </div>
+        <p class="card-kicker">다섯 번째 방</p>
+        <h2>번호판 숫자 게임</h2>
+        <p>한글은 빼고 번호판 숫자로 합니다. 식 만들기와 암산하기는 서로 다른 문제입니다.</p>
+        <div class="mode-actions">
+          <a class="play-btn" href="plate/?mode=expr">식 만들기</a>
+          <a class="play-btn play-btn-alt" href="plate/?mode=mental">암산하기</a>
         </div>
       </section>
     </div>
@@ -130,13 +141,10 @@
     <section class="note-card">
       <h2>이렇게 즐기면 좋아요</h2>
       <ul>
-        <li>식 만들기는 목표 수를 보고, 나온 숫자로 식을 만듭니다.</li>
-        <li>암산하기는 식을 보고, 계산한 값만 적습니다.</li>
-        <li>풍선 터뜨리기는 식을 보고, 답이 적힌 풍선을 손으로 톡 눌러 터뜨립니다.</li>
-        <li>맞히면 “참 잘했습니다”, “최고입니다” 같은 칭찬이 나오고, 바로 다음 문제가 나옵니다.</li>
-        <li>너무 쉬우면 홈이나 단계 고르기로 가서 다른 단계를 고르면 됩니다.</li>
-        <li>틀려도 괜찮아요. 다시 생각하면 됩니다.</li>
-        <li>영어 공부방에서는 단어를 고르거나, 가려진 쪽을 직접 적습니다. 비슷한 뜻도 받아 줍니다.</li>
+        <li>수학, 영어 단어, 한자는 학교와 학년을 고른 뒤 맞는 답을 고릅니다.</li>
+        <li>영어 단어는 고등 다음에 토익을 고를 수 있습니다.</li>
+        <li>맞히면 칭찬이 나오고, 한 판은 문제 다섯 개입니다.</li>
+        <li>틀리면 답을 보여 주고, 다음 문제로 넘어갑니다.</li>
         <li>한글 글쓰기방에서는 칸을 채운 뒤 글을 모아 봅니다. 칸이 비어 있지 않은지만 살펴봅니다.</li>
         <li>핸드폰에서는 홈 화면에 바로가기를 만들어 두면 다음에 바로 열 수 있습니다.</li>
         <li>밖에서는 지나가는 자동차 번호판으로 바로 놀 수 있습니다.</li>
@@ -146,11 +154,11 @@
   </main>
 
   <footer class="foot">
-    <p>© 2026 바이브스타틱스 학습멘탈연구소 · 바이브 놀이터</p>
+    <p>© 2026 바이브스타틱스 학습멘탈연구소 · 학습 놀이방</p>
     <p><a href="https://vibestatics.com/">홈으로 가기</a></p>
   </footer>
 
-  <script src="player.js?v=8"></script>
-  <script src="hub.js?v=9"></script>
+  <script src="player.js?v=9"></script>
+  <script src="hub.js?v=10"></script>
 </body>
 </html>
