@@ -15,7 +15,21 @@
     letterNote: document.getElementById("letter-note"),
     portfolio: document.getElementById("portfolio"),
     portfolioEmpty: document.getElementById("portfolio-empty"),
+    checkList: document.getElementById("check-list"),
+    focusMin: document.getElementById("focus-min"),
+    phoneMin: document.getElementById("phone-min"),
+    goal: document.getElementById("day-goal"),
+    look: document.getElementById("day-look"),
+    checkNote: document.getElementById("check-note"),
   };
+
+  const CHECK_LINES = [
+    "오늘 할 과목과 할 일을 먼저 적었다.",
+    "적은 계획대로 공부를 했다.",
+    "교과 공부에서 막힌 부분을 다시 보았다.",
+    "오늘 한 일과 남은 일을 돌아보았다.",
+    "내일 할 일 하나를 정했다.",
+  ];
 
   let planner = VibePlayer.loadPlanner();
   let selected = todayKey();
@@ -41,8 +55,53 @@
     return `${parts[0]}년 ${Number(parts[1])}월 ${Number(parts[2])}일`;
   }
 
+  function emptyDay() {
+    return {
+      tasks: [],
+      letter: "",
+      checks: [null, null, null, null, null],
+      focusMin: null,
+      phoneMin: null,
+      goal: "",
+      look: "",
+    };
+  }
+
   function dayOf(key) {
-    return planner.days[key] || { tasks: [], letter: "" };
+    const day = planner.days[key];
+    if (!day) return emptyDay();
+    if (!Array.isArray(day.checks)) day.checks = [null, null, null, null, null];
+    return day;
+  }
+
+  function markText(mark) {
+    if (mark === true) return "했다";
+    if (mark === false) return "아직이다";
+    return "아직 표시하지 않았습니다";
+  }
+
+  function minutesText(value) {
+    return value == null ? "" : String(value);
+  }
+
+  function readMinutes(input) {
+    const raw = String(input.value || "").trim();
+    if (!raw) return { ok: true, value: null };
+    const n = Math.round(Number(raw));
+    if (!Number.isFinite(n) || n < 0 || n > 1440) return { ok: false, value: null };
+    return { ok: true, value: n };
+  }
+
+  function checkReady(day) {
+    const marks = Array.isArray(day.checks) ? day.checks : [];
+    return marks.length === 5 && marks.every((mark) => mark === true || mark === false) && day.focusMin != null;
+  }
+
+  function dayHasCheck(day) {
+    if (!day) return false;
+    if (day.focusMin != null || day.phoneMin != null) return true;
+    if (day.goal || day.look) return true;
+    return Array.isArray(day.checks) && day.checks.some((mark) => mark === true || mark === false);
   }
 
   function persist() {
@@ -61,7 +120,17 @@
     if (document.activeElement !== els.motto) els.motto.value = planner.motto || "";
   }
 
+  function applyCheckForm(day) {
+    const focus = readMinutes(els.focusMin);
+    const phone = readMinutes(els.phoneMin);
+    if (focus.ok) day.focusMin = focus.value;
+    if (phone.ok) day.phoneMin = phone.value;
+    day.goal = els.goal.value;
+    day.look = els.look.value;
+  }
+
   function saveDay(day) {
+    applyCheckForm(day);
     planner.days[selected] = day;
     persist();
     renderDay();
@@ -216,6 +285,25 @@
     });
     els.taskEmpty.hidden = day.tasks.length > 0;
     if (document.activeElement !== els.letter) els.letter.value = day.letter || "";
+    renderCheck(day);
+  }
+
+  function renderCheck(day) {
+    const marks = Array.isArray(day.checks) ? day.checks : [null, null, null, null, null];
+    els.checkList.querySelectorAll(".check-item").forEach((item) => {
+      const index = Number(item.getAttribute("data-check"));
+      const mark = marks[index];
+      item.querySelectorAll(".check-btn").forEach((btn) => {
+        const want = btn.getAttribute("data-mark") === "did";
+        btn.classList.toggle("on-did", want && mark === true);
+        btn.classList.toggle("on-yet", !want && mark === false);
+        btn.setAttribute("aria-pressed", String((want && mark === true) || (!want && mark === false)));
+      });
+    });
+    if (document.activeElement !== els.focusMin) els.focusMin.value = minutesText(day.focusMin);
+    if (document.activeElement !== els.phoneMin) els.phoneMin.value = minutesText(day.phoneMin);
+    if (document.activeElement !== els.goal) els.goal.value = day.goal || "";
+    if (document.activeElement !== els.look) els.look.value = day.look || "";
   }
 
   function renderPortfolio() {
@@ -230,7 +318,8 @@
       title.textContent = pretty(date) + (date === todayKey() ? " · 오늘" : "");
       const summary = document.createElement("p");
       const done = day.tasks.filter((task) => task.done).length;
-      summary.textContent = `공부 ${day.tasks.length}개 · 끝낸 공부 ${done}개` + (day.letter ? " · 편지 있음" : "");
+      const check = checkReady(day) ? " · 확인 함" : (dayHasCheck(day) ? " · 확인 중" : "");
+      summary.textContent = `공부 ${day.tasks.length}개 · 끝낸 공부 ${done}개` + check + (day.letter ? " · 편지 있음" : "");
       btn.appendChild(title);
       btn.appendChild(summary);
       if (day.letter) {
@@ -243,6 +332,7 @@
         selected = date;
         note(els.letterNote, "");
         note(els.taskNote, "");
+        note(els.checkNote, "");
         renderDay();
         renderPortfolio();
         els.dayTitle.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -270,7 +360,13 @@
         return `<li><strong>${escapeHtml(task.subject)}</strong><br>계획: ${plan}<br>실천한 일: ${did}<br>${task.done ? "다 함" : "아직"} · ${score}</li>`;
       }).join("");
       const letter = day.letter ? `<p>${escapeHtml(day.letter).replace(/\n/g, "<br>")}</p>` : "<p>편지는 없습니다.</p>";
-      return `<section><h2>${escapeHtml(pretty(date))}</h2><ul>${tasks || "<li>적은 공부가 없습니다.</li>"}</ul><h3>나에게 쓴 편지</h3>${letter}</section>`;
+      const marks = Array.isArray(day.checks) ? day.checks : [];
+      const checks = CHECK_LINES.map((line, index) => `<li>${escapeHtml(line)} · ${escapeHtml(markText(marks[index]))}</li>`).join("");
+      const focus = day.focusMin != null ? `${day.focusMin}분` : "아직 적지 않았습니다.";
+      const phone = day.phoneMin != null ? `<p>휴대폰을 본 시간: ${day.phoneMin}분</p>` : "";
+      const goal = day.goal ? `<p>오늘의 작은 약속: ${escapeHtml(day.goal)}</p>` : "";
+      const look = day.look ? `<p>한 줄 돌아보기: ${escapeHtml(day.look)}</p>` : "";
+      return `<section><h2>${escapeHtml(pretty(date))}</h2><h3>공부 기록</h3><ul>${tasks || "<li>적은 공부가 없습니다.</li>"}</ul><h3>공부한 뒤 확인</h3><p>과목마다 적은 실천한 일이 오늘 공부의 기록입니다.</p><ul>${checks}</ul><p>집중해서 공부한 시간: ${escapeHtml(focus)}</p>${phone}${goal}${look}<h3>나에게 쓴 편지</h3>${letter}</section>`;
     }).join("");
     const who = VibePlayer.currentName();
     return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>공부 포트폴리오</title></head><body><h1>${escapeHtml(who ? who + "의 공부 포트폴리오" : "공부 포트폴리오")}</h1><p>이 파일은 기기에 모아 둔 공부 기록입니다. 놀이 점수는 들어 있지 않습니다.</p><h2>내가 살아갈 말</h2><p>${escapeHtml(planner.motto || "아직 적지 않았습니다.")}</p>${days || "<p>아직 모아 둔 날이 없습니다.</p>"}</body></html>`;
@@ -296,18 +392,21 @@
 
   document.getElementById("btn-prev").addEventListener("click", () => {
     selected = shiftDate(selected, -1);
+    note(els.checkNote, "");
     renderDay();
     renderPortfolio();
   });
 
   document.getElementById("btn-next").addEventListener("click", () => {
     selected = shiftDate(selected, 1);
+    note(els.checkNote, "");
     renderDay();
     renderPortfolio();
   });
 
   document.getElementById("btn-today").addEventListener("click", () => {
     selected = todayKey();
+    note(els.checkNote, "");
     renderDay();
     renderPortfolio();
   });
@@ -315,6 +414,7 @@
   els.date.addEventListener("change", () => {
     if (!els.date.value) return;
     selected = els.date.value;
+    note(els.checkNote, "");
     renderDay();
     renderPortfolio();
   });
@@ -322,6 +422,7 @@
   els.form.addEventListener("submit", (event) => {
     event.preventDefault();
     const day = dayOf(selected);
+    applyCheckForm(day);
     day.tasks.push({
       id: `${Date.now()}`,
       subject: els.subject.value,
@@ -338,8 +439,40 @@
     renderPortfolio();
   });
 
+  els.checkList.addEventListener("click", (event) => {
+    const btn = event.target.closest(".check-btn");
+    if (!btn) return;
+    const item = btn.closest(".check-item");
+    const index = Number(item.getAttribute("data-check"));
+    const day = dayOf(selected);
+    day.checks[index] = btn.getAttribute("data-mark") === "did";
+    saveDay(day);
+    note(els.checkNote, "확인 목록을 이 기기에 저장했습니다.");
+  });
+
+  document.getElementById("btn-check").addEventListener("click", () => {
+    const day = dayOf(selected);
+    const focus = readMinutes(els.focusMin);
+    const phone = readMinutes(els.phoneMin);
+    if (!focus.ok) {
+      note(els.checkNote, "집중해서 공부한 시간은 0부터 1440까지의 숫자로 적어 주세요.");
+      return;
+    }
+    if (!phone.ok) {
+      note(els.checkNote, "휴대폰을 본 시간은 비우거나, 0부터 1440까지의 숫자로 적어 주세요.");
+      return;
+    }
+    saveDay(day);
+    if (!checkReady(day)) {
+      note(els.checkNote, "저장했습니다. 다섯 가지를 모두 표시하고, 집중해서 공부한 시간을 적어 주세요.");
+      return;
+    }
+    note(els.checkNote, "오늘 확인을 이 기기에 저장했습니다.");
+  });
+
   document.getElementById("btn-letter").addEventListener("click", () => {
     const day = dayOf(selected);
+    applyCheckForm(day);
     day.letter = els.letter.value;
     planner.days[selected] = day;
     persist();

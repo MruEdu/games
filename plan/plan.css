@@ -1,7 +1,11 @@
 .motto-panel textarea,
 .task-form input,
 .inline-form input,
-#letter {
+#letter,
+#focus-min,
+#phone-min,
+#day-goal,
+#day-look {
   width: 100%;
   margin-top: 6px;
   padding: 12px 14px;
@@ -108,3 +112,36 @@
   white-space: pre-wrap;
   color: #243140;
 }
+
+.check-list { display: grid; gap: 10px; margin-top: 12px; }
+
+.check-item {
+  background: #fff;
+  border: 2px solid #d7b394;
+  border-radius: 18px;
+  padding: 12px 14px;
+}
+
+.check-text { margin: 0 0 8px; font-weight: 800; }
+
+.check-picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.check-btn {
+  min-height: 48px;
+  border: 2px solid #d7b394;
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.check-btn.on-did { background: #1f7a4d; border-color: #1f7a4d; color: #fff; }
+.check-btn.on-yet { background: #9a3412; border-color: #9a3412; color: #fff; }
+
+.optional-head { margin-top: 16px; }
