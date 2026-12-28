@@ -58,8 +58,9 @@
       const day = planner.days[key];
       const tasks = day && day.tasks ? day.tasks.length : 0;
       const letter = day && day.letter ? " · 편지 있음" : "";
+      const practiced = day && day.tasks ? day.tasks.filter((task) => task.did).length : 0;
       planToday.textContent = tasks || letter
-        ? `오늘 공부 ${tasks}개${letter}`
+        ? `오늘 계획 ${tasks}개 · 연습한 공부 ${practiced}개${letter}`
         : (planner.motto ? `좌우명: ${planner.motto}` : "오늘 기록은 아직 없습니다.");
     }
     if (nameStatus) {

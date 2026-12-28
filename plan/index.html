@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>공부 계획 · 학습 놀이방</title>
-  <meta name="description" content="오늘 한 공부와 스스로 점수, 나에게 쓰는 편지를 이 기기에만 모아 두는 공부 계획입니다." />
+  <meta name="description" content="날짜마다 공부 계획과 실제로 연습한 일, 스스로 점수, 나에게 쓰는 편지를 이 기기에만 모아 두는 공부 계획입니다." />
   <link rel="canonical" href="https://games.vibestatics.com/plan/" />
   <link rel="stylesheet" href="../learn/room.css?v=4" />
-  <link rel="stylesheet" href="plan.css?v=1" />
+  <link rel="stylesheet" href="plan.css?v=2" />
 </head>
 <body>
   <header class="top">
@@ -16,7 +16,7 @@
       <a class="home-go" href="../">홈으로 가기</a>
     </div>
     <h1>공부 계획</h1>
-    <p class="lead">놀이 점수와는 따로, 실제로 한 공부를 이 기기에만 적습니다. 계정은 없습니다.</p>
+    <p class="lead">놀이 점수와는 따로, 공부 계획과 실제로 연습한 일을 이 기기에만 적습니다. 계정은 없습니다.</p>
     <p class="greet" id="player-greet"></p>
   </header>
 
@@ -40,10 +40,10 @@
         <button type="button" class="ghost" id="btn-next" aria-label="다음 날">다음 날</button>
         <button type="button" class="ghost" id="btn-today">오늘</button>
       </div>
-      <h2 id="day-title">오늘 한 공부</h2>
-      <p class="hint">과목, 한 일, 다 했는지, 스스로 점수 1점에서 5점까지 적습니다.</p>
+      <h2 id="day-title">오늘 공부</h2>
+      <p class="hint">과목마다 계획을 먼저 적고, 연습한 뒤에 한 일과 다 했는지, 스스로 점수 1점에서 5점까지 적습니다.</p>
       <div id="task-list" class="task-list"></div>
-      <p class="hint" id="task-empty">이 날에는 아직 적은 공부가 없습니다.</p>
+      <p class="hint" id="task-empty">이 날에는 아직 적은 계획이 없습니다.</p>
 
       <form id="task-form" class="task-form">
         <label class="field" for="subject">과목</label>
@@ -57,19 +57,9 @@
           <option value="한자"></option>
           <option value="독서"></option>
         </datalist>
-        <label class="field" for="did">한 일</label>
-        <input id="did" name="did" maxlength="160" placeholder="예: 분수 덧셈 10문제" required />
-        <fieldset class="score-set">
-          <legend>스스로 점수</legend>
-          <div class="score-picks" id="score-picks">
-            <label><input type="radio" name="score" value="1" /> 1</label>
-            <label><input type="radio" name="score" value="2" /> 2</label>
-            <label><input type="radio" name="score" value="3" /> 3</label>
-            <label><input type="radio" name="score" value="4" /> 4</label>
-            <label><input type="radio" name="score" value="5" /> 5</label>
-          </div>
-        </fieldset>
-        <button type="submit" class="primary">이 공부 적기</button>
+        <label class="field" for="plan">계획</label>
+        <input id="plan" name="plan" maxlength="160" placeholder="예: 분수 덧셈 10문제" required />
+        <button type="submit" class="primary">계획 적기</button>
         <p class="save-note" id="task-note" role="status"></p>
       </form>
     </section>
@@ -97,7 +87,7 @@
   </main>
 
   <footer class="foot"><p>© 2026 바이브스타틱스 학습멘탈연구소</p></footer>
-  <script src="../player.js?v=12"></script>
-  <script src="plan.js?v=1"></script>
+  <script src="../player.js?v=13"></script>
+  <script src="plan.js?v=2"></script>
 </body>
 </html>

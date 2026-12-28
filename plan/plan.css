@@ -1,5 +1,6 @@
 .motto-panel textarea,
 .task-form input,
+.inline-form input,
 #letter {
   width: 100%;
   margin-top: 6px;
@@ -76,6 +77,9 @@
 
 .task-card h3, .day-card h3 { margin: 0 0 6px; font-size: 20px; }
 .task-card p, .day-card p { margin: 4px 0; }
+.task-label { margin-top: 10px; font-weight: 800; }
+.inline-form { margin-top: 8px; }
+.inline-form .primary { margin-top: 8px; }
 
 .task-tools, .score-picks label {
   display: inline-flex;

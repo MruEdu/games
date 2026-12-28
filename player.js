@@ -259,12 +259,15 @@
   function cleanTask(task) {
     if (!task || typeof task !== "object") return null;
     const subject = cleanLine(task.subject, 20);
+    const plan = cleanLine(task.plan, 160);
     const did = cleanLine(task.did, 160);
-    const score = Math.round(Number(task.score));
-    if (!subject || !did || score < 1 || score > 5) return null;
+    const rawScore = Math.round(Number(task.score));
+    const score = rawScore >= 1 && rawScore <= 5 ? rawScore : 0;
+    if (!subject || (!plan && !did)) return null;
     return {
       id: cleanLine(task.id, 40) || String(Date.now()),
       subject,
+      plan,
       did,
       done: Boolean(task.done),
       score,
