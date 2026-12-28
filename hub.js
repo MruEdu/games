@@ -11,6 +11,7 @@
   const mongolianLevel = document.getElementById("mongolian-level");
   const writingLevel = document.getElementById("writing-level");
   const notesCount = document.getElementById("notes-count");
+  const planToday = document.getElementById("plan-today");
   const totalScore = document.getElementById("total-score");
   const nameList = document.getElementById("name-list");
   const changeBtn = document.getElementById("btn-change-name");
@@ -49,6 +50,17 @@
     if (notesCount) {
       const count = VibePlayer.wrongNoteCount();
       notesCount.textContent = count ? `다시 볼 문제 ${count}개` : "아직 틀린 문제가 없습니다.";
+    }
+    if (planToday && VibePlayer.loadPlanner) {
+      const planner = VibePlayer.loadPlanner();
+      const now = new Date();
+      const key = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const day = planner.days[key];
+      const tasks = day && day.tasks ? day.tasks.length : 0;
+      const letter = day && day.letter ? " · 편지 있음" : "";
+      planToday.textContent = tasks || letter
+        ? `오늘 공부 ${tasks}개${letter}`
+        : (planner.motto ? `좌우명: ${planner.motto}` : "오늘 기록은 아직 없습니다.");
     }
     if (nameStatus) {
       nameStatus.textContent = name

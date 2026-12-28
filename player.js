@@ -58,9 +58,22 @@
     return JSON.parse(JSON.stringify(value || {}));
   }
 
+  function plannerHasContent(planner) {
+    if (!planner || typeof planner !== "object") return false;
+    if (String(planner.motto || "").trim()) return true;
+    const days = planner.days && typeof planner.days === "object" ? planner.days : {};
+    return Object.keys(days).some((key) => {
+      const day = days[key];
+      if (!day || typeof day !== "object") return false;
+      if (String(day.letter || "").trim()) return true;
+      return Array.isArray(day.tasks) && day.tasks.length > 0;
+    });
+  }
+
   function playerHasProgress(player) {
     if (!player || typeof player !== "object") return false;
     if (Array.isArray(player.wrongNotes) && player.wrongNotes.length) return true;
+    if (plannerHasContent(player.planner)) return true;
     return GAMES.some((game) => player[game] && typeof player[game] === "object");
   }
 
@@ -227,6 +240,72 @@
     return scoreOf("numbers") + scoreOf("math") + scoreOf("plate") + scoreOf("english") + scoreOf("hanja") + scoreOf("mongolian") + scoreOf("writing");
   }
 
+  function emptyPlanner() {
+    return { motto: "", days: {} };
+  }
+
+  function cleanLine(text, limit) {
+    return String(text || "").replace(/\s+/g, " ").trim().slice(0, limit);
+  }
+
+  function cleanLetter(text) {
+    return String(text || "").replace(/\r\n/g, "\n").trim().slice(0, 2000);
+  }
+
+  function dayKeyOk(key) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(String(key || ""));
+  }
+
+  function cleanTask(task) {
+    if (!task || typeof task !== "object") return null;
+    const subject = cleanLine(task.subject, 20);
+    const did = cleanLine(task.did, 160);
+    const score = Math.round(Number(task.score));
+    if (!subject || !did || score < 1 || score > 5) return null;
+    return {
+      id: cleanLine(task.id, 40) || String(Date.now()),
+      subject,
+      did,
+      done: Boolean(task.done),
+      score,
+    };
+  }
+
+  function cleanDay(day) {
+    const tasks = Array.isArray(day && day.tasks) ? day.tasks.map(cleanTask).filter(Boolean).slice(0, 40) : [];
+    return { tasks, letter: cleanLetter(day && day.letter) };
+  }
+
+  function loadPlanner() {
+    const key = activeKey();
+    const player = readSave().players[key] || {};
+    const raw = player.planner;
+    if (!raw || typeof raw !== "object") return emptyPlanner();
+    const days = {};
+    Object.keys(raw.days || {}).forEach((date) => {
+      if (!dayKeyOk(date)) return;
+      const day = cleanDay(raw.days[date]);
+      if (day.tasks.length || day.letter) days[date] = day;
+    });
+    return { motto: cleanLine(raw.motto, 80), days };
+  }
+
+  function savePlanner(planner) {
+    const key = activeKey();
+    const save = readSave();
+    if (!save.players[key]) save.players[key] = {};
+    const next = emptyPlanner();
+    next.motto = cleanLine(planner && planner.motto, 80);
+    Object.keys((planner && planner.days) || {}).forEach((date) => {
+      if (!dayKeyOk(date)) return;
+      const day = cleanDay(planner.days[date]);
+      if (day.tasks.length || day.letter) next.days[date] = day;
+    });
+    save.players[key].planner = next;
+    writeSave(save);
+    return loadPlanner();
+  }
+
   function requireName() {
     return true;
   }
@@ -243,6 +322,8 @@
     wrongNoteCount,
     addWrongNote,
     removeWrongNote,
+    loadPlanner,
+    savePlanner,
     levelText,
     scoreText,
     totalScore,

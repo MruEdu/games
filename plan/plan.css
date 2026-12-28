@@ -1,0 +1,106 @@
+.motto-panel textarea,
+.task-form input,
+#letter {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 2px solid #d7b394;
+  border-radius: 16px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+}
+
+.motto-panel textarea { min-height: 72px; resize: vertical; }
+#letter { min-height: 140px; resize: vertical; }
+
+.field, .date-label, .score-set legend {
+  display: block;
+  margin-top: 12px;
+  font-weight: 800;
+}
+
+.row-actions, .score-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.date-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.date-label { grid-column: 1 / -1; margin-top: 0; }
+.date-bar input[type="date"] { grid-column: 1 / -1; width: 100%; }
+.date-bar input[type="date"] {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 2px solid #d7b394;
+  border-radius: 14px;
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
+}
+
+.primary {
+  min-height: 48px;
+  padding: 10px 16px;
+  background: #c45c26;
+  color: #fff;
+}
+
+.ghost {
+  min-height: 44px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 2px solid #d7b394;
+  color: inherit;
+}
+
+.save-note { margin: 0; color: #9a3412; font-weight: 800; }
+
+.task-list, .portfolio { display: grid; gap: 10px; margin-top: 12px; }
+
+.task-card, .day-card {
+  background: #fff;
+  border: 2px solid #d7b394;
+  border-radius: 18px;
+  padding: 12px 14px;
+}
+
+.task-card h3, .day-card h3 { margin: 0 0 6px; font-size: 20px; }
+.task-card p, .day-card p { margin: 4px 0; }
+
+.task-tools, .score-picks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-right: 8px;
+  font-weight: 800;
+}
+
+.score-picks label {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #efe0d0;
+}
+
+.score-picks input { width: 18px; height: 18px; }
+
+.done { color: #1f7a4d; }
+.open { color: #9a3412; }
+
+.day-card { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.day-card.on { outline: 3px solid #c45c26; }
+
+.letter-preview {
+  white-space: pre-wrap;
+  color: #243140;
+}

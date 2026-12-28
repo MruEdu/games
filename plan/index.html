@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>공부 계획 · 학습 놀이방</title>
+  <meta name="description" content="오늘 한 공부와 스스로 점수, 나에게 쓰는 편지를 이 기기에만 모아 두는 공부 계획입니다." />
+  <link rel="canonical" href="https://games.vibestatics.com/plan/" />
+  <link rel="stylesheet" href="../learn/room.css?v=4" />
+  <link rel="stylesheet" href="plan.css?v=1" />
+</head>
+<body>
+  <header class="top">
+    <p class="brand"><a href="../">학습 놀이방</a> · 공부 계획</p>
+    <div class="room-nav">
+      <a class="home-go" href="../">홈으로 가기</a>
+    </div>
+    <h1>공부 계획</h1>
+    <p class="lead">놀이 점수와는 따로, 실제로 한 공부를 이 기기에만 적습니다. 계정은 없습니다.</p>
+    <p class="greet" id="player-greet"></p>
+  </header>
+
+  <main>
+    <section class="panel motto-panel">
+      <h2>내가 살아갈 말</h2>
+      <p class="hint">한 문장으로 적고, 나중에 바꿀 수 있습니다.</p>
+      <label class="field" for="motto">좌우명</label>
+      <textarea id="motto" maxlength="80" rows="2" placeholder="예: 나는 친구를 돕는 사람으로 살겠다"></textarea>
+      <div class="row-actions">
+        <button type="button" class="primary" id="btn-motto">좌우명 저장</button>
+        <p class="save-note" id="motto-note" role="status"></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="date-bar">
+        <button type="button" class="ghost" id="btn-prev" aria-label="이전 날">이전 날</button>
+        <label class="date-label" for="plan-date">날짜</label>
+        <input id="plan-date" type="date" />
+        <button type="button" class="ghost" id="btn-next" aria-label="다음 날">다음 날</button>
+        <button type="button" class="ghost" id="btn-today">오늘</button>
+      </div>
+      <h2 id="day-title">오늘 한 공부</h2>
+      <p class="hint">과목, 한 일, 다 했는지, 스스로 점수 1점에서 5점까지 적습니다.</p>
+      <div id="task-list" class="task-list"></div>
+      <p class="hint" id="task-empty">이 날에는 아직 적은 공부가 없습니다.</p>
+
+      <form id="task-form" class="task-form">
+        <label class="field" for="subject">과목</label>
+        <input id="subject" name="subject" maxlength="20" list="subject-list" placeholder="예: 수학" required />
+        <datalist id="subject-list">
+          <option value="국어"></option>
+          <option value="수학"></option>
+          <option value="영어"></option>
+          <option value="과학"></option>
+          <option value="사회"></option>
+          <option value="한자"></option>
+          <option value="독서"></option>
+        </datalist>
+        <label class="field" for="did">한 일</label>
+        <input id="did" name="did" maxlength="160" placeholder="예: 분수 덧셈 10문제" required />
+        <fieldset class="score-set">
+          <legend>스스로 점수</legend>
+          <div class="score-picks" id="score-picks">
+            <label><input type="radio" name="score" value="1" /> 1</label>
+            <label><input type="radio" name="score" value="2" /> 2</label>
+            <label><input type="radio" name="score" value="3" /> 3</label>
+            <label><input type="radio" name="score" value="4" /> 4</label>
+            <label><input type="radio" name="score" value="5" /> 5</label>
+          </div>
+        </fieldset>
+        <button type="submit" class="primary">이 공부 적기</button>
+        <p class="save-note" id="task-note" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>오늘의 편지</h2>
+      <p class="hint">하루가 끝나면 나에게 편지 한 통을 씁니다. 같은 날에는 한 통만 남고, 다시 쓰면 그 편지가 바뀝니다.</p>
+      <label class="field" for="letter">나에게</label>
+      <textarea id="letter" maxlength="2000" rows="6" placeholder="오늘 잘한 일과 내일 하고 싶은 일을 적어 보세요."></textarea>
+      <div class="row-actions">
+        <button type="button" class="primary" id="btn-letter">편지 저장</button>
+        <p class="save-note" id="letter-note" role="status"></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>모아 둔 기록</h2>
+      <p class="hint">지난 날을 누르면 그 날의 공부와 편지를 다시 봅니다.</p>
+      <div class="row-actions">
+        <button type="button" class="primary" id="btn-download">포트폴리오 내려받기</button>
+      </div>
+      <div id="portfolio" class="portfolio"></div>
+      <p class="hint" id="portfolio-empty">아직 모아 둔 날이 없습니다.</p>
+    </section>
+  </main>
+
+  <footer class="foot"><p>© 2026 바이브스타틱스 학습멘탈연구소</p></footer>
+  <script src="../player.js?v=12"></script>
+  <script src="plan.js?v=1"></script>
+</body>
+</html>
