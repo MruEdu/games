@@ -67,6 +67,7 @@
       if (!day || typeof day !== "object") return false;
       if (String(day.letter || "").trim()) return true;
       if (Array.isArray(day.tasks) && day.tasks.length > 0) return true;
+      if (String(day.studied || "").trim()) return true;
       return dayHasCheck(day);
     });
   }
@@ -310,8 +311,12 @@
     return cleanChecks(day.checks).some((mark) => mark !== null);
   }
 
+  function cleanStudied(text) {
+    return String(text || "").replace(/\r\n/g, "\n").trim().slice(0, 400);
+  }
+
   function dayHasRecord(day) {
-    return Boolean(day && (day.tasks.length || day.letter || dayHasCheck(day)));
+    return Boolean(day && (day.tasks.length || day.letter || day.studied || dayHasCheck(day)));
   }
 
   function cleanDay(day) {
@@ -319,6 +324,7 @@
     return {
       tasks,
       letter: cleanLetter(day && day.letter),
+      studied: cleanStudied(day && day.studied),
       checks: cleanChecks(day && day.checks),
       focusMin: cleanMinutes(day && day.focusMin),
       phoneMin: cleanMinutes(day && day.phoneMin),

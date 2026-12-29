@@ -5,7 +5,8 @@
 #focus-min,
 #phone-min,
 #day-goal,
-#day-look {
+#day-look,
+#studied {
   width: 100%;
   margin-top: 6px;
   padding: 12px 14px;
@@ -19,6 +20,7 @@
 
 .motto-panel textarea { min-height: 72px; resize: vertical; }
 #letter { min-height: 140px; resize: vertical; }
+#studied { min-height: 110px; resize: vertical; }
 
 .field, .date-label, .score-set legend {
   display: block;

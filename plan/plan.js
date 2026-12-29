@@ -21,6 +21,8 @@
     goal: document.getElementById("day-goal"),
     look: document.getElementById("day-look"),
     checkNote: document.getElementById("check-note"),
+    studied: document.getElementById("studied"),
+    studiedNote: document.getElementById("studied-note"),
   };
 
   const CHECK_LINES = [
@@ -59,6 +61,7 @@
     return {
       tasks: [],
       letter: "",
+      studied: "",
       checks: [null, null, null, null, null],
       focusMin: null,
       phoneMin: null,
@@ -127,6 +130,7 @@
     if (phone.ok) day.phoneMin = phone.value;
     day.goal = els.goal.value;
     day.look = els.look.value;
+    day.studied = els.studied.value;
   }
 
   function saveDay(day) {
@@ -285,6 +289,7 @@
     });
     els.taskEmpty.hidden = day.tasks.length > 0;
     if (document.activeElement !== els.letter) els.letter.value = day.letter || "";
+    if (document.activeElement !== els.studied) els.studied.value = day.studied || "";
     renderCheck(day);
   }
 
@@ -319,9 +324,15 @@
       const summary = document.createElement("p");
       const done = day.tasks.filter((task) => task.done).length;
       const check = checkReady(day) ? " · 확인 함" : (dayHasCheck(day) ? " · 확인 중" : "");
-      summary.textContent = `공부 ${day.tasks.length}개 · 끝낸 공부 ${done}개` + check + (day.letter ? " · 편지 있음" : "");
+      summary.textContent = `공부 ${day.tasks.length}개 · 끝낸 공부 ${done}개` + (day.studied ? " · 오늘 한 공부 있음" : "") + check + (day.letter ? " · 편지 있음" : "");
       btn.appendChild(title);
       btn.appendChild(summary);
+      if (day.studied) {
+        const studiedPreview = document.createElement("p");
+        studiedPreview.className = "letter-preview";
+        studiedPreview.textContent = day.studied;
+        btn.appendChild(studiedPreview);
+      }
       if (day.letter) {
         const preview = document.createElement("p");
         preview.className = "letter-preview";
@@ -333,6 +344,7 @@
         note(els.letterNote, "");
         note(els.taskNote, "");
         note(els.checkNote, "");
+        note(els.studiedNote, "");
         renderDay();
         renderPortfolio();
         els.dayTitle.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -366,7 +378,8 @@
       const phone = day.phoneMin != null ? `<p>휴대폰을 본 시간: ${day.phoneMin}분</p>` : "";
       const goal = day.goal ? `<p>오늘의 작은 약속: ${escapeHtml(day.goal)}</p>` : "";
       const look = day.look ? `<p>한 줄 돌아보기: ${escapeHtml(day.look)}</p>` : "";
-      return `<section><h2>${escapeHtml(pretty(date))}</h2><h3>공부 기록</h3><ul>${tasks || "<li>적은 공부가 없습니다.</li>"}</ul><h3>공부한 뒤 확인</h3><p>과목마다 적은 실천한 일이 오늘 공부의 기록입니다.</p><ul>${checks}</ul><p>집중해서 공부한 시간: ${escapeHtml(focus)}</p>${phone}${goal}${look}<h3>나에게 쓴 편지</h3>${letter}</section>`;
+      const studied = day.studied ? `<p>${escapeHtml(day.studied).replace(/\n/g, "<br>")}</p>` : "<p>오늘 한 공부는 아직 적지 않았습니다.</p>";
+      return `<section><h2>${escapeHtml(pretty(date))}</h2><h3>공부 기록</h3><ul>${tasks || "<li>적은 공부가 없습니다.</li>"}</ul><h3>오늘 한 공부</h3>${studied}<h3>공부한 뒤 확인</h3><p>과목 기록과 오늘 한 공부가 실제 공부 기록입니다.</p><ul>${checks}</ul><p>집중해서 공부한 시간: ${escapeHtml(focus)}</p>${phone}${goal}${look}<h3>나에게 쓴 편지</h3>${letter}</section>`;
     }).join("");
     const who = VibePlayer.currentName();
     return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>공부 포트폴리오</title></head><body><h1>${escapeHtml(who ? who + "의 공부 포트폴리오" : "공부 포트폴리오")}</h1><p>이 파일은 기기에 모아 둔 공부 기록입니다. 놀이 점수는 들어 있지 않습니다.</p><h2>내가 살아갈 말</h2><p>${escapeHtml(planner.motto || "아직 적지 않았습니다.")}</p>${days || "<p>아직 모아 둔 날이 없습니다.</p>"}</body></html>`;
@@ -393,6 +406,7 @@
   document.getElementById("btn-prev").addEventListener("click", () => {
     selected = shiftDate(selected, -1);
     note(els.checkNote, "");
+    note(els.studiedNote, "");
     renderDay();
     renderPortfolio();
   });
@@ -400,6 +414,7 @@
   document.getElementById("btn-next").addEventListener("click", () => {
     selected = shiftDate(selected, 1);
     note(els.checkNote, "");
+    note(els.studiedNote, "");
     renderDay();
     renderPortfolio();
   });
@@ -407,6 +422,7 @@
   document.getElementById("btn-today").addEventListener("click", () => {
     selected = todayKey();
     note(els.checkNote, "");
+    note(els.studiedNote, "");
     renderDay();
     renderPortfolio();
   });
@@ -415,6 +431,7 @@
     if (!els.date.value) return;
     selected = els.date.value;
     note(els.checkNote, "");
+    note(els.studiedNote, "");
     renderDay();
     renderPortfolio();
   });
@@ -468,6 +485,15 @@
       return;
     }
     note(els.checkNote, "오늘 확인을 이 기기에 저장했습니다.");
+  });
+
+  document.getElementById("btn-studied").addEventListener("click", () => {
+    const day = dayOf(selected);
+    applyCheckForm(day);
+    planner.days[selected] = day;
+    persist();
+    note(els.studiedNote, day.studied ? "오늘 한 공부를 이 기기에 저장했습니다." : "오늘 한 공부를 비웠습니다.");
+    renderPortfolio();
   });
 
   document.getElementById("btn-letter").addEventListener("click", () => {

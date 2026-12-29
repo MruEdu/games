@@ -62,8 +62,9 @@
       const marks = day && Array.isArray(day.checks) ? day.checks : [];
       const checked = marks.length === 5 && marks.every((mark) => mark === true || mark === false) && day.focusMin != null;
       const check = checked ? " · 확인 함" : (day && (marks.some((mark) => mark === true || mark === false) || day.focusMin != null || day.phoneMin != null || day.goal || day.look) ? " · 확인 중" : "");
-      planToday.textContent = tasks || letter || check
-        ? `오늘 계획 ${tasks}개 · 실천한 공부 ${practiced}개${check}${letter}`
+      const studied = day && day.studied ? " · 오늘 한 공부 있음" : "";
+      planToday.textContent = tasks || letter || check || studied
+        ? `오늘 계획 ${tasks}개 · 실천한 공부 ${practiced}개${studied}${check}${letter}`
         : (planner.motto ? `좌우명: ${planner.motto}` : "오늘 기록은 아직 없습니다.");
     }
     if (nameStatus) {
