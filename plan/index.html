@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>공부 계획 · 학습 놀이방</title>
-  <meta name="description" content="날짜마다 공부 계획과 그 계획을 실천한 일, 스스로 점수, 나에게 쓰는 편지를 이 기기에만 모아 두는 공부 계획입니다." />
+  <meta name="description" content="날짜마다 공부 계획과 그 계획을 실천한 일, 스스로 점수, 공부한 뒤 확인 목록, 나에게 쓰는 편지를 이 기기에만 모아 두는 공부 계획입니다." />
   <link rel="canonical" href="https://games.vibestatics.com/plan/" />
   <link rel="stylesheet" href="../learn/room.css?v=4" />
-  <link rel="stylesheet" href="plan.css?v=3" />
+  <link rel="stylesheet" href="plan.css?v=4" />
 </head>
 <body>
   <header class="top">
@@ -16,7 +16,7 @@
       <a class="home-go" href="../">홈으로 가기</a>
     </div>
     <h1>공부 계획</h1>
-    <p class="lead">놀이 점수와는 따로, 공부 계획과 그 계획을 실천한 일을 이 기기에만 적습니다. 계정은 없습니다.</p>
+    <p class="lead">놀이 점수와는 따로, 공부 계획과 그 계획을 실천한 일, 공부한 뒤 확인 목록을 이 기기에만 적습니다. 계정은 없습니다.</p>
     <p class="greet" id="player-greet"></p>
   </header>
 
@@ -65,6 +65,62 @@
     </section>
 
     <section class="panel">
+      <h2>공부한 뒤 확인</h2>
+      <p class="hint">공부를 마친 뒤에 다섯 가지를 했다 또는 아직이다로 표시하고, 오늘 집중해서 공부한 시간을 숫자 하나로 적습니다.</p>
+      <p class="hint">과목마다 적은 실천한 일이 오늘 공부의 기록입니다. 확인 목록과 달라도 과목 기록은 그대로 둡니다. 같은 내용을 길게 다시 쓰지 않습니다.</p>
+      <div id="check-list" class="check-list">
+        <div class="check-item" data-check="0">
+          <p class="check-text">1. 오늘 할 과목과 할 일을 먼저 적었다.</p>
+          <div class="check-picks">
+            <button type="button" class="check-btn" data-mark="did">했다</button>
+            <button type="button" class="check-btn" data-mark="yet">아직이다</button>
+          </div>
+        </div>
+        <div class="check-item" data-check="1">
+          <p class="check-text">2. 적은 계획대로 공부를 했다.</p>
+          <div class="check-picks">
+            <button type="button" class="check-btn" data-mark="did">했다</button>
+            <button type="button" class="check-btn" data-mark="yet">아직이다</button>
+          </div>
+        </div>
+        <div class="check-item" data-check="2">
+          <p class="check-text">3. 교과 공부에서 막힌 부분을 다시 보았다.</p>
+          <div class="check-picks">
+            <button type="button" class="check-btn" data-mark="did">했다</button>
+            <button type="button" class="check-btn" data-mark="yet">아직이다</button>
+          </div>
+        </div>
+        <div class="check-item" data-check="3">
+          <p class="check-text">4. 오늘 한 일과 남은 일을 돌아보았다.</p>
+          <div class="check-picks">
+            <button type="button" class="check-btn" data-mark="did">했다</button>
+            <button type="button" class="check-btn" data-mark="yet">아직이다</button>
+          </div>
+        </div>
+        <div class="check-item" data-check="4">
+          <p class="check-text">5. 내일 할 일 하나를 정했다.</p>
+          <div class="check-picks">
+            <button type="button" class="check-btn" data-mark="did">했다</button>
+            <button type="button" class="check-btn" data-mark="yet">아직이다</button>
+          </div>
+        </div>
+      </div>
+      <label class="field" for="focus-min">오늘 집중해서 공부한 시간 (분)</label>
+      <input id="focus-min" type="number" min="0" max="1440" inputmode="numeric" placeholder="예: 40" />
+      <p class="hint optional-head">아래는 선택입니다. 비워도 됩니다. 긴 글은 쓰지 않아도 됩니다.</p>
+      <label class="field" for="phone-min">휴대폰을 본 시간 (분, 선택)</label>
+      <input id="phone-min" type="number" min="0" max="1440" inputmode="numeric" placeholder="비워도 됩니다" />
+      <label class="field" for="day-goal">오늘의 작은 약속 (선택)</label>
+      <input id="day-goal" maxlength="80" placeholder="예: 휴대폰을 줄이겠다" />
+      <label class="field" for="day-look">한 줄 돌아보기 (선택)</label>
+      <input id="day-look" maxlength="80" placeholder="예: 수학을 조금 더 하겠다" />
+      <div class="row-actions">
+        <button type="button" class="primary" id="btn-check">확인 저장</button>
+        <p class="save-note" id="check-note" role="status"></p>
+      </div>
+    </section>
+
+    <section class="panel">
       <h2>오늘의 편지</h2>
       <p class="hint">하루가 끝나면 나에게 편지 한 통을 씁니다. 같은 날에는 한 통만 남고, 다시 쓰면 그 편지가 바뀝니다.</p>
       <label class="field" for="letter">나에게</label>
@@ -87,7 +143,7 @@
   </main>
 
   <footer class="foot"><p>© 2026 바이브스타틱스 학습멘탈연구소</p></footer>
-  <script src="../player.js?v=14"></script>
-  <script src="plan.js?v=3"></script>
+  <script src="../player.js?v=15"></script>
+  <script src="plan.js?v=4"></script>
 </body>
 </html>

@@ -66,7 +66,8 @@
       const day = days[key];
       if (!day || typeof day !== "object") return false;
       if (String(day.letter || "").trim()) return true;
-      return Array.isArray(day.tasks) && day.tasks.length > 0;
+      if (Array.isArray(day.tasks) && day.tasks.length > 0) return true;
+      return dayHasCheck(day);
     });
   }
 
@@ -274,9 +275,56 @@
     };
   }
 
+  const CHECK_COUNT = 5;
+
+  function cleanCheckMark(value) {
+    if (value === true || value === "did") return true;
+    if (value === false || value === "yet") return false;
+    return null;
+  }
+
+  function cleanMinutes(value) {
+    if (value === "" || value == null) return null;
+    const n = Math.round(Number(value));
+    if (!Number.isFinite(n) || n < 0 || n > 24 * 60) return null;
+    return n;
+  }
+
+  function emptyChecks() {
+    return [null, null, null, null, null];
+  }
+
+  function cleanChecks(list) {
+    const next = emptyChecks();
+    if (!Array.isArray(list)) return next;
+    for (let i = 0; i < CHECK_COUNT; i += 1) next[i] = cleanCheckMark(list[i]);
+    return next;
+  }
+
+  function dayHasCheck(day) {
+    if (!day || typeof day !== "object") return false;
+    if (cleanMinutes(day.focusMin) != null) return true;
+    if (cleanMinutes(day.phoneMin) != null) return true;
+    if (cleanLine(day.goal, 80)) return true;
+    if (cleanLine(day.look, 80)) return true;
+    return cleanChecks(day.checks).some((mark) => mark !== null);
+  }
+
+  function dayHasRecord(day) {
+    return Boolean(day && (day.tasks.length || day.letter || dayHasCheck(day)));
+  }
+
   function cleanDay(day) {
     const tasks = Array.isArray(day && day.tasks) ? day.tasks.map(cleanTask).filter(Boolean).slice(0, 40) : [];
-    return { tasks, letter: cleanLetter(day && day.letter) };
+    return {
+      tasks,
+      letter: cleanLetter(day && day.letter),
+      checks: cleanChecks(day && day.checks),
+      focusMin: cleanMinutes(day && day.focusMin),
+      phoneMin: cleanMinutes(day && day.phoneMin),
+      goal: cleanLine(day && day.goal, 80),
+      look: cleanLine(day && day.look, 80),
+    };
   }
 
   function loadPlanner() {
@@ -288,7 +336,7 @@
     Object.keys(raw.days || {}).forEach((date) => {
       if (!dayKeyOk(date)) return;
       const day = cleanDay(raw.days[date]);
-      if (day.tasks.length || day.letter) days[date] = day;
+      if (dayHasRecord(day)) days[date] = day;
     });
     return { motto: cleanLine(raw.motto, 80), days };
   }
@@ -302,7 +350,7 @@
     Object.keys((planner && planner.days) || {}).forEach((date) => {
       if (!dayKeyOk(date)) return;
       const day = cleanDay(planner.days[date]);
-      if (day.tasks.length || day.letter) next.days[date] = day;
+      if (dayHasRecord(day)) next.days[date] = day;
     });
     save.players[key].planner = next;
     writeSave(save);
