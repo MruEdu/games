@@ -6,7 +6,7 @@
   <title>한자 · 학습 놀이방</title>
   <meta name="description" content="학년을 고르고, 한자의 뜻과 음을 고르는 놀이입니다." />
   <link rel="canonical" href="https://games.vibestatics.com/hanja/" />
-  <link rel="stylesheet" href="../learn/room.css?v=4" />
+  <link rel="stylesheet" href="../learn/room.css?v=5" />
   <style>
     .balloon .body { font-size: clamp(15px, 4.1vw, 20px); }
     .problem-text { font-size: clamp(32px, 8vw, 52px); }
@@ -20,7 +20,7 @@
       <a class="notes-go" href="../notes/">오답 노트</a>
     </div>
     <h1>한자</h1>
-    <p class="lead">학년을 고르고, 한자와 뜻·음이 적힌 풍선을 톡 누르세요.</p>
+    <p class="lead">학년을 고르고, 한자와 뜻·음이 적힌 풍선을 톡 누르세요. 답을 고르기 전에는 힌트만 볼 수 있고, 고른 뒤에는 해설을 볼 수 있습니다.</p>
     <p class="greet" id="player-greet"></p>
     <p class="score-bar" id="score-bar">0점</p>
   </header>
@@ -54,6 +54,13 @@
         <p class="voice-note" id="voice-note"></p>
       </div>
       <div class="choice-grid" id="choice-grid"></div>
+      <div class="help-bar">
+        <button type="button" class="ghost" id="btn-hint">힌트 보기</button>
+        <button type="button" class="ghost" id="btn-explain" hidden>해설 보기</button>
+        <button type="button" class="primary" id="btn-next" hidden>다음</button>
+      </div>
+      <p class="help-text" id="hint-text" hidden></p>
+      <p class="help-text explain" id="explain-box" hidden></p>
       <p class="feedback" id="feedback" role="status"></p>
       <div class="cheer" id="cheer" hidden>
         <p class="cheer-main" id="cheer-text">참 잘했습니다!</p>
@@ -66,7 +73,8 @@
   </main>
   <footer class="foot"><p>© 2026 바이브스타틱스 학습멘탈연구소</p></footer>
   <script src="../player.js?v=11"></script>
-  <script src="data.js?v=6"></script>
+  <script src="data.js?v=7"></script>
+  <script src="help.js?v=1"></script>
   <script>
     window.LEARN_ROOM = {
       id: "hanja",
@@ -81,6 +89,6 @@
   </script>
   <script src="../learn/voice.js?v=1"></script>
   <script src="../learn/balloons.js?v=1"></script>
-  <script src="../learn/engine.js?v=4"></script>
+  <script src="../learn/engine.js?v=5"></script>
 </body>
 </html>

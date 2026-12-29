@@ -12,6 +12,7 @@
     question: null,
     lastLabel: "",
     deck: [],
+    timer: 0,
   };
 
   const els = {
@@ -31,7 +32,14 @@
     cheer: document.getElementById("cheer"),
     cheerText: document.getElementById("cheer-text"),
     cheerSub: document.getElementById("cheer-sub"),
+    hintBtn: document.getElementById("btn-hint"),
+    explainBtn: document.getElementById("btn-explain"),
+    nextBtn: document.getElementById("btn-next"),
+    hintText: document.getElementById("hint-text"),
+    explainBox: document.getElementById("explain-box"),
   };
+
+  const waitsForNext = Boolean(els.hintBtn && els.explainBtn && els.nextBtn);
 
   function randInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -100,6 +108,10 @@
   }
 
   function startPlay(grade) {
+    if (state.timer) {
+      window.clearTimeout(state.timer);
+      state.timer = 0;
+    }
     state.grade = grade;
     state.round = 0;
     state.locked = false;
@@ -117,10 +129,48 @@
     nextQuestion();
   }
 
+  function hideHelpText() {
+    if (els.hintText) {
+      els.hintText.hidden = true;
+      els.hintText.textContent = "";
+    }
+    if (els.explainBox) {
+      els.explainBox.hidden = true;
+      els.explainBox.textContent = "";
+    }
+  }
+
+  function resetHelp() {
+    hideHelpText();
+    if (!waitsForNext) return;
+    els.hintBtn.hidden = false;
+    els.hintBtn.disabled = false;
+    els.explainBtn.hidden = true;
+    els.nextBtn.hidden = true;
+  }
+
+  function showAfterAnswer() {
+    if (!waitsForNext) return;
+    els.hintBtn.hidden = true;
+    els.explainBtn.hidden = false;
+    els.nextBtn.hidden = false;
+    els.nextBtn.textContent = state.round >= state.deck.length ? "마치기" : "다음";
+  }
+
+  function goNext() {
+    if (state.timer) {
+      window.clearTimeout(state.timer);
+      state.timer = 0;
+    }
+    if (state.round >= state.deck.length) finish();
+    else nextQuestion();
+  }
+
   function nextQuestion() {
     state.locked = false;
     state.round += 1;
     state.question = state.deck[state.round - 1];
+    resetHelp();
     els.promptLabel.textContent = state.question.label;
     els.prompt.textContent = state.question.prompt;
     els.round.textContent = `${state.round} / ${state.deck.length}`;
@@ -202,13 +252,23 @@
         });
       }
     }
-    window.setTimeout(() => {
-      if (state.round >= state.deck.length) finish();
-      else nextQuestion();
+    if (waitsForNext) {
+      showAfterAnswer();
+      return;
+    }
+    state.timer = window.setTimeout(() => {
+      state.timer = 0;
+      goNext();
     }, 1100);
   }
 
   function finish() {
+    if (waitsForNext) {
+      els.hintBtn.hidden = true;
+      els.explainBtn.hidden = true;
+      els.nextBtn.hidden = true;
+      hideHelpText();
+    }
     els.cheer.hidden = false;
     els.cheerText.textContent = PRAISE[randInt(0, PRAISE.length - 1)];
     els.cheerSub.textContent = `${state.lastLabel} 문제를 모두 마쳤습니다.`;
@@ -260,6 +320,26 @@
         els.feedback.className = "feedback bad";
       }
       listenBtn.textContent = "말하기";
+    });
+  }
+  if (els.hintBtn) {
+    els.hintBtn.addEventListener("click", () => {
+      if (state.locked || !state.question || !els.hintText) return;
+      els.hintText.hidden = false;
+      els.hintText.textContent = state.question.hint || "짧은 단서가 아직 없어요.";
+    });
+  }
+  if (els.explainBtn) {
+    els.explainBtn.addEventListener("click", () => {
+      if (!state.locked || !state.question || !els.explainBox) return;
+      els.explainBox.hidden = false;
+      els.explainBox.textContent = state.question.explain || "해설이 아직 없어요.";
+    });
+  }
+  if (els.nextBtn) {
+    els.nextBtn.addEventListener("click", () => {
+      if (!state.locked) return;
+      goNext();
     });
   }
   document.getElementById("btn-again").addEventListener("click", () => startPlay(state.grade));

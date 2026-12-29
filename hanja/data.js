@@ -501,6 +501,22 @@ function hanjaHuneum(item) {
   return reading ? `${item.meaning} ${reading}` : item.meaning;
 }
 
+function hanjaHint(item, answer) {
+  const help = window.hanjaHelpFor ? window.hanjaHelpFor(item) : null;
+  const clue = help && help.clue ? String(help.clue) : "모양과 쓰임을 떠올려 보세요.";
+  const blocked = [answer, item.hanja, item.meaning, hanjaHuneum(item)].filter(Boolean);
+  const leaks = blocked.some((text) => clue.includes(text));
+  return leaks ? "모양과 쓰임을 떠올려 보세요." : clue;
+}
+
+function hanjaExplain(item) {
+  const huneum = hanjaHuneum(item);
+  const help = window.hanjaHelpFor ? window.hanjaHelpFor(item) : null;
+  const lines = [`뜻과 음: ${huneum}`];
+  if (help && help.example) lines.push(`보기: ${help.example}`);
+  return lines.join("\n");
+}
+
 function hanjaQuestion(list, item) {
   const toMeaning = Math.random() < 0.5;
   const huneum = hanjaHuneum(item);
@@ -520,6 +536,8 @@ function hanjaQuestion(list, item) {
     speakLang: "ko-KR",
     listenLang: "ko-KR",
     accept: toMeaning ? [huneum, item.meaning, reading] : [item.hanja, reading, item.meaning, huneum],
+    hint: hanjaHint(item, answer),
+    explain: hanjaExplain(item),
   };
 }
 
