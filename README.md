@@ -12,7 +12,7 @@
 - 한글 글쓰기방: https://games.vibestatics.com/writing/
 - 번호판 숫자 게임: https://games.vibestatics.com/plate/
 - 오답 노트: https://games.vibestatics.com/notes/
-- 공부 계획: https://games.vibestatics.com/plan/ (계획, 실천한 일, 공부한 뒤 확인 목록)
+- 공부 계획: https://games.vibestatics.com/plan/ (계획, 실천한 일, 오늘 한 공부, 공부한 뒤 확인 목록)
 
 ## 구성
 
@@ -27,7 +27,7 @@
 | `/plate/?mode=expr` | 번호판 숫자 게임 · 식 만들기 |
 | `/plate/?mode=mental` | 번호판 숫자 게임 · 암산하기 |
 | `/notes/` | 오답 노트. 틀린 문제를 이 기기에 모아 다시 풀어 봅니다 |
-| `/plan/` | 공부 계획. 좌우명, 날짜별 계획과 실천한 일, 스스로 점수 1~10점, 공부한 뒤 확인 목록, 하루 편지. 이 기기에만 저장하고 파일로 내려받을 수 있습니다 |
+| `/plan/` | 공부 계획. 좌우명, 날짜별 계획과 실천한 일, 오늘 한 공부, 스스로 점수 1~10점, 공부한 뒤 확인 목록, 하루 편지. 이 기기에만 저장하고 파일로 내려받을 수 있습니다 |
 
 ## 핸드폰 홈 화면
 
