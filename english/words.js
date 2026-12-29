@@ -1094,6 +1094,20 @@ window.ENGLISH_WORDS = {
   ]
 };
 
+function englishHint(item, answer) {
+  const pack = window.ENGLISH_HELP && window.ENGLISH_HELP[`${item.en}\t${item.ko}`];
+  const clue = pack && pack.clue ? String(pack.clue) : "보기를 보고 천천히 골라 보세요.";
+  const blocked = [answer, item.en, item.ko].filter(Boolean);
+  const leaks = blocked.some((text) => text.length >= 2 && clue.toLowerCase().includes(String(text).toLowerCase()));
+  return leaks ? "보기를 보고 천천히 골라 보세요." : clue;
+}
+
+function englishExplain(item) {
+  const pack = window.ENGLISH_HELP && window.ENGLISH_HELP[`${item.en}\t${item.ko}`];
+  if (!pack) return `낱말: ${item.en}\n뜻: ${item.ko}`;
+  return `예문: ${pack.example}\n우리말: ${pack.gloss}`;
+}
+
 function englishQuestion(list, item) {
   const toKorean = Math.random() < 0.5;
   const answer = toKorean ? item.ko : item.en;
@@ -1110,6 +1124,8 @@ function englishQuestion(list, item) {
     speakText: toKorean ? item.en : item.ko,
     speakLang: toKorean ? "en-US" : "ko-KR",
     listenLang: toKorean ? "ko-KR" : "en-US",
+    hint: englishHint(item, answer),
+    explain: englishExplain(item),
   };
 }
 

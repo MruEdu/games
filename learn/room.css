@@ -281,6 +281,28 @@ h2 { margin: 0 0 8px; font-size: 24px; }
   font-size: 14px;
 }
 
+.help-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 10px 0 0;
+}
+
+.help-text {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 2px solid #d7b394;
+  text-align: left;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.help-text.explain { border-color: #1f7a4d; }
+
 .feedback {
   min-height: 1.5em;
   margin: 8px 0 0;

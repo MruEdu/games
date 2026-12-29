@@ -66,7 +66,7 @@ window.HANJA_BANK = {
     { hanja: "暗", meaning: "어둡다" }, { hanja: "電", meaning: "번개" }, { hanja: "氣", meaning: "기운" }, { hanja: "力", meaning: "힘" },
     { hanja: "動", meaning: "움직이다" }, { hanja: "物", meaning: "만물" }, { hanja: "植", meaning: "심다" }, { hanja: "農", meaning: "농사" },
     { hanja: "工", meaning: "장인" }, { hanja: "商", meaning: "장사" }, { hanja: "業", meaning: "업" }, { hanja: "産", meaning: "낳다" },
-    { hanja: "經", meaning: "날줄" }, { hanja: "濟", meaning: "건너다" }, { hanja: "貿", meaning: "바꾸다" }, { hanja: "金", meaning: "쇠" },
+    { hanja: "經", meaning: "지날" }, { hanja: "濟", meaning: "건너다" }, { hanja: "貿", meaning: "바꾸다" }, { hanja: "金", meaning: "쇠" },
     { hanja: "銀", meaning: "은" }, { hanja: "銅", meaning: "구리" }, { hanja: "石", meaning: "돌" }, { hanja: "油", meaning: "기름" },
     { hanja: "炭", meaning: "숯" }, { hanja: "紙", meaning: "종이" },
   ],
@@ -78,7 +78,7 @@ window.HANJA_BANK = {
     { hanja: "文", meaning: "글월" }, { hanja: "句", meaning: "글귀" }, { hanja: "語", meaning: "말씀" }, { hanja: "典", meaning: "법" },
     { hanja: "數", meaning: "셈" }, { hanja: "算", meaning: "셈하다" }, { hanja: "量", meaning: "헤아리다" }, { hanja: "度", meaning: "법도" },
     { hanja: "圖", meaning: "그림" }, { hanja: "表", meaning: "겉" }, { hanja: "則", meaning: "법칙" }, { hanja: "例", meaning: "법식" },
-    { hanja: "習", meaning: "익히다" }, { hanja: "復", meaning: "회복하다" }, { hanja: "準", meaning: "수준" }, { hanja: "備", meaning: "갖추다" },
+    { hanja: "習", meaning: "익히다" }, { hanja: "復", meaning: "회복하다" }, { hanja: "準", meaning: "준할" }, { hanja: "備", meaning: "갖추다" },
   ],
   mid2: [
     { hanja: "社", meaning: "모이다" }, { hanja: "會", meaning: "모임" }, { hanja: "歷", meaning: "지낼" }, { hanja: "史", meaning: "역사" },
@@ -118,7 +118,7 @@ window.HANJA_BANK = {
   high2: [
     { hanja: "環", meaning: "고리" }, { hanja: "境", meaning: "지경" }, { hanja: "保", meaning: "지키다" }, { hanja: "護", meaning: "보호하다" },
     { hanja: "資", meaning: "재물" }, { hanja: "源", meaning: "근원" }, { hanja: "産", meaning: "낳다" }, { hanja: "業", meaning: "업" },
-    { hanja: "勞", meaning: "힘쓰다" }, { hanja: "動", meaning: "움직이다" }, { hanja: "經", meaning: "날줄" }, { hanja: "營", meaning: "경영하다" },
+    { hanja: "勞", meaning: "힘쓰다" }, { hanja: "動", meaning: "움직이다" }, { hanja: "經", meaning: "지날" }, { hanja: "營", meaning: "경영하다" },
     { hanja: "企", meaning: "꾀하다" }, { hanja: "貿", meaning: "무역하다" }, { hanja: "易", meaning: "바꾸다" }, { hanja: "輸", meaning: "보내다" },
     { hanja: "出", meaning: "나다" }, { hanja: "入", meaning: "들다" }, { hanja: "金", meaning: "돈" }, { hanja: "融", meaning: "녹다" },
     { hanja: "銀", meaning: "은" }, { hanja: "行", meaning: "다니다" }, { hanja: "險", meaning: "험하다" }, { hanja: "稅", meaning: "세금" },
@@ -127,7 +127,7 @@ window.HANJA_BANK = {
     { hanja: "需", meaning: "쓰이다" }, { hanja: "要", meaning: "요긴하다" }, { hanja: "競", meaning: "다투다" },
   ],
   high3: [
-    { hanja: "憲", meaning: "법" }, { hanja: "裁", meaning: "마르다" }, { hanja: "判", meaning: "판단하다" }, { hanja: "訟", meaning: "송사" },
+    { hanja: "憲", meaning: "법" }, { hanja: "裁", meaning: "마를" }, { hanja: "判", meaning: "판단하다" }, { hanja: "訟", meaning: "송사" },
     { hanja: "訴", meaning: "하소연하다" }, { hanja: "證", meaning: "증거" }, { hanja: "據", meaning: "근거" }, { hanja: "論", meaning: "논하다" },
     { hanja: "爭", meaning: "다투다" }, { hanja: "協", meaning: "화합하다" }, { hanja: "議", meaning: "의논하다" }, { hanja: "約", meaning: "맺다" },
     { hanja: "條", meaning: "가지" }, { hanja: "項", meaning: "항목" }, { hanja: "權", meaning: "권세" }, { hanja: "利", meaning: "이롭다" },
@@ -492,24 +492,52 @@ window.HANJA_READING = {
   "票": "표"
 };
 
+function hanjaReading(hanja) {
+  return window.HANJA_READING[hanja] || "";
+}
+
+function hanjaHuneum(item) {
+  const reading = hanjaReading(item.hanja);
+  return reading ? `${item.meaning} ${reading}` : item.meaning;
+}
+
+function hanjaHint(item, answer) {
+  const help = window.hanjaHelpFor ? window.hanjaHelpFor(item) : null;
+  const clue = help && help.clue ? String(help.clue) : "모양과 쓰임을 떠올려 보세요.";
+  const blocked = [answer, item.hanja, item.meaning, hanjaHuneum(item)].filter(Boolean);
+  const leaks = blocked.some((text) => clue.includes(text));
+  return leaks ? "모양과 쓰임을 떠올려 보세요." : clue;
+}
+
+function hanjaExplain(item) {
+  const huneum = hanjaHuneum(item);
+  const help = window.hanjaHelpFor ? window.hanjaHelpFor(item) : null;
+  const lines = [`뜻과 음: ${huneum}`];
+  if (help && help.example) lines.push(`보기: ${help.example}`);
+  return lines.join("\n");
+}
+
 function hanjaQuestion(list, item) {
   const toMeaning = Math.random() < 0.5;
-  const answer = toMeaning ? item.meaning : item.hanja;
-  const pool = list.map((entry) => (toMeaning ? entry.meaning : entry.hanja)).filter((text) => text !== answer);
+  const huneum = hanjaHuneum(item);
+  const answer = toMeaning ? huneum : item.hanja;
+  const pool = list.map((entry) => (toMeaning ? hanjaHuneum(entry) : entry.hanja)).filter((text) => text !== answer);
   const choices = [answer];
   pool.sort(() => Math.random() - 0.5).forEach((text) => {
     if (choices.length < 4 && !choices.includes(text)) choices.push(text);
   });
-  const reading = window.HANJA_READING[item.hanja] || "";
+  const reading = hanjaReading(item.hanja);
   return {
-    label: toMeaning ? "이 한자의 뜻을 고르세요" : "이 뜻에 맞는 한자를 고르세요",
-    prompt: toMeaning ? item.hanja : item.meaning,
+    label: toMeaning ? "이 한자의 뜻과 음을 고르세요" : "이 뜻과 음에 맞는 한자를 고르세요",
+    prompt: toMeaning ? item.hanja : huneum,
     answer,
     choices,
-    speakText: toMeaning ? `${reading}, ${item.meaning}` : item.meaning,
+    speakText: huneum,
     speakLang: "ko-KR",
     listenLang: "ko-KR",
-    accept: toMeaning ? [item.meaning] : [item.hanja, reading, item.meaning],
+    accept: toMeaning ? [huneum, item.meaning, reading] : [item.hanja, reading, item.meaning, huneum],
+    hint: hanjaHint(item, answer),
+    explain: hanjaExplain(item),
   };
 }
 

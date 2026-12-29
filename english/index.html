@@ -6,7 +6,7 @@
   <title>영어 단어 · 학습 놀이방</title>
   <meta name="description" content="학년을 고르고, 영어 단어의 뜻을 고르는 놀이입니다." />
   <link rel="canonical" href="https://games.vibestatics.com/english/" />
-  <link rel="stylesheet" href="../learn/room.css?v=4" />
+  <link rel="stylesheet" href="../learn/room.css?v=5" />
 </head>
 <body>
   <header class="top">
@@ -16,7 +16,7 @@
       <a class="notes-go" href="../notes/">오답 노트</a>
     </div>
     <h1>영어 단어</h1>
-    <p class="lead">학년을 고르고, 맞는 풍선을 톡 누르세요. 초등 1~2학년은 쉬운 단어이고, 초등 3학년부터는 교육부 기본 어휘입니다. 고등 다음에는 토익이 있습니다.</p>
+    <p class="lead">학년을 고르고, 맞는 풍선을 톡 누르세요. 답을 고르기 전에는 힌트만 볼 수 있고, 고른 뒤에는 해설을 볼 수 있습니다. 초등 1~2학년은 쉬운 단어이고, 초등 3학년부터는 교육부 기본 어휘입니다. 고등 다음에는 토익이 있습니다.</p>
     <p class="greet" id="player-greet"></p>
     <p class="score-bar" id="score-bar">0점</p>
   </header>
@@ -50,6 +50,13 @@
         <p class="voice-note" id="voice-note"></p>
       </div>
       <div class="choice-grid" id="choice-grid"></div>
+      <div class="help-bar">
+        <button type="button" class="ghost" id="btn-hint">힌트 보기</button>
+        <button type="button" class="ghost" id="btn-explain" hidden>해설 보기</button>
+        <button type="button" class="primary" id="btn-next" hidden>다음</button>
+      </div>
+      <p class="help-text" id="hint-text" hidden></p>
+      <p class="help-text explain" id="explain-box" hidden></p>
       <p class="feedback" id="feedback" role="status"></p>
       <div class="cheer" id="cheer" hidden>
         <p class="cheer-main" id="cheer-text">참 잘했습니다!</p>
@@ -62,7 +69,8 @@
   </main>
   <footer class="foot"><p>© 2026 바이브스타틱스 학습멘탈연구소</p></footer>
   <script src="../player.js?v=11"></script>
-  <script src="words.js?v=5"></script>
+  <script src="words.js?v=6"></script>
+  <script src="help.js?v=2"></script>
   <script>
     window.LEARN_ROOM = {
       id: "english",
@@ -78,6 +86,6 @@
   </script>
   <script src="../learn/voice.js?v=1"></script>
   <script src="../learn/balloons.js?v=1"></script>
-  <script src="../learn/engine.js?v=4"></script>
+  <script src="../learn/engine.js?v=5"></script>
 </body>
 </html>
