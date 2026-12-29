@@ -4,9 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>한자 · 학습 놀이방</title>
-  <meta name="description" content="학년을 고르고, 한자의 뜻을 고르는 놀이입니다." />
+  <meta name="description" content="학년을 고르고, 한자의 뜻과 음을 고르는 놀이입니다." />
   <link rel="canonical" href="https://games.vibestatics.com/hanja/" />
   <link rel="stylesheet" href="../learn/room.css?v=4" />
+  <style>
+    .balloon .body { font-size: clamp(15px, 4.1vw, 20px); }
+    .problem-text { font-size: clamp(32px, 8vw, 52px); }
+  </style>
 </head>
 <body>
   <header class="top">
@@ -16,7 +20,7 @@
       <a class="notes-go" href="../notes/">오답 노트</a>
     </div>
     <h1>한자</h1>
-    <p class="lead">학년을 고르고, 한자와 뜻이 적힌 풍선을 톡 누르세요.</p>
+    <p class="lead">학년을 고르고, 한자와 뜻·음이 적힌 풍선을 톡 누르세요.</p>
     <p class="greet" id="player-greet"></p>
     <p class="score-bar" id="score-bar">0점</p>
   </header>
@@ -40,7 +44,7 @@
         <p class="level-label" id="level-label">한자</p>
       </div>
       <div class="problem">
-        <p class="problem-label" id="problem-label">이 한자의 뜻을 고르세요</p>
+        <p class="problem-label" id="problem-label">이 한자의 뜻과 음을 고르세요</p>
         <p class="problem-text" id="problem-text">一</p>
       </div>
       <p class="round" id="round-text">1 / 10</p>
@@ -62,7 +66,7 @@
   </main>
   <footer class="foot"><p>© 2026 바이브스타틱스 학습멘탈연구소</p></footer>
   <script src="../player.js?v=11"></script>
-  <script src="data.js?v=5"></script>
+  <script src="data.js?v=6"></script>
   <script>
     window.LEARN_ROOM = {
       id: "hanja",
