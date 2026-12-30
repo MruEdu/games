@@ -1,0 +1,29 @@
+.contact-foot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #cfc4b2;
+  color: #5b564c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.contact-foot p {
+  margin: 0 0 2px;
+}
+
+.contact-kicker {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.contact-label {
+  display: inline-block;
+  min-width: 4.5em;
+  font-weight: 700;
+}
+
+.contact-foot a {
+  color: #c45c26;
+  font-weight: 700;
+  text-decoration: none;
+}
