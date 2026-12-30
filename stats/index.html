@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>통계학습방 · 학습 놀이방</title>
+  <meta name="description" content="초급, 고등, 연구 방법 가운데 단계를 고르고, 통계 용어와 뜻을 고르는 학습방입니다." />
+  <link rel="canonical" href="https://games.vibestatics.com/stats/" />
+  <link rel="stylesheet" href="../learn/room.css?v=5" />
+  <link rel="stylesheet" href="../contact.css?v=1" />
+  <style>
+    .maker-line {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .balloon .body { font-size: clamp(13px, 3.6vw, 17px); }
+    .problem-text { font-size: clamp(22px, 6vw, 40px); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <p class="brand"><a href="../">학습 놀이방</a> · 통계학습방</p>
+    <div class="room-nav">
+      <a class="home-go" href="../">홈으로 가기</a>
+    </div>
+    <h1>통계학습방</h1>
+    <p class="lead">단계를 고르고, 통계 용어와 뜻이 적힌 풍선을 톡 누르세요. 답을 고르기 전에는 힌트만 볼 수 있고, 고른 뒤에는 해설을 볼 수 있습니다.</p>
+    <p class="maker-line">만든이 현용찬 · 교육학 박사 · 바이브스타틱스 학습멘탈연구소</p>
+    <p class="greet" id="player-greet"></p>
+    <p class="score-bar" id="score-bar">0점</p>
+  </header>
+  <main>
+    <section class="panel" id="pick-school">
+      <h2>단계 고르기</h2>
+      <p class="hint">초급, 고등, 연구 방법 중에서 고르세요. 고등학생, 양적 연구, 청소년상담사 시험 준비에도 쓸 수 있습니다.</p>
+      <div class="pick-grid" id="school-grid"></div>
+    </section>
+    <section class="panel" id="pick-grade" hidden>
+      <h2 id="grade-title">단계 고르기</h2>
+      <div class="pick-grid" id="grade-grid"></div>
+      <button type="button" class="ghost" id="btn-back-school">단계 다시 고르기</button>
+    </section>
+    <section class="panel" id="play-panel" hidden>
+      <div class="play-head">
+        <div class="play-nav">
+          <button type="button" class="ghost" id="btn-back-grade">다시 고르기</button>
+          <a class="home-go" href="../">홈으로 가기</a>
+        </div>
+        <p class="level-label" id="level-label">통계학습방</p>
+      </div>
+      <div class="problem">
+        <p class="problem-label" id="problem-label">이 통계 용어의 뜻을 고르세요</p>
+        <p class="problem-text" id="problem-text">평균</p>
+      </div>
+      <p class="round" id="round-text">1 / 16</p>
+      <div class="choice-grid" id="choice-grid"></div>
+      <div class="help-bar">
+        <button type="button" class="ghost" id="btn-hint">힌트 보기</button>
+        <button type="button" class="ghost" id="btn-explain" hidden>해설 보기</button>
+        <button type="button" class="primary" id="btn-next" hidden>다음</button>
+      </div>
+      <p class="help-text" id="hint-text" hidden></p>
+      <p class="help-text explain" id="explain-box" hidden></p>
+      <p class="feedback" id="feedback" role="status"></p>
+      <div class="cheer" id="cheer" hidden>
+        <p class="cheer-main" id="cheer-text">참 잘했습니다!</p>
+        <p id="cheer-sub"></p>
+        <button type="button" class="primary" id="btn-again">한 판 더</button>
+        <button type="button" class="ghost" id="btn-home-pick">다시 고르기</button>
+        <a class="home-go" href="../">홈으로 가기</a>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>© 2026 바이브스타틱스 학습멘탈연구소</p>
+    <div class="contact-foot">
+      <p class="contact-kicker">문의하기</p>
+      <p><span class="contact-label">만든이</span> 현용찬</p>
+      <p><span class="contact-label">회사</span> 바이브스타틱스 학습멘탈연구소</p>
+      <p><span class="contact-label">전화</span> <a href="tel:03180943105">031-8094-3105</a> · <a href="tel:01031056999">010-3105-6999</a></p>
+      <p><span class="contact-label">이메일</span> <a href="mailto:hyc6999@gmail.com">hyc6999@gmail.com</a></p>
+      <p><span class="contact-label">홈페이지</span> <a href="https://vibestatics.com">https://vibestatics.com</a></p>
+    </div>
+  </footer>
+  <script src="../player.js?v=17"></script>
+  <script src="data.js?v=1"></script>
+  <script>
+    window.LEARN_ROOM = {
+      id: "stats",
+      tracks: [
+        { id: "beginner", name: "초급" },
+        { id: "high", name: "고등" },
+        { id: "research", name: "연구 방법" },
+      ],
+      deck: function (track) { return window.STATS_DECK(track); },
+    };
+  </script>
+  <script src="../learn/balloons.js?v=1"></script>
+  <script src="../learn/engine.js?v=5"></script>
+</body>
+</html>
