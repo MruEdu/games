@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>바이브스타틱스 학습멘탈연구소 학습 놀이방</title>
-  <meta name="description" content="학년을 고르고 답을 고르는 학습 놀이방. 수학, 영어 단어, 한자, 통계학습방, 한글 글쓰기, 번호판 놀이가 있습니다." />
+  <meta name="description" content="학년을 고르고 답을 고르는 학습 놀이방. 수학, 영어 단어, 한자, 어휘방, 통계학습방, 한글 글쓰기, 번호판 놀이가 있습니다." />
   <link rel="canonical" href="https://games.vibestatics.com/" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#ddd6c8" />
@@ -30,6 +30,7 @@
         <p id="math-level">수학 · 아직 시작 전 · 0점</p>
         <p id="english-level">영어 단어 · 아직 시작 전 · 0점</p>
         <p id="hanja-level">한자 · 아직 시작 전 · 0점</p>
+        <p id="vocab-level">어휘방 · 아직 시작 전 · 0점</p>
         <p id="stats-level">통계학습방 · 아직 시작 전 · 0점</p>
         <p id="mongolian-level">몽골어 베타 · 아직 시작 전 · 0점</p>
         <p id="writing-level">한글 글쓰기방 · 아직 시작 전 · 0점</p>
@@ -40,7 +41,7 @@
       <section class="game-card">
         <p class="card-kicker">다시 보기</p>
         <h2>오답 노트</h2>
-        <p>수학, 영어 단어, 한자, 몽골어 베타에서 틀린 문제가 이 기기에 모입니다. 다시 맞히면 노트에서 빠집니다.</p>
+        <p>수학, 영어 단어, 한자, 어휘방, 몽골어 베타에서 틀린 문제가 이 기기에 모입니다. 다시 맞히면 노트에서 빠집니다.</p>
         <p class="notes-count" id="notes-count">아직 틀린 문제가 없습니다.</p>
         <div class="mode-actions">
           <a class="play-btn" href="notes/">오답 노트 열기</a>
@@ -90,6 +91,18 @@
         <p>학년을 고르고, 한자와 뜻·음이 적힌 풍선을 톡 누릅니다. 한국어로 읽어 줍니다.</p>
         <div class="mode-actions">
           <a class="play-btn" href="hanja/">한자 열기</a>
+        </div>
+      </section>
+
+      <section class="game-card">
+        <div class="mini-en" aria-hidden="true">
+          <span>수탉</span><span>육교</span>
+        </div>
+        <p class="card-kicker">우리말</p>
+        <h2>어휘방</h2>
+        <p>초급부터 심화까지 고르고, 우리말과 뜻이 적힌 풍선을 톡 누릅니다. 초등 일상어부터 헷갈리기 쉬운 말, 한자성어까지 있습니다. 답하기 전에는 힌트만 보고, 답한 뒤에 해설을 볼 수 있습니다.</p>
+        <div class="mode-actions">
+          <a class="play-btn" href="vocab/">어휘방 열기</a>
         </div>
       </section>
 
@@ -189,6 +202,7 @@
       <h2>이렇게 즐기면 좋아요</h2>
       <ul>
         <li>수학, 영어 단어, 한자는 학교와 학년을 고른 뒤 맞는 풍선을 톡 누릅니다.</li>
+        <li>어휘방은 초급, 중급, 고급, 심화를 고른 뒤 우리말과 뜻을 고릅니다. 답하기 전에는 힌트만 보고, 답한 뒤에 해설을 볼 수 있습니다.</li>
         <li>통계학습방은 초급, 고등, 연구 방법을 고른 뒤 용어와 뜻을 고릅니다. 답하기 전에는 힌트만 보고, 답한 뒤에 해설을 볼 수 있습니다.</li>
         <li>영어 단어는 고등 다음에 토익을 고를 수 있습니다.</li>
         <li>맞히면 칭찬이 나오고, 고른 학년의 문제를 섞어 한 번씩 모두 냅니다.</li>
@@ -216,7 +230,7 @@
     </div>
   </footer>
 
-  <script src="player.js?v=17"></script>
-  <script src="hub.js?v=18"></script>
+  <script src="player.js?v=18"></script>
+  <script src="hub.js?v=19"></script>
 </body>
 </html>

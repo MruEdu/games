@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>어휘방 · 학습 놀이방</title>
+  <meta name="description" content="초급부터 심화까지 단계를 고르고, 우리말 어휘와 뜻을 고르는 학습방입니다." />
+  <link rel="canonical" href="https://games.vibestatics.com/vocab/" />
+  <link rel="stylesheet" href="../learn/room.css?v=5" />
+  <link rel="stylesheet" href="../contact.css?v=1" />
+  <style>
+    .balloon .body { font-size: clamp(13px, 3.6vw, 17px); }
+    .problem-text { font-size: clamp(22px, 6vw, 40px); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <p class="brand"><a href="../">학습 놀이방</a> · 어휘방</p>
+    <div class="room-nav">
+      <a class="home-go" href="../">홈으로 가기</a>
+      <a class="notes-go" href="../notes/">오답 노트</a>
+    </div>
+    <h1>어휘방</h1>
+    <p class="lead">단계를 고르고, 우리말과 뜻이 적힌 풍선을 톡 누르세요. 답을 고르기 전에는 힌트만 볼 수 있고, 고른 뒤에는 해설을 볼 수 있습니다. 초급은 초등 일상어와 잘 모르는 말, 중급은 헷갈리기 쉬운 말, 고급은 더 어려운 말, 심화는 한자성어입니다.</p>
+    <p class="greet" id="player-greet"></p>
+    <p class="score-bar" id="score-bar">0점</p>
+  </header>
+  <main>
+    <section class="panel" id="pick-school">
+      <h2>단계 고르기</h2>
+      <p class="hint">초급, 중급, 고급, 심화 중에서 고르세요.</p>
+      <div class="pick-grid" id="school-grid"></div>
+    </section>
+    <section class="panel" id="pick-grade" hidden>
+      <h2 id="grade-title">단계 고르기</h2>
+      <div class="pick-grid" id="grade-grid"></div>
+      <button type="button" class="ghost" id="btn-back-school">단계 다시 고르기</button>
+    </section>
+    <section class="panel" id="play-panel" hidden>
+      <div class="play-head">
+        <div class="play-nav">
+          <button type="button" class="ghost" id="btn-back-grade">다시 고르기</button>
+          <a class="home-go" href="../">홈으로 가기</a>
+        </div>
+        <p class="level-label" id="level-label">어휘방</p>
+      </div>
+      <div class="problem">
+        <p class="problem-label" id="problem-label">이 말의 뜻을 고르세요</p>
+        <p class="problem-text" id="problem-text">수탉</p>
+      </div>
+      <p class="round" id="round-text">1 / 10</p>
+      <div class="voice-bar" id="voice-bar">
+        <button type="button" class="primary" id="btn-speak">읽어 주기</button>
+        <button type="button" class="ghost" id="btn-listen">말하기</button>
+        <p class="voice-note" id="voice-note"></p>
+      </div>
+      <div class="choice-grid" id="choice-grid"></div>
+      <div class="help-bar">
+        <button type="button" class="ghost" id="btn-hint">힌트 보기</button>
+        <button type="button" class="ghost" id="btn-explain" hidden>해설 보기</button>
+        <button type="button" class="primary" id="btn-next" hidden>다음</button>
+      </div>
+      <p class="help-text" id="hint-text" hidden></p>
+      <p class="help-text explain" id="explain-box" hidden></p>
+      <p class="feedback" id="feedback" role="status"></p>
+      <div class="cheer" id="cheer" hidden>
+        <p class="cheer-main" id="cheer-text">참 잘했습니다!</p>
+        <p id="cheer-sub"></p>
+        <button type="button" class="primary" id="btn-again">한 판 더</button>
+        <button type="button" class="ghost" id="btn-home-pick">다시 고르기</button>
+        <a class="home-go" href="../">홈으로 가기</a>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>© 2026 바이브스타틱스 학습멘탈연구소</p>
+    <div class="contact-foot">
+      <p class="contact-kicker">문의하기</p>
+      <p><span class="contact-label">만든이</span> 현용찬</p>
+      <p><span class="contact-label">회사</span> 바이브스타틱스 학습멘탈연구소</p>
+      <p><span class="contact-label">전화</span> <a href="tel:03180943105">031-8094-3105</a> · <a href="tel:01031056999">010-3105-6999</a></p>
+      <p><span class="contact-label">이메일</span> <a href="mailto:hyc6999@gmail.com">hyc6999@gmail.com</a></p>
+      <p><span class="contact-label">홈페이지</span> <a href="https://vibestatics.com">https://vibestatics.com</a></p>
+    </div>
+  </footer>
+  <script src="../player.js?v=18"></script>
+  <script src="bank.js?v=1"></script>
+  <script src="data.js?v=1"></script>
+  <script>
+    window.LEARN_ROOM = {
+      id: "vocab",
+      tracks: [
+        { id: "beginner", name: "초급" },
+        { id: "middle", name: "중급" },
+        { id: "high", name: "고급" },
+        { id: "advanced", name: "심화" },
+      ],
+      voice: true,
+      deck: function (track) { return window.VOCAB_DECK(track); },
+    };
+  </script>
+  <script src="../learn/voice.js?v=1"></script>
+  <script src="../learn/balloons.js?v=1"></script>
+  <script src="../learn/engine.js?v=6"></script>
+</body>
+</html>

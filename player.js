@@ -3,7 +3,7 @@
   const OLD_NUMBERS = "vibestat-numbers-progress-v1";
   const OLD_PLATE = "vibestat-plate-progress-v3";
   const GUEST_KEY = "__guest__";
-  const GAMES = ["numbers", "math", "plate", "english", "hanja", "stats", "mongolian", "writing"];
+  const GAMES = ["numbers", "math", "plate", "english", "hanja", "vocab", "stats", "mongolian", "writing"];
 
   function scoreOf(game) {
     const data = loadGame(game);
@@ -145,7 +145,7 @@
     writeSave(save);
   }
 
-  const NOTE_GAMES = ["math", "english", "hanja", "mongolian"];
+  const NOTE_GAMES = ["math", "english", "hanja", "vocab", "mongolian"];
   const NOTE_LIMIT = 80;
 
   function noteList(player) {
@@ -218,9 +218,9 @@
   function levelText(game) {
     const data = loadGame(game);
     if (!data) return "아직 시작 전";
-    if (game === "english" || game === "math" || game === "hanja" || game === "mongolian" || game === "stats") {
+    if (game === "english" || game === "math" || game === "hanja" || game === "vocab" || game === "mongolian" || game === "stats") {
       if (data.lastLabel) return data.lastLabel;
-      const names = { elem: "초등", mid: "중등", high: "고등", toeic: "토익", beginner: "초급", research: "연구 방법" };
+      const names = { elem: "초등", mid: "중등", high: "고등", toeic: "토익", beginner: "초급", middle: "중급", advanced: "심화", research: "연구 방법" };
       return names[data.lastLevel] || "공부 중";
     }
     if (game === "writing") {
@@ -239,7 +239,7 @@
   }
 
   function totalScore() {
-    return scoreOf("numbers") + scoreOf("math") + scoreOf("plate") + scoreOf("english") + scoreOf("hanja") + scoreOf("stats") + scoreOf("mongolian") + scoreOf("writing");
+    return scoreOf("numbers") + scoreOf("math") + scoreOf("plate") + scoreOf("english") + scoreOf("hanja") + scoreOf("vocab") + scoreOf("stats") + scoreOf("mongolian") + scoreOf("writing");
   }
 
   function emptyPlanner() {
