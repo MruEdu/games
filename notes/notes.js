@@ -3,6 +3,7 @@
     math: "수학",
     english: "영어 단어",
     hanja: "한자",
+    vocab: "어휘방",
     mongolian: "몽골어 베타",
   };
 
