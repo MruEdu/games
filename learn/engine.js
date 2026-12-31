@@ -174,7 +174,13 @@
     els.promptLabel.textContent = state.question.label;
     els.prompt.textContent = state.question.prompt;
     els.round.textContent = `${state.round} / ${state.deck.length}`;
-    els.feedback.textContent = room.voice ? "들어 보고, 맞는 풍선을 톡 누르거나 말해 보세요." : "맞는 풍선을 톡 누르세요.";
+    if (room.voice && state.question.speakText) {
+      els.feedback.textContent = "들어 보고, 맞는 풍선을 톡 누르거나 말해 보세요.";
+    } else if (room.voice) {
+      els.feedback.textContent = "맞는 풍선을 톡 누르거나 말해 보세요.";
+    } else {
+      els.feedback.textContent = "맞는 풍선을 톡 누르세요.";
+    }
     els.feedback.className = "feedback";
     renderVoice();
     if (room.voice && state.question.speakText) window.VibeVoice.speak(state.question.speakText, state.question.speakLang);
@@ -193,6 +199,12 @@
     }
   }
 
+  function speechForButton() {
+    if (!state.question) return "";
+    if (state.locked) return state.question.speakAfter || state.question.speakText || "";
+    return state.question.speakText || "";
+  }
+
   function renderVoice() {
     const bar = document.getElementById("voice-bar");
     if (!bar) return;
@@ -202,13 +214,20 @@
     const note = document.getElementById("voice-note");
     if (!room.voice || !window.VibeVoice) return;
     const lang = state.question && state.question.speakLang;
-    const canSpeak = lang ? VibeVoice.canSpeak(lang) : false;
-    if (speakBtn) speakBtn.hidden = !canSpeak;
+    const voiceOk = Boolean(lang && VibeVoice.canSpeak(lang));
+    const canSpeakNow = Boolean(voiceOk && speechForButton());
+    if (speakBtn) speakBtn.hidden = !canSpeakNow;
     if (listenBtn) listenBtn.hidden = !(window.SpeechRecognition || window.webkitSpeechRecognition);
     if (note) {
-      note.textContent = canSpeak
-        ? (room.betaVoice ? "베타: 이 기기에서 몽골어 목소리를 찾았습니다." : "읽어 주기를 누르면 다시 들을 수 있습니다.")
-        : "이 기기에는 몽골어 목소리가 없어 글자만 보여 줍니다.";
+      if (!voiceOk) {
+        note.textContent = "이 기기에는 몽골어 목소리가 없어 글자만 보여 줍니다.";
+      } else if (!canSpeakNow) {
+        note.textContent = "답을 고르기 전에는 뜻과 음을 읽어 주지 않습니다.";
+      } else {
+        note.textContent = room.betaVoice
+          ? "베타: 이 기기에서 몽골어 목소리를 찾았습니다."
+          : "읽어 주기를 누르면 다시 들을 수 있습니다.";
+      }
     }
   }
 
@@ -254,6 +273,7 @@
     }
     if (waitsForNext) {
       showAfterAnswer();
+      renderVoice();
       return;
     }
     state.timer = window.setTimeout(() => {
@@ -291,7 +311,9 @@
   if (speakBtn) {
     speakBtn.addEventListener("click", () => {
       if (!state.question || !window.VibeVoice) return;
-      const ok = VibeVoice.speak(state.question.speakText, state.question.speakLang);
+      const text = speechForButton();
+      if (!text) return;
+      const ok = VibeVoice.speak(text, state.question.speakLang);
       if (!ok) els.feedback.textContent = "이 기기에서는 이 말을 읽어 줄 수 없습니다.";
     });
   }
